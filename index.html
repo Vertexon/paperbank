@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PaperBank — ESAT &amp; A Level Practice</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='0' fill='%23156245'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.65' transform='translate(2.64 2.64) scale(0.78)'%3E%3Cpath d='m3 8 9-4.5L21 8m-9 13-9-4.5V8l9 4.5L21 8v8.5Z'/%3E%3Cpath d='m3 12.25 9 4.5 9-4.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cstyle%3Erect%7Bfill:%23000000%7Dg%7Bstroke:%23ffffff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23ffffff%7Dg%7Bstroke:%23000000%7D%7D%3C/style%3E%3Crect width='24' height='24' rx='0' fill='%23000000'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.65' transform='translate(2.64 2.64) scale(0.78)'%3E%3Cpath d='m3 8 9-4.5L21 8m-9 13-9-4.5V8l9 4.5L21 8v8.5Z'/%3E%3Cpath d='m3 12.25 9 4.5 9-4.5'/%3E%3C/g%3E%3C/svg%3E" />
   <script>
     (function() {
       try {
@@ -67,51 +67,51 @@
    ========================================================================== */
 
 :root {
-  /* Light Mode — Warm Alabaster Paper & Deep Forest Green */
-  --bg: #faf9f5;
+  /* Light Mode — Pure Black on White */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-alt: #f2f1eb;
-  --surface-hover: #f7f6f0;
-  --header-bg: #faf9f5;
+  --surface-alt: #f4f4f4;
+  --surface-hover: #ececec;
+  --header-bg: #ffffff;
 
-  --ink: #141a17;
-  --ink-secondary: #404c46;
-  --ink-muted: #65726b;
+  --ink: #000000;
+  --ink-secondary: #333333;
+  --ink-muted: #595959;
 
-  --border: #dcd9ce;
-  --border-strong: #bfbcae;
+  --border: #d9d9d9;
+  --border-strong: #999999;
 
-  --brand: #156245;
-  --brand-hover: #0e4c34;
-  --brand-soft: #e8f4ee;
-  --brand-soft-border: #b4d5c3;
+  --brand: #000000;
+  --brand-hover: #262626;
+  --brand-soft: #efefef;
+  --brand-soft-border: #000000;
   --brand-ink: #ffffff;
-  --accent-italic: #156245;
+  --accent-italic: #000000;
 
-  --success: #156245;
-  --success-bg: #eaf5ef;
-  --success-border: #a7d4bc;
-  --warning: #8f530e;
-  --warning-bg: #fcf4e3;
-  --warning-border: #dfc282;
-  --danger: #b42318;
-  --danger-bg: #fdf2f1;
-  --danger-border: #eab3ae;
+  --success: #000000;
+  --success-bg: #efefef;
+  --success-border: #000000;
+  --warning: #333333;
+  --warning-bg: #f5f5f5;
+  --warning-border: #767676;
+  --danger: #000000;
+  --danger-bg: #ffffff;
+  --danger-border: #000000;
 
-  --diagram-bg: #fcfbf8;
-  --solution-bg: #f5f4ee;
-  --concept-bg: #e8f4ee;
-  --concept-ink: #0f4430;
-  --tip-bg: #fcf4e3;
-  --tip-border: #dfc282;
-  --tip-ink: #6d3d08;
+  --diagram-bg: #ffffff;
+  --solution-bg: #f7f7f7;
+  --concept-bg: #efefef;
+  --concept-ink: #000000;
+  --tip-bg: #f5f5f5;
+  --tip-border: #888888;
+  --tip-ink: #111111;
 
-  /* Module semantic tones (light) */
-  --mod-m1-fg: #156245; --mod-m1-bg: #e8f4ee;
-  --mod-m2-fg: #1e4e68; --mod-m2-bg: #e9f2f7;
-  --mod-ph-fg: #0f6b64; --mod-ph-bg: #e6f5f3;
-  --mod-ch-fg: #945210; --mod-ch-bg: #fbf2e4;
-  --mod-bi-fg: #2b662e; --mod-bi-bg: #eaf4ea;
+  /* Module semantic tones (monochrome light) */
+  --mod-m1-fg: #000000; --mod-m1-bg: #f2f2f2;
+  --mod-m2-fg: #000000; --mod-m2-bg: #f2f2f2;
+  --mod-ph-fg: #000000; --mod-ph-bg: #f2f2f2;
+  --mod-ch-fg: #000000; --mod-ch-bg: #f2f2f2;
+  --mod-bi-fg: #000000; --mod-bi-bg: #f2f2f2;
 
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -123,51 +123,51 @@
 }
 
 :root[data-theme="dark"] {
-  /* Dark Mode — Flat Obsidian Pine & Crisp Emerald Green */
-  --bg: #0d1210;
-  --surface: #131a17;
-  --surface-alt: #1a231f;
-  --surface-hover: #1e2924;
-  --header-bg: #0d1210;
+  /* Dark Mode — Pure White on Black */
+  --bg: #000000;
+  --surface: #000000;
+  --surface-alt: #121212;
+  --surface-hover: #1c1c1c;
+  --header-bg: #000000;
 
-  --ink: #f1efe9;
-  --ink-secondary: #b0bdb6;
-  --ink-muted: #7f9088;
+  --ink: #ffffff;
+  --ink-secondary: #cccccc;
+  --ink-muted: #999999;
 
-  --border: #26322d;
-  --border-strong: #3a4c44;
+  --border: #2e2e2e;
+  --border-strong: #5c5c5c;
 
-  --brand: #2ea374;
-  --brand-hover: #3cb886;
-  --brand-soft: #142a21;
-  --brand-soft-border: #286149;
-  --brand-ink: #071910;
-  --accent-italic: #4ec896;
+  --brand: #ffffff;
+  --brand-hover: #d9d9d9;
+  --brand-soft: #1a1a1a;
+  --brand-soft-border: #ffffff;
+  --brand-ink: #000000;
+  --accent-italic: #ffffff;
 
-  --success: #4ec896;
-  --success-bg: #132920;
-  --success-border: #2a664c;
-  --warning: #e5b35c;
-  --warning-bg: #241e12;
-  --warning-border: #5e4b23;
-  --danger: #f47c72;
-  --danger-bg: #291615;
-  --danger-border: #66302d;
+  --success: #ffffff;
+  --success-bg: #1c1c1c;
+  --success-border: #ffffff;
+  --warning: #d4d4d4;
+  --warning-bg: #141414;
+  --warning-border: #808080;
+  --danger: #ffffff;
+  --danger-bg: #000000;
+  --danger-border: #ffffff;
 
-  --diagram-bg: #161f1b;
-  --solution-bg: #161f1b;
-  --concept-bg: #142a21;
-  --concept-ink: #bfead8;
-  --tip-bg: #241e12;
-  --tip-border: #5e4b23;
-  --tip-ink: #f0d095;
+  --diagram-bg: #0a0a0a;
+  --solution-bg: #0d0d0d;
+  --concept-bg: #1a1a1a;
+  --concept-ink: #ffffff;
+  --tip-bg: #141414;
+  --tip-border: #666666;
+  --tip-ink: #e6e6e6;
 
-  /* Module semantic tones (dark) */
-  --mod-m1-fg: #5cd0a0; --mod-m1-bg: #142a21;
-  --mod-m2-fg: #76b8dc; --mod-m2-bg: #15242d;
-  --mod-ph-fg: #5ecbc2; --mod-ph-bg: #132726;
-  --mod-ch-fg: #e6b462; --mod-ch-bg: #272013;
-  --mod-bi-fg: #7dd181; --mod-bi-bg: #172718;
+  /* Module semantic tones (monochrome dark) */
+  --mod-m1-fg: #ffffff; --mod-m1-bg: #1a1a1a;
+  --mod-m2-fg: #ffffff; --mod-m2-bg: #1a1a1a;
+  --mod-ph-fg: #ffffff; --mod-ph-bg: #1a1a1a;
+  --mod-ch-fg: #ffffff; --mod-ch-bg: #1a1a1a;
+  --mod-bi-fg: #ffffff; --mod-bi-bg: #1a1a1a;
 }
 
 *, *::before, *::after {
@@ -885,6 +885,7 @@ h1, h2, h3 {
 .switch input:checked + .slider::before,
 .switch.is-on .slider::before {
   transform: translateX(20px);
+  background: var(--brand-ink);
 }
 
 .select-input {
@@ -1073,11 +1074,11 @@ h1, h2, h3 {
   border: 1px solid transparent;
 }
 
-.mod-maths1 { color: var(--mod-m1-fg); background: var(--mod-m1-bg); border-color: var(--brand-soft-border); }
-.mod-maths2 { color: var(--mod-m2-fg); background: var(--mod-m2-bg); border-color: var(--border); }
-.mod-physics { color: var(--mod-ph-fg); background: var(--mod-ph-bg); border-color: var(--border); }
-.mod-chemistry { color: var(--mod-ch-fg); background: var(--mod-ch-bg); border-color: var(--border); }
-.mod-biology { color: var(--mod-bi-fg); background: var(--mod-bi-bg); border-color: var(--border); }
+.mod-maths1 { color: var(--mod-m1-fg); background: var(--mod-m1-bg); border-color: var(--border-strong); }
+.mod-maths2 { color: var(--mod-m2-fg); background: var(--mod-m2-bg); border-color: var(--border-strong); }
+.mod-physics { color: var(--mod-ph-fg); background: var(--mod-ph-bg); border-color: var(--border-strong); }
+.mod-chemistry { color: var(--mod-ch-fg); background: var(--mod-ch-bg); border-color: var(--border-strong); }
+.mod-biology { color: var(--mod-bi-fg); background: var(--mod-bi-bg); border-color: var(--border-strong); }
 
 .grade-metrics-row {
   display: grid;
@@ -1229,7 +1230,7 @@ h1, h2, h3 {
 .status-incorrect {
   background: var(--danger-bg);
   color: var(--danger);
-  border: 1px solid var(--danger-border);
+  border: 1px dashed var(--danger-border);
 }
 
 .status-unanswered {
@@ -1301,6 +1302,7 @@ h1, h2, h3 {
 
 .review-option.is-wrong-pick {
   border-color: var(--danger);
+  border-style: dashed;
   background: var(--danger-bg);
 }
 
@@ -1474,6 +1476,7 @@ h1, h2, h3 {
 
 .bank-option-btn.wrong {
   border-color: var(--danger);
+  border-style: dashed;
   background: var(--danger-bg);
 }
 
@@ -1524,7 +1527,7 @@ h1, h2, h3 {
 .diff-1 { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
 .diff-2 { background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border); }
 .diff-3 { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
-.diff-4 { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); font-weight: 700; }
+.diff-4 { background: var(--brand); color: var(--brand-ink); border: 1px solid var(--brand); font-weight: 700; }
 
 /* ==================== PAPERBANK HEADER SWITCHER ==================== */
 .pb-brand-bar {
@@ -1550,8 +1553,8 @@ h1, h2, h3 {
 
 .pb-trigger {
   display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
+  align-items: center;
+  gap: 5px;
   background: transparent;
   border: none;
   padding: 2px 0;
@@ -1591,37 +1594,45 @@ h1, h2, h3 {
 }
 
 .pb-caret {
-  font-size: 11px;
-  line-height: 1;
-  opacity: 0.78;
-  transform: translateY(-1px);
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  opacity: 0.9;
+  transform: translateY(1px);
+  flex-shrink: 0;
   text-decoration: none;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.pb-caret svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
 .pb-trigger[aria-expanded="true"][data-pb-dir="right"] .pb-caret {
-  transform: translateY(-1px) rotate(-90deg);
+  transform: translateY(1px) rotate(-90deg);
 }
 
 .pb-trigger[aria-expanded="true"][data-pb-dir="down"] .pb-caret {
-  transform: translateY(-1px) rotate(180deg);
+  transform: translateY(1px) rotate(180deg);
 }
 
 .pb-preview-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  font-size: 11px;
-  font-weight: 700;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 400;
   font-family: var(--font-sans);
   letter-spacing: 0;
   text-transform: none;
-  background: var(--warning-bg);
-  color: var(--warning);
-  border: 1px solid var(--warning-border);
+  background: transparent;
+  color: var(--ink-muted);
+  border: none;
   white-space: nowrap;
-  align-self: center;
   line-height: 1.25;
 }
 
@@ -1745,8 +1756,8 @@ h1, h2, h3 {
 }
 
 .pb-panel-right .pb-preview-tag {
-  padding: 1px 5px;
-  font-size: 10px;
+  padding: 0;
+  font-size: 11.5px;
 }
 
 .pb-sibling-hidden {
@@ -1842,8 +1853,9 @@ h1, h2, h3 {
 
 .pb-dd-group-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 6px;
   padding: 5px 11px 6px;
   font-size: 12px;
   font-weight: 700;
@@ -1909,7 +1921,7 @@ h1, h2, h3 {
   line-height: 1.12;
   letter-spacing: -0.025em;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -2104,6 +2116,7 @@ h1, h2, h3 {
 
 .al-nav-pill.done-zero {
   border-color: var(--danger);
+  border-style: dashed;
   background: var(--danger-bg);
   color: var(--danger);
 }
@@ -2185,6 +2198,7 @@ h1, h2, h3 {
 
 .al-feedback.incorrect {
   border-color: var(--danger);
+  border-style: dashed;
   background: var(--danger-bg);
 }
 
@@ -15894,6 +15908,7 @@ const ICON_MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" s
 
 const ICON_MENU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
 const ICON_CLOSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+const ICON_CHEVRON_DOWN = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 5.25L8 10.75L13.5 5.25"/></svg>';
 
 class EsatApp {
   constructor() {
@@ -16271,7 +16286,7 @@ class EsatApp {
       this.switcherEl.innerHTML = `
         <div class="pb-dd-anchor">
           <button type="button" class="pb-trigger pb-trigger-mode" data-pb-toggle="mode" aria-expanded="${this.openMenu === 'mode'}" data-pb-dir="${this.openMenu === 'mode' ? dir : ''}">
-            <span>ESAT</span><span class="pb-caret">▾</span>
+            <span>ESAT</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
           </button>
           ${modeMenuHtml}
         </div>
@@ -16283,20 +16298,20 @@ class EsatApp {
       this.switcherEl.innerHTML = `
         <div class="pb-dd-anchor">
           <button type="button" class="pb-trigger pb-trigger-mode" data-pb-toggle="mode" aria-expanded="${this.openMenu === 'mode'}" data-pb-dir="${this.openMenu === 'mode' ? dir : ''}">
-            <span>A Level</span><span class="pb-caret">▾</span>
+            <span>A Level</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
           </button>
           ${modeMenuHtml}
         </div>
         <span class="pb-preview-tag ${hidePreview ? 'pb-sibling-hidden' : ''}">Preview</span>
         <div class="pb-dd-anchor ${hideSubject ? 'pb-sibling-hidden' : ''}">
           <button type="button" class="pb-trigger pb-trigger-sub" data-pb-toggle="subject" aria-expanded="${this.openMenu === 'subject'}" data-pb-dir="${this.openMenu === 'subject' ? dir : ''}">
-            <span>${subjObj.label}</span><span class="pb-caret">▾</span>
+            <span>${subjObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
           </button>
           ${subjectMenuHtml}
         </div>
         <div class="pb-dd-anchor ${hideBoard ? 'pb-sibling-hidden' : ''}">
           <button type="button" class="pb-trigger pb-trigger-sub" data-pb-toggle="board" aria-expanded="${this.openMenu === 'board'}" data-pb-dir="${this.openMenu === 'board' ? dir : ''}">
-            <span>${boardObj.label}</span><span class="pb-caret">▾</span>
+            <span>${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
           </button>
           ${boardMenuHtml}
         </div>
