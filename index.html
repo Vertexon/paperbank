@@ -236,9 +236,9 @@ h1, h2, h3 {
 .brand-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 18.5px;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-size: 24px;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   color: var(--ink);
 }
 
@@ -1533,7 +1533,7 @@ h1, h2, h3 {
 .pb-brand-bar {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -2411,18 +2411,31 @@ h1, h2, h3 {
     padding: 10px 16px;
     height: auto;
     min-height: 58px;
-    gap: 12px;
-    flex-wrap: nowrap;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+    align-items: center;
   }
   .pb-brand-bar {
-    min-width: 0;
-    flex: 1;
+    display: contents;
+  }
+  .brand-lockup {
+    order: 1;
+  }
+  .brand-title {
+    font-size: 22px;
   }
   .portal-header-right {
     display: none;
   }
   .mobile-menu-btn {
     display: inline-flex;
+    order: 2;
+    margin-left: auto;
+  }
+  .pb-switcher {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
   }
   .pb-dropdown-panel.wide {
     min-width: 280px;
