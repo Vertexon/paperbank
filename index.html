@@ -2409,6 +2409,8 @@ h1, h2, h3 {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
+  min-width: 38px;
+  text-align: center;
   padding: 1px 6px;
   background: var(--surface-alt);
   border: 1px solid var(--border-strong);
@@ -2446,6 +2448,166 @@ h1, h2, h3 {
   background: var(--surface);
   color: var(--ink-secondary);
   text-transform: uppercase;
+}
+
+/* A-Level MCQ Options */
+.al-mcq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.al-mcq-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.al-mcq-option:hover:not(:disabled) {
+  border-color: var(--brand);
+  background: var(--surface-hover);
+}
+
+.al-mcq-option:disabled {
+  cursor: default;
+}
+
+.al-mcq-option.selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.al-mcq-option.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.al-mcq-option.wrong {
+  border-color: var(--danger);
+  border-style: dashed;
+  background: var(--danger-bg);
+}
+
+.al-mcq-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.al-mcq-option.selected .al-mcq-letter {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+.al-mcq-option.correct .al-mcq-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+
+.al-mcq-option.wrong .al-mcq-letter {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.al-mcq-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Level of Response (LoR) Band Descriptors */
+.al-lor-panel {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px 14px;
+}
+
+.al-lor-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  margin-bottom: 8px;
+}
+
+.al-lor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.al-lor-band {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.al-lor-band.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+.al-lor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.al-lor-band.active .al-lor-head {
+  color: var(--brand);
+}
+
+.al-ms-legend {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.al-ms-legend code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 4px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
 }
 
 @media (max-width: 960px) {
@@ -11248,6 +11410,7 @@ const ALEVEL_SPECS = {
           chooseOne: true,
           topics: [
             { id: 'sec9', code: 'Section 9', name: 'Astrophysics' },
+            { id: 'sec11', code: 'Section 11', name: 'Engineering physics' },
             { id: 'sec12', code: 'Section 12', name: 'Turning points in physics' }
           ]
         }
@@ -11428,25 +11591,26 @@ const ALEVEL_MATHS_PURE = [
     difficulty: 1,
     totalMarks: 4,
     answerType: 'numerical',
-    stem: 'The polynomial $f(x) = 2x^3 + ax^2 - 11x + b$, where $a$ and $b$ are constants, has $(x - 2)$ as a factor. When $f(x)$ is divided by $(x + 1)$, the remainder is $6$. Find the value of $a - b$.',
+    stem: 'The polynomial $f(x) = 2x^3 + ax^2 - 11x + b$, where $a$ and $b$ are constants, has $(x - 2)$ as a factor. When $f(x)$ is divided by $(x + 1)$, the quotient is a quadratic polynomial $Q(x)$ and the remainder is $6$, so that $f(x) \\equiv (x + 1)Q(x) + 6$. Find the value of $a - b$.',
     diagram: null,
     numerical: {
       value: 9,
       unit: null,
       unitRequired: false,
       displayAnswer: '$9$',
-      relTol: 0.015,
-      absTol: 1e-6
+      relTol: 1e-6,
+      absTol: 1e-6,
+      strictTol: true
     },
     markScheme: [
       { code: 'M1', marks: 1, text: 'Applies the factor theorem $f(2) = 0$ to obtain $16 + 4a - 22 + b = 0$, i.e. $4a + b = 6$.' },
-      { code: 'M1', marks: 1, text: 'Applies the remainder theorem $f(-1) = 6$ to obtain $-2 + a + 11 + b = 6$, i.e. $a + b = -3$.' },
-      { code: 'A1', marks: 1, text: 'Solves simultaneously to find $a = 3$ and $b = -6$.' },
+      { code: 'M1', marks: 1, text: 'Substitutes $x = -1$ into the division identity $f(x) \\equiv (x + 1)Q(x) + 6$ to get $f(-1) = 6$, i.e. $a + b = -3$ (allow polynomial division by $(x + 1)$ giving remainder $a + b + 9 = 6$, or Remainder Theorem on OCR A 1.02k).' },
+      { code: 'dM1', marks: 1, text: 'Solves the two simultaneous equations accurately to obtain $a = 3$ and $b = -6$.' },
       { code: 'A1', marks: 1, text: 'Calculates $a - b = 3 - (-6) = 9$.' }
     ],
     modelSolution: [
       'By the factor theorem, $f(2) = 0$: $2(2)^3 + a(2)^2 - 11(2) + b = 0 \\implies 16 + 4a - 22 + b = 0 \\implies 4a + b = 6$.',
-      'By the remainder theorem, $f(-1) = 6$: $2(-1)^3 + a(-1)^2 - 11(-1) + b = 6 \\implies -2 + a + 11 + b = 6 \\implies a + b = -3$.',
+      'Using the division identity $f(x) \\equiv (x + 1)Q(x) + 6$ at $x = -1$ (so the $(x + 1)Q(x)$ term vanishes): $f(-1) = 6 \\implies 2(-1)^3 + a(-1)^2 - 11(-1) + b = 6 \\implies -2 + a + 11 + b = 6 \\implies a + b = -3$. (Equivalently, algebraic long division of $f(x)$ by $(x + 1)$ leaves remainder $a + b + 9 = 6$; on OCR A 1.02k this also follows directly from the named Remainder Theorem.)',
       'Subtract the second equation from the first: $3a = 9 \\implies a = 3$.',
       'Substitute back: $3 + b = -3 \\implies b = -6$.',
       'Therefore $a - b = 3 - (-6) = 9$.'
@@ -11481,8 +11645,8 @@ const ALEVEL_MATHS_PURE = [
         marks: 2,
         displayAnswer: '$\\dfrac{23}{10}$',
         markScheme: [
-          { code: 'M1', marks: 1, text: 'Substitutes $x = 3$ into the partial-fraction form: $2 + \\dfrac{3}{2} - \\dfrac{4}{4} - \\dfrac{1}{5}$.' },
-          { code: 'A1', marks: 1, text: 'Simplifies accurately to $\\dfrac{23}{10}$ (matching $\\dfrac{54 + 18 - 15 - 11}{4 \\times 5} = \\dfrac{46}{20} = \\dfrac{23}{10}$).' }
+          { code: 'dM1', marks: 1, text: 'Substitutes $x = 3$ into their partial-fraction form from part (a): $2 + \\dfrac{3}{2} - \\dfrac{4}{4} - \\dfrac{1}{5}$.' },
+          { code: 'A1ft', marks: 1, text: 'Simplifies accurately to $\\dfrac{23}{10}$ (matching $\\dfrac{54 + 18 - 15 - 11}{4 \\times 5} = \\dfrac{46}{20} = \\dfrac{23}{10}$; follow through correctly from part (a)).' }
         ]
       }
     ]
@@ -11951,19 +12115,20 @@ const ALEVEL_MATHS_PURE = [
     stem: 'The diagram shows a circular sector $OAB$ of radius $10\\text{ cm}$ and central angle $\\theta = 1.2\\text{ radians}$. Find the area of the shaded minor segment bounded by the chord $AB$ and the arc $AB$. Give your answer in $\\text{cm}^2$ to $2$ decimal places.',
     diagram: '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circular sector OAB of radius 10 cm and central angle 1.2 rad with shaded minor segment bounded by chord AB"><path d="M 105.5 61.1 A 132 132 0 0 1 254.5 61.1 Z" fill="currentColor" fill-opacity="0.18" stroke="none"/><path d="M 180 170 L 105.5 61.1 A 132 132 0 0 1 254.5 61.1 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="105.5" y1="61.1" x2="254.5" y2="61.1" stroke="currentColor" stroke-width="1.6"/><path d="M 161.9 143.6 A 32 32 0 0 1 198.1 143.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="180" cy="170" r="2.8" fill="currentColor"/><circle cx="105.5" cy="61.1" r="2.8" fill="currentColor"/><circle cx="254.5" cy="61.1" r="2.8" fill="currentColor"/><text x="180" y="188" fill="currentColor" font-size="13.5" font-style="italic" font-family="serif" text-anchor="middle">O</text><text x="95" y="57" fill="currentColor" font-size="13.5" font-style="italic" font-family="serif" text-anchor="end">B</text><text x="265" y="57" fill="currentColor" font-size="13.5" font-style="italic" font-family="serif" text-anchor="start">A</text><text x="180" y="128" fill="currentColor" font-size="12" font-family="sans-serif" text-anchor="middle">1.2 rad</text><text x="131" y="125" fill="currentColor" font-size="12" font-family="sans-serif" text-anchor="end">10 cm</text><text x="229" y="125" fill="currentColor" font-size="12" font-family="sans-serif" text-anchor="start">10 cm</text><text x="352" y="190" fill="currentColor" font-size="10.5" fill-opacity="0.65" font-family="sans-serif" text-anchor="end">Diagram not to scale</text></svg>',
     numerical: {
-      value: 13.4,
+      value: 13.398046,
       unit: null,
       unitRequired: false,
       displayAnswer: '$13.40\\text{ cm}^2$',
-      relTol: 0.015,
-      absTol: 1e-6
+      relTol: 0.0003,
+      absTol: 0.0055,
+      strictTol: true
     },
     markScheme: [
       { code: 'M1', marks: 1, text: 'Computes sector area: $\\dfrac{1}{2} r^2 \\theta = \\dfrac{1}{2}(10)^2(1.2)$.' },
       { code: 'A1', marks: 1, text: 'Obtains sector area $= 60\\text{ cm}^2$.' },
       { code: 'M1', marks: 1, text: 'Computes triangle $OAB$ area: $\\dfrac{1}{2} r^2 \\sin\\theta = \\dfrac{1}{2}(10)^2 \\sin(1.2)$ (in radians).' },
-      { code: 'A1', marks: 1, text: 'Obtains triangle area $= 50 \\sin(1.2) = 46.60195\\ldots\\text{ cm}^2$.' },
-      { code: 'A1', marks: 1, text: 'Subtracts to give segment area $= 60 - 46.60195 = 13.40\\text{ cm}^2$ (to $2$ d.p.).' }
+      { code: 'dM1', marks: 1, text: 'Subtracts triangle area ($50 \\sin(1.2) = 46.60195\\ldots\\text{ cm}^2$) from sector area.' },
+      { code: 'A1', marks: 1, text: 'Obtains segment area $= 60 - 46.60195 = 13.40\\text{ cm}^2$ (to $2$ d.p.; allow $13.4$).' }
     ],
     modelSolution: [
       'Area of sector $OAB = \\dfrac{1}{2} r^2 \\theta = \\dfrac{1}{2} \\times 10^2 \\times 1.2 = 60\\text{ cm}^2$.',
@@ -12430,19 +12595,20 @@ const ALEVEL_MATHS_PURE = [
     stem: 'Let $f(x) = xe^x - 4$. Taking $x_0 = 1$ as a first approximation to the root of $f(x) = 0$, apply the Newton&ndash;Raphson method twice to find $x_2$ to $4$ decimal places.',
     diagram: null,
     numerical: {
-      value: 1.203,
+      value: 1.202973,
       unit: null,
       unitRequired: false,
       displayAnswer: '$1.2030$',
-      relTol: 0.015,
-      absTol: 1e-6
+      relTol: 0.00005,
+      absTol: 0.00008,
+      strictTol: true
     },
     markScheme: [
       { code: 'M1', marks: 1, text: 'Differentiates $f(x)$ using the product rule: $f\'(x) = (x + 1)e^x$.' },
       { code: 'M1', marks: 1, text: 'Writes the Newton&ndash;Raphson formula $x_{n+1} = x_n - \\dfrac{x_n e^{x_n} - 4}{(x_n + 1)e^{x_n}}$.' },
       { code: 'A1', marks: 1, text: 'Computes $x_1 = 1 - \\dfrac{e - 4}{2e} = 1.2357589\\ldots \\approx 1.2358$.' },
-      { code: 'M1', marks: 1, text: 'Substitutes full-precision $x_1$ into the formula: $f(x_1) \\approx 0.25223$, $f\'(x_1) \\approx 7.69322$.' },
-      { code: 'A1', marks: 1, text: 'Obtains $x_2 = 1.2029726\\ldots \\approx 1.2030$ (to $4$ d.p.).' }
+      { code: 'dM1', marks: 1, text: 'Substitutes full-precision $x_1$ into the formula: $f(x_1) \\approx 0.25223$, $f\'(x_1) \\approx 7.69322$.' },
+      { code: 'A1', marks: 1, text: 'Obtains $x_2 = 1.2029726\\ldots \\approx 1.2030$ (to $4$ d.p.; allow $1.203$).' }
     ],
     modelSolution: [
       'Differentiate using the product rule: $f\'(x) = 1 \\cdot e^x + x e^x = (x + 1)e^x$.',
@@ -12467,12 +12633,13 @@ const ALEVEL_MATHS_PURE = [
     stem: 'Two points $A$ and $B$ have position vectors $\\mathbf{a} = 2\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}$ and $\\mathbf{b} = -\\mathbf{i} + 2\\mathbf{j} + 2\\mathbf{k}$ relative to the origin $O$. Using triangle $OAB$ and the cosine rule, find the angle $\\angle AOB$ in degrees, correct to $1$ decimal place.',
     diagram: null,
     numerical: {
-      value: 79.0,
+      value: 79.0194,
       unit: null,
       unitRequired: false,
       displayAnswer: '$79.0^{\\circ}$',
-      relTol: 0.015,
-      absTol: 1e-6
+      relTol: 0.001,
+      absTol: 0.055,
+      strictTol: true
     },
     markScheme: [
       { code: 'B1', marks: 1, text: 'Computes $|\\mathbf{a}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$ and $|\\mathbf{b}| = \\sqrt{(-1)^2 + 2^2 + 2^2} = \\sqrt{9} = 3$.' },
@@ -12596,7 +12763,7 @@ const ALEVEL_MATHS_STATS = [
     difficulty: 2,
     answerType: 'multipart',
     totalMarks: 7,
-    stem: 'A sixth-form college has $800$ students enrolled across four year groups, as shown in the table below. The principal wishes to select a sample of $64$ students to review the canteen menu.<br><br><table class="option-table" style="max-width:440px;margin:10px 0;"><thead><tr><th>Year group</th><th>Year 10</th><th>Year 11</th><th>Year 12</th><th>Year 13</th></tr></thead><tbody><tr><td>Number of students</td><td>$240$</td><td>$210$</td><td>$195$</td><td>$155$</td></tr></tbody></table>',
+    stem: 'A secondary school (with a sixth form) has $800$ students enrolled across four year groups, as shown in the table below. The headteacher wishes to select a sample of $64$ students to review the canteen menu.<br><br><table class="option-table" style="max-width:440px;margin:10px 0;"><thead><tr><th>Year group</th><th>Year 10</th><th>Year 11</th><th>Year 12</th><th>Year 13</th></tr></thead><tbody><tr><td>Number of students</td><td>$240$</td><td>$210$</td><td>$195$</td><td>$155$</td></tr></tbody></table>',
     diagram: null,
     parts: [
       {
@@ -12612,7 +12779,7 @@ const ALEVEL_MATHS_STATS = [
       },
       {
         label: '(b)',
-        prompt: 'Describe how the principal could instead obtain a systematic sample of $64$ students from an alphabetical list of all $800$ students numbered $1$ to $800$.',
+        prompt: 'Describe how the headteacher could instead obtain a systematic sample of $64$ students from an alphabetical list of all $800$ students numbered $1$ to $800$.',
         marks: 2,
         displayAnswer: 'Interval $k = \\frac{800}{64} = 12.5$ (use $12$, selecting a random start from $1$ to $12$ and taking every $12$th student until $64$ are chosen; or round $r + 12.5j$ consistently).',
         markScheme: [
@@ -12626,15 +12793,15 @@ const ALEVEL_MATHS_STATS = [
         marks: 2,
         displayAnswer: 'Advantage: guarantees exact proportional representation of every year group. Limitation: requires knowing the year group of every student in advance and can still be biased if students are not chosen randomly within each stratum.',
         markScheme: [
-          { code: 'B1', marks: 1, text: 'States a valid advantage: stratified sampling guarantees that each year group is represented in proportion to its size (reducing sampling variance and avoiding under-representing Year 13).' },
-          { code: 'B1', marks: 1, text: 'States a valid limitation: requires an accurate, categorised sampling frame (must know every student\'s year group beforehand), or rounding can slightly distort exact proportions, or sorting into strata takes more administrative effort than systematic sampling.' }
+          { code: 'E1', marks: 1, text: 'States a valid advantage: stratified sampling guarantees that each year group is represented in proportion to its size (reducing sampling variance and avoiding under-representing Year 13; OWTTE).' },
+          { code: 'E1', marks: 1, text: 'States a valid limitation: requires an accurate, categorised sampling frame (must know every student\'s year group beforehand), or rounding can slightly distort exact proportions, or sorting into strata takes more administrative effort than systematic sampling (OWTTE).' }
         ]
       }
     ],
     modelSolution: [
       '<strong>(a)</strong> The sampling fraction is $\\dfrac{64}{800} = 0.08$. Multiply each stratum size by $0.08$:<br>• Year 10: $240 \\times 0.08 = 19.2 \\to 19$<br>• Year 11: $210 \\times 0.08 = 16.8 \\to 17$<br>• Year 12: $195 \\times 0.08 = 15.6 \\to 16$<br>• Year 13: $155 \\times 0.08 = 12.4 \\to 12$<br>Check: $19 + 17 + 16 + 12 = 64$.',
       '<strong>(b)</strong> Calculate the sampling interval $k = \\dfrac{800}{64} = 12.5$. Since $12.5$ is not an integer, use $k = 12$ (note that using $13$ gives only $\\lfloor 800/13 \\rfloor = 61$ students without wrapping around). Generate a random integer $r$ between $1$ and $12$ inclusive, select student $r$, and then select every $12$th student ($r, r+12, r+24, \\dots$) until $64$ students have been chosen. (Alternatively, pick a random starting point $r \\in [0, 12.5)$ and select the students corresponding to $\\lceil r + 12.5j \\rceil$ for $j = 0, 1, \\dots, 63$.)',
-      '<strong>(c)</strong> <em>Advantage:</em> Stratified sampling ensures every year group appears in the sample in proportion to the college population, preventing any year group from being over- or under-represented by chance. <em>Limitation:</em> It requires complete prior knowledge of the sampling frame split by year group (and simple random sampling must still be carried out inside each stratum).'
+      '<strong>(c)</strong> <em>Advantage:</em> Stratified sampling ensures every year group appears in the sample in proportion to the school population, preventing any year group from being over- or under-represented by chance. <em>Limitation:</em> It requires complete prior knowledge of the sampling frame split by year group (and simple random sampling must still be carried out inside each stratum).'
     ]
   },
 
@@ -12667,9 +12834,9 @@ const ALEVEL_MATHS_STATS = [
         marks: 3,
         displayAnswer: 'Lower fence $= -3.75\\text{ min}$, upper fence $= 52.9\\text{ min}$ ($\\frac{635}{12}$). $3\\text{ min}$ is not an outlier; $58\\text{ min}$ is an outlier.',
         markScheme: [
-          { code: 'M1', marks: 1, text: 'Calculates $\\text{IQR} = Q_3 - Q_1 = \\dfrac{95}{3} - 17.5 = \\dfrac{85}{6} \\approx 14.17$ minutes (allow follow-through from part (a)).' },
-          { code: 'A1', marks: 1, text: 'Obtains both outlier boundaries: $Q_1 - 1.5\\,\\text{IQR} = -3.75$ min and $Q_3 + 1.5\\,\\text{IQR} = \\dfrac{635}{12} \\approx 52.9$ min.' },
-          { code: 'A1', marks: 1, text: 'Concludes correctly: $3 > -3.75$ so the shortest wait ($3$ min) is <strong>not</strong> an outlier; $58 > 52.9$ so the longest wait ($58$ min) <strong>is</strong> an outlier.' }
+          { code: 'M1', marks: 1, text: 'Calculates $\\text{IQR} = Q_3 - Q_1 = \\dfrac{95}{3} - 17.5 = \\dfrac{85}{6} \\approx 14.17$ minutes (allow ecf / follow-through from part (a)).' },
+          { code: 'A1ft', marks: 1, text: 'Obtains both outlier boundaries: $Q_1 - 1.5\\,\\text{IQR} = -3.75$ min and $Q_3 + 1.5\\,\\text{IQR} = \\dfrac{635}{12} \\approx 52.9$ min (follow through from part (a)).' },
+          { code: 'E1', marks: 1, text: 'Concludes correctly: $3 > -3.75$ so the shortest wait ($3$ min) is <strong>not</strong> an outlier; $58 > 52.9$ so the longest wait ($58$ min) <strong>is</strong> an outlier (OWTTE).' }
         ]
       }
     ],
@@ -12681,7 +12848,7 @@ const ALEVEL_MATHS_STATS = [
   {
     id: 'alm-s04',
     subject: 'maths',
-    boards: { edexcel: 's2', aqa: 'L', ocr: '2.02' },
+    boards: { edexcel: 's2' },
     difficulty: 3,
     answerType: 'multipart',
     totalMarks: 8,
@@ -12708,8 +12875,8 @@ const ALEVEL_MATHS_STATS = [
         markScheme: [
           { code: 'M1', marks: 1, text: 'Recovers original uncoded totals: $\\sum x = 20 \\times 126 = 2520$ and $\\sum x^2 = 20(\\sigma_x^2 + \\bar{x}^2) = 20(100 + 15876) = 319\\,520$.' },
           { code: 'A1', marks: 1, text: 'Computes new mean $= \\dfrac{2520 + 147}{21} = \\dfrac{2667}{21} = 127\\text{ mm}$.' },
-          { code: 'M1', marks: 1, text: 'Computes new $\\sum x^2 = 319\\,520 + 147^2 = 319\\,520 + 21\\,609 = 341\\,129$ and substitutes into $\\sqrt{\\dfrac{341\\,129}{21} - 127^2}$.' },
-          { code: 'A1', marks: 1, text: 'Obtains $\\sigma_{\\text{new}} = \\sqrt{16\\,244.238 - 16\\,129} = \\sqrt{115.238} \\approx 10.7\\text{ mm}$ (3 s.f.).' }
+          { code: 'dM1', marks: 1, text: 'Computes new $\\sum x^2 = 319\\,520 + 147^2 = 319\\,520 + 21\\,609 = 341\\,129$ and substitutes into $\\sqrt{\\dfrac{341\\,129}{21} - 127^2}$.' },
+          { code: 'A1ft', marks: 1, text: 'Obtains $\\sigma_{\\text{new}} = \\sqrt{16\\,244.238 - 16\\,129} = \\sqrt{115.238} \\approx 10.7\\text{ mm}$ (3 s.f.; allow ecf from part (a)).' }
         ]
       }
     ],
@@ -12969,8 +13136,8 @@ const ALEVEL_MATHS_STATS = [
         displayAnswer: '$0.317$ (3 s.f.)',
         markScheme: [
           { code: 'M1', marks: 1, text: 'Rewrites $P(W > 210 \\mid W > 185) = \\dfrac{P(W > 210)}{P(W > 185)}$ and notes $P(W > 185) = 1 - 0.08 = 0.92$.' },
-          { code: 'A1', marks: 1, text: 'Finds $P(W > 210) = P\\!\\left(Z > \\dfrac{210 - 202.971}{12.790}\\right) = P(Z > 0.5495) = 0.2913$.' },
-          { code: 'A1', marks: 1, text: 'Divides: $\\dfrac{0.2913}{0.92} = 0.3167 \\approx 0.317$ (3 s.f.).' }
+          { code: 'A1ft', marks: 1, text: 'Finds $P(W > 210) = P\\!\\left(Z > \\dfrac{210 - 202.971}{12.790}\\right) = P(Z > 0.5495) = 0.2913$ (ecf from $\\mu, \\sigma$ in part (a)).' },
+          { code: 'A1ft', marks: 1, text: 'Divides: $\\dfrac{0.2913}{0.92} = 0.3167 \\approx 0.317$ (3 s.f.; ecf from part (a)).' }
         ]
       },
       {
@@ -12993,25 +13160,26 @@ const ALEVEL_MATHS_STATS = [
   {
     id: 'alm-s12',
     subject: 'maths',
-    boards: { edexcel: 's4', aqa: 'N', ocr: '2.04' },
+    boards: { edexcel: 's4' },
     difficulty: 4,
     answerType: 'numerical',
     totalMarks: 4,
     stem: 'A random variable $X$ has the binomial distribution $X \\sim B(150,\\, 0.30)$.<br><br>Using a suitable normal approximation <strong>with a continuity correction</strong>, estimate $P(X \\ge 55)$, giving your answer to $4$ decimal places.',
     diagram: null,
     numerical: {
-      value: 0.0453,
+      value: 0.045261,
       unit: null,
       unitRequired: false,
-      relTol: 0.015,
-      absTol: 0.0008,
+      relTol: 0.0055,
+      absTol: 0.000245,
+      strictTol: true,
       displayAnswer: '$0.0453$'
     },
     markScheme: [
       { code: 'B1', marks: 1, text: 'States parameters $\\mu = np = 45$ and $\\sigma^2 = np(1-p) = 31.5$ (so $Y \\sim N(45,\\, 31.5)$, $\\sigma = \\sqrt{31.5} \\approx 5.6125$).' },
       { code: 'B1', marks: 1, text: 'Applies the continuity correction correctly: $P(X \\ge 55) \\approx P(Y > 54.5)$.' },
       { code: 'M1', marks: 1, text: 'Standardises: $z = \\dfrac{54.5 - 45}{\\sqrt{31.5}} = 1.6927$ and evaluates $1 - \\Phi(1.6927)$.' },
-      { code: 'A1', marks: 1, text: 'Obtains $0.0453$ (4 d.p.; note omitting the continuity correction gives $0.0374$, which loses accuracy marks).' }
+      { code: 'A1', marks: 1, text: 'Obtains $0.0453$ (4 d.p.; allow $0.0455$ from 2 d.p. $z$-table $z = 1.69$; note omitting the continuity correction gives $0.0374$, which loses accuracy marks).' }
     ],
     modelSolution: [
       'Check suitability: $n = 150$ is large and $np = 45 > 5$, $n(1-p) = 105 > 5$ (and $p = 0.30$ is not too close to $0$ or $1$).',
@@ -13060,7 +13228,7 @@ const ALEVEL_MATHS_STATS = [
         displayAnswer: 'Actual significance level $= 3.22\\%$ ($0.0322$). Reject $H_0$: sufficient evidence that the proportion has changed.',
         markScheme: [
           { code: 'B1', marks: 1, text: 'Computes actual significance level $= P(X \\le 2) + P(X \\ge 13) = 0.010596 + 0.021594 = 0.03219 \\approx 3.22\\%$.' },
-          { code: 'A1', marks: 1, text: 'Since $2$ lies in the critical region ($X \\le 2$), rejects $H_0$ and concludes in context that there is sufficient evidence at the $5\\%$ significance level that the proportion of customers buying compost bags has changed.' }
+          { code: 'E1', marks: 1, text: 'Since $2$ lies in the critical region ($X \\le 2$), rejects $H_0$ and concludes in context that there is sufficient evidence at the $5\\%$ significance level that the proportion of customers buying compost bags has changed (OWTTE).' }
         ]
       }
     ],
@@ -13115,6 +13283,388 @@ const ALEVEL_MATHS_STATS = [
       '<strong>Hypotheses:</strong> Let $\\rho$ be the population product moment correlation coefficient between daily maximum temperature and daily cloud cover. Since the question asks whether there is <em>linear correlation</em> (without specifying positive or negative), use a two-tailed test: $$H_0: \\rho = 0, \\qquad H_1: \\rho \\ne 0.$$',
       '<strong>Critical region:</strong> For a two-tailed test at the $5\\%$ significance level, we put $2.5\\%$ in each tail. From the table for $n = 12$, the critical values are $r_{\\text{crit}} = \\pm 0.5760$. The critical region is $r < -0.5760$ or $r > 0.5760$.',
       '<strong>Comparison &amp; conclusion:</strong> Since the observed value $r = -0.614 < -0.5760$ (i.e. $|-0.614| > 0.5760$), it falls in the critical region, so we <strong>reject $H_0$</strong>. There is sufficient evidence at the $5\\%$ level of significance to suggest that there is linear correlation (specifically, negative linear correlation) between daily maximum temperature and daily cloud cover.'
+    ]
+  },
+
+  // ── Board-Specific Replacements (AQA & OCR A) ──────────────────────────────
+  {
+    id: 'alm-s16',
+    subject: 'maths',
+    boards: { aqa: 'N', ocr: '2.04' },
+    difficulty: 4,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'A discrete random variable $X$ has probability mass function given by $$P(X = x) = k(2x - 1), \\qquad x = 1, 2, 3, 4, 5,$$ where $k$ is a positive constant.',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Show that $k = \\dfrac{1}{25}$, and find $P(X \\ge 4)$.',
+        marks: 2,
+        displayAnswer: '$k = \\dfrac{1}{25}$, $P(X \\ge 4) = \\dfrac{16}{25} = 0.64$',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Uses $\\sum P(X = x) = 1$: $k(1 + 3 + 5 + 7 + 9) = 25k = 1 \\implies k = \\dfrac{1}{25}$ (AG).' },
+          { code: 'A1', marks: 1, text: 'Calculates $P(X \\ge 4) = P(X = 4) + P(X = 5) = \\dfrac{7 + 9}{25} = \\dfrac{16}{25} = 0.64$.' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'A sequence of $n$ independent observations of $X$ is recorded. Find the least integer value of $n$ such that the probability of observing <strong>at least one</strong> value with $X \\ge 4$ exceeds $0.995$.',
+        marks: 4,
+        displayAnswer: '$n = 6$',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Uses the complement event: $1 - P(\\text{no } X \\ge 4) = 1 - (0.36)^n > 0.995$, i.e. $0.36^n < 0.005$ (allow ecf from $1 - p$ in part (a)).' },
+          { code: 'dM1', marks: 1, text: 'Takes logarithms of both sides: $n \\ln(0.36) < \\ln(0.005)$ (dependent on previous M1).' },
+          { code: 'A1', marks: 1, text: 'Divides by negative $\\ln(0.36)$ and reverses inequality to obtain $n > \\dfrac{\\ln(0.005)}{\\ln(0.36)} = 5.186\\ldots$' },
+          { code: 'A1', marks: 1, text: 'Concludes the least integer value is $n = 6$.' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> Since the probabilities must sum to $1$: $$k[(2(1)-1)+(2(2)-1)+(2(3)-1)+(2(4)-1)+(2(5)-1)] = k(1+3+5+7+9) = 25k = 1 \\implies k = \\frac{1}{25}.$$ Thus $P(X \\ge 4) = P(X = 4) + P(X = 5) = \\frac{7}{25} + \\frac{9}{25} = \\frac{16}{25} = 0.64$.',
+      '<strong>(b)</strong> For a single observation, $P(X < 4) = 1 - 0.64 = 0.36$. For $n$ independent observations: $$P(\\text{at least one } X \\ge 4) = 1 - 0.36^n > 0.995 \\implies 0.36^n < 0.005.$$ Taking natural logarithms: $n \\ln(0.36) < \\ln(0.005)$. Since $\\ln(0.36) < 0$, dividing reverses the inequality: $$n > \\frac{\\ln(0.005)}{\\ln(0.36)} = \\frac{-5.2983}{-1.0217} = 5.186\\ldots$$ Therefore the least integer value is $n = 6$. (Check: $1 - 0.36^5 = 0.99395 < 0.995$; $1 - 0.36^6 = 0.99782 > 0.995$.)'
+    ]
+  },
+  {
+    id: 'alm-s17',
+    subject: 'maths',
+    boards: { aqa: 'L', ocr: '2.02' },
+    difficulty: 3,
+    answerType: 'multipart',
+    totalMarks: 7,
+    stem: 'The diameters, $x\\text{ mm}$, of a complete batch of $20$ precision steel rods are summarised by $\\sum x = 2520$ and $\\sum x^2 = 319\\,520$. Treating the batch as a population, use $\\sigma = \\sqrt{\\dfrac{\\sum x^2}{n} - \\bar{x}^2}$.',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Calculate the mean $\\bar{x}$ and standard deviation $\\sigma$ of the diameters.',
+        marks: 3,
+        displayAnswer: '$\\bar{x} = 126\\text{ mm}$, $\\sigma = 10\\text{ mm}$',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'Computes $\\bar{x} = \\dfrac{2520}{20} = 126\\text{ mm}$.' },
+          { code: 'M1', marks: 1, text: 'Substitutes into $\\sigma = \\sqrt{\\dfrac{319\\,520}{20} - 126^2} = \\sqrt{15\\,976 - 15\\,876}$.' },
+          { code: 'A1', marks: 1, text: 'Obtains $\\sigma = \\sqrt{100} = 10\\text{ mm}$ (allow $s = 10.3\\text{ mm}$ if candidate explicitly uses the $n - 1$ sample divisor).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'A $21$st steel rod of diameter $147\\text{ mm}$ is added to the batch. Calculate the new mean and new standard deviation of all $21$ diameters, giving the standard deviation to $3$ significant figures.',
+        marks: 2,
+        displayAnswer: 'New mean $= 127\\text{ mm}$, new standard deviation $= 10.7\\text{ mm}$ (3 s.f.)',
+        markScheme: [
+          { code: 'A1', marks: 1, text: 'Computes new mean $= \\dfrac{2520 + 147}{21} = \\dfrac{2667}{21} = 127\\text{ mm}$.' },
+          { code: 'A1ft', marks: 1, text: 'Computes new $\\sum x^2 = 319\\,520 + 147^2 = 341\\,129$ and obtains $\\sigma_{\\text{new}} = \\sqrt{\\dfrac{341\\,129}{21} - 127^2} = 10.7\\text{ mm}$ (3 s.f.; allow ecf on $\\bar{x}_{\\text{new}}$).' }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'Suppose instead that one rod of diameter $125\\text{ mm}$ had been misrecorded as $215\\text{ mm}$. State which pair of summary measures (mean &amp; standard deviation, or median &amp; IQR) would be more appropriate to summarise the batch, and explain why.',
+        marks: 2,
+        displayAnswer: 'Median and IQR — resistant to extreme outliers, unlike the mean and standard deviation.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'States the <strong>median and interquartile range (IQR)</strong>.' },
+          { code: 'E1', marks: 1, text: 'Explains that the erroneous extreme value ($215\\text{ mm}$) severely inflates both the mean and the standard deviation because they use every data value (and SD squares deviations), whereas the median and IQR depend only on the central ordering/middle $50\\%$ of the data (OWTTE, ORA).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> Mean: $\\bar{x} = \\dfrac{2520}{20} = 126\\text{ mm}$.<br>Variance: $\\sigma^2 = \\dfrac{319\\,520}{20} - 126^2 = 15\\,976 - 15\\,876 = 100 \\implies \\sigma = 10\\text{ mm}$.',
+      '<strong>(b)</strong> Adding the $21$st rod ($147\\text{ mm}$):<br>• New $\\sum x = 2520 + 147 = 2667 \\implies \\bar{x}_{\\text{new}} = \\dfrac{2667}{21} = 127\\text{ mm}$.<br>• New $\\sum x^2 = 319\\,520 + 147^2 = 341\\,129$.<br>• $\\sigma_{\\text{new}} = \\sqrt{\\dfrac{341\\,129}{21} - 127^2} = \\sqrt{16\\,244.238 - 16\\,129} = \\sqrt{115.238} \\approx 10.7\\text{ mm}$ (3 s.f.).',
+      '<strong>(c)</strong> The <strong>median and IQR</strong> are more appropriate. A single recording error of $215\\text{ mm}$ creates a severe upper outlier that pulls the mean strongly upward and dramatically inflates the standard deviation (since deviations are squared), whereas the median and IQR are resistant to extreme values.'
+    ]
+  },
+
+  // ── Large Data Set (LDS) Questions — Board-Specific ────────────────────────
+  {
+    id: 'alm-lds-ed1',
+    subject: 'maths',
+    boards: { edexcel: 's1' },
+    difficulty: 2,
+    answerType: 'multipart',
+    totalMarks: 5,
+    stem: 'The table below shows a $10$-day excerpt of daily total rainfall from the <strong>Edexcel Large Data Set</strong> for <strong>Heathrow (July 2015)</strong>.<br><br><table class="option-table" style="max-width:520px;margin:10px 0;"><thead><tr><th>Day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>Rainfall (mm)</td><td>$0$</td><td>tr</td><td>$1.4$</td><td>$0$</td><td>$8.6$</td><td>tr</td><td>$3.2$</td><td>$0$</td><td>$0$</td><td>$4.8$</td></tr></tbody></table>',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'State what the entry <code>tr</code> represents in the Edexcel Large Data Set, and calculate the mean daily total rainfall for these $10$ days.',
+        marks: 2,
+        displayAnswer: 'Trace rainfall ($< 0.05\\text{ mm}$); mean $= 1.80\\text{ mm}$ (treating <code>tr</code> as $0$).',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'States <code>tr</code> means <em>trace</em> rainfall — a positive amount less than $0.05\\text{ mm}$ (cannot be measured accurately by the gauge).' },
+          { code: 'A1', marks: 1, text: 'Treats <code>tr</code> as $0$ (allow $0.025$ giving $1.805\\text{ mm}$), sums $18.0\\text{ mm}$, and calculates mean $= \\dfrac{18.0}{10} = 1.80\\text{ mm}$ (allow $1.8\\text{ mm}$).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Give <strong>two</strong> reasons why using these $10$ days is likely to produce a biased estimate of daily mean rainfall across the UK in the Large Data Set, and describe how to obtain a simple random sample of $10$ days from the $184$ days recorded at Heathrow in 2015.',
+        marks: 3,
+        displayAnswer: 'Single inland southern location (Heathrow) &amp; short consecutive July spell (ignores seasonal/weather autocorrelation); number days $1$–$184$ and select $10$ distinct random numbers.',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'Location bias: Heathrow is a single inland station in southern England, so it is unrepresentative of wetter/coastal/northern UK stations (e.g. Camborne or Leuchars; OWTTE).' },
+          { code: 'E1', marks: 1, text: 'Timing / autocorrelation bias: the first $10$ consecutive days of July cover only one short summer spell (not May–October) and consecutive days\' weather is correlated rather than independent (OWTTE).' },
+          { code: 'B1', marks: 1, text: 'SRS method: number all $184$ days at Heathrow in 2015 from $1$ to $184$ and use a random number generator to select $10$ <em>distinct</em> integers (ignoring repeats).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> In the Edexcel Large Data Set, <code>tr</code> stands for <strong>trace</strong>, meaning the daily total rainfall was less than $0.05\\text{ mm}$. When calculating numerical summaries, <code>tr</code> is treated as $0$ (or midpoint $0.025\\text{ mm}$). Sum $= 1.4 + 8.6 + 3.2 + 4.8 = 18.0\\text{ mm}$, so the mean is $\\dfrac{18.0}{10} = 1.80\\text{ mm}$.',
+      '<strong>(b)</strong> <em>Two sources of bias:</em> (1) Only Heathrow (an inland south-east station) is included, which generally has lower rainfall than coastal or northern UK sites such as Camborne and Leuchars. (2) Taking $10$ consecutive days at the start of July ignores seasonal variation across May–October and suffers from weather autocorrelation (rainy spells cluster).<br><em>Simple random sample:</em> Allocate each of the $184$ days in Heathrow 2015 a unique label $1$–$184$ and use a random number generator to draw $10$ distinct integers, discarding any duplicates.'
+    ]
+  },
+  {
+    id: 'alm-lds-ed2',
+    subject: 'maths',
+    boards: { edexcel: 's2' },
+    difficulty: 3,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'The table shows ordered daily mean temperatures ($T\\;{}^{\\circ}\\text{C}$) for $8$ days in <strong>Leuchars (July 2015)</strong> from the <strong>Edexcel Large Data Set</strong>:<br><br><table class="option-table" style="max-width:480px;margin:10px 0;"><thead><tr><th>Day order</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>Temperature (${}^{\\circ}\\text{C}$)</td><td>$13.2$</td><td>$14.0$</td><td>$14.4$</td><td>$14.8$</td><td>$15.2$</td><td>$15.6$</td><td>$16.0$</td><td>$21.6$</td></tr></tbody></table><br>A regression line of daily total sunshine ($s$ hours) on daily mean cloud cover ($c$ oktas) for UK stations in the LDS is modelled by $s = 13.6 - 1.45c$.',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Using the outlier rule $T > Q_3 + 1.5 \\times \\text{IQR}$ (with $Q_1 = 14.2\\;{}^{\\circ}\\text{C}$ and $Q_3 = 15.8\\;{}^{\\circ}\\text{C}$), determine whether $21.6\\;{}^{\\circ}\\text{C}$ is an outlier, and calculate the mean of all $8$ temperatures.',
+        marks: 2,
+        displayAnswer: 'Upper fence $= 18.2\\;{}^{\\circ}\\text{C}$ so $21.6\\;{}^{\\circ}\\text{C}$ is an outlier; mean $= 15.6\\;{}^{\\circ}\\text{C}$.',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Computes $\\text{IQR} = 15.8 - 14.2 = 1.6\\;{}^{\\circ}\\text{C}$ and upper fence $15.8 + 1.5(1.6) = 18.2\\;{}^{\\circ}\\text{C}$; states $21.6 > 18.2$ so it IS an outlier.' },
+          { code: 'A1', marks: 1, text: 'Sums all $8$ temperatures to $124.8$ and calculates mean $= \\dfrac{124.8}{8} = 15.6\\;{}^{\\circ}\\text{C}$.' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Explain why July temperatures in <strong>Perth (Australia)</strong> in the LDS are typically lower than in <strong>Heathrow</strong>, and why <strong>Leuchars</strong> is typically cooler than Heathrow in July.',
+        marks: 2,
+        displayAnswer: 'Perth is in the Southern Hemisphere (winter in July); Leuchars is further north and coastal.',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'Perth lies in the Southern Hemisphere, so July is mid-winter there (whereas July is summer in the UK; OWTTE).' },
+          { code: 'E1', marks: 1, text: 'Leuchars is further north (higher latitude) and on the coast (moderating sea breezes) compared with inland southern Heathrow (OWTTE, ORA).' }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'Interpret the gradient $-1.45$ in context, and explain why the model should <strong>not</strong> be used to predict daily total sunshine when $c = 10$.',
+        marks: 2,
+        displayAnswer: 'Each extra okta of cloud cover is associated with $1.45\\text{ h}$ less sunshine on average; cloud cover is measured from $0$ to $8$ oktas only.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'Interprets $-1.45$: on average, each additional $1$ okta increase in daily mean cloud cover is associated with a decrease of $1.45$ hours of daily total sunshine.' },
+          { code: 'E1', marks: 1, text: 'States cloud cover is measured on a scale of $0$ to $8$ oktas, so $c = 10$ is physically impossible (and also extrapolates outside the data range, predicting negative sunshine $-0.9\\text{ h}$).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> $\\text{IQR} = 15.8 - 14.2 = 1.6\\;{}^{\\circ}\\text{C}$, so the upper fence is $15.8 + 1.5(1.6) = 18.2\\;{}^{\\circ}\\text{C}$. Because $21.6 > 18.2$, $21.6\\;{}^{\\circ}\\text{C}$ is an outlier.<br>Mean: $\\dfrac{13.2 + 14.0 + 14.4 + 14.8 + 15.2 + 15.6 + 16.0 + 21.6}{8} = \\dfrac{124.8}{8} = 15.6\\;{}^{\\circ}\\text{C}$.',
+      '<strong>(b)</strong> Perth is in the Southern Hemisphere, so July falls in its winter season. Leuchars is at a higher (more northern) latitude than Heathrow and sits on the Scottish east coast, where cool sea breezes lower summer temperatures relative to inland southern Heathrow.',
+      '<strong>(c)</strong> The gradient $-1.45$ means that for each extra $1$ okta of daily mean cloud cover, predicted daily total sunshine decreases by $1.45$ hours on average. Cloud cover in oktas only runs from $0$ (clear sky) to $8$ (completely overcast), so $c = 10$ is impossible (and yields a nonsensical negative sunshine value of $-0.9$ hours).'
+    ]
+  },
+  {
+    id: 'alm-lds-ed3',
+    subject: 'maths',
+    boards: { edexcel: 's5' },
+    difficulty: 3,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'The table below shows a $10$-day excerpt of Daily Mean Windspeed ($w$) and Daily Maximum Gust ($g$) at <strong>Camborne (October 1987)</strong> from the <strong>Edexcel Large Data Set</strong>. The sample product moment correlation coefficient (PMCC) between $w$ and $g$ is $r = 0.864$.<br><br><table class="option-table" style="max-width:520px;margin:10px 0;"><thead><tr><th>Day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>Mean windspeed, $w$</td><td>$11$</td><td>$14$</td><td>$18$</td><td>$9$</td><td>$22$</td><td>$16$</td><td>$12$</td><td>$25$</td><td>$19$</td><td>$14$</td></tr><tr><td>Max gust, $g$</td><td>$25$</td><td>$36$</td><td>$31$</td><td>$21$</td><td>$40$</td><td>$39$</td><td>$22$</td><td>$49$</td><td>$32$</td><td>$33$</td></tr></tbody></table><br>Critical values of the PMCC for $n = 10$ (one-tailed): $5\\% = 0.5494$, $1\\% = 0.7155$.',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Test at the $1\\%$ significance level whether there is evidence of <strong>positive</strong> linear correlation between daily mean windspeed and daily maximum gust at Camborne.',
+        marks: 4,
+        displayAnswer: '$H_0: \\rho = 0, H_1: \\rho > 0$; $0.864 > 0.7155$, reject $H_0$; evidence of positive correlation.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'States $H_0: \\rho = 0$ and $H_1: \\rho > 0$ (one-tailed), defining $\\rho$ as the population PMCC between daily mean windspeed and daily maximum gust.' },
+          { code: 'B1', marks: 1, text: 'Selects the correct $1\\%$ one-tailed critical value $0.7155$ for $n = 10$.' },
+          { code: 'M1', marks: 1, text: 'Compares $r = 0.864 > 0.7155$ and states to reject $H_0$.' },
+          { code: 'E1', marks: 1, text: 'Concludes in context: there is sufficient evidence at the $1\\%$ level of significance of positive linear correlation between daily mean windspeed and daily maximum gust at Camborne (OWTTE).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'State the unit used for windspeed and gust in the Edexcel Large Data Set, and explain why missing <code>n/a</code> gust entries during the October 1987 Great Storm must <strong>not</strong> be replaced with $0$.',
+        marks: 2,
+        displayAnswer: 'Knots (kn); replacing missing values with $0$ confuses unrecorded extreme storm data with calm conditions, severely biasing the mean and correlation.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'States the unit is <strong>knots</strong> (allow $\\text{kn}$ / nautical miles per hour).' },
+          { code: 'E1', marks: 1, text: 'Explains that <code>n/a</code> means missing/unrecorded data (e.g. instrument failure during the storm), not zero wind; inserting $0$ would drastically pull down the mean and distort/weaken the correlation (OWTTE).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> Let $\\rho$ be the population PMCC between daily mean windspeed and daily maximum gust at Camborne. $$H_0: \\rho = 0, \\qquad H_1: \\rho > 0.$$ For a one-tailed test at the $1\\%$ significance level with $n = 10$, the critical value is $r_{\\text{crit}} = 0.7155$. Since $0.864 > 0.7155$, we <strong>reject $H_0$</strong>. There is sufficient evidence at the $1\\%$ level of significance to suggest positive linear correlation between daily mean windspeed and daily maximum gust.',
+      '<strong>(b)</strong> Both windspeed and gust are recorded in <strong>knots</strong>. Entries labelled <code>n/a</code> denote missing observations (for instance, anemometers damaged or offline during extreme gusts in the October 1987 Great Storm). Replacing <code>n/a</code> with $0$ falsely records calm weather during a storm, severely underestimating the mean gust and distorting correlation estimates.'
+    ]
+  },
+  {
+    id: 'alm-lds-aq1',
+    subject: 'maths',
+    boards: { aqa: 'L' },
+    difficulty: 2,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'The table below shows a $10$-car excerpt modelled on the <strong>AQA Large Data Set</strong> (DfT car emissions, 2002 &amp; 2016).<br><br><table class="option-table" style="max-width:560px;margin:10px 0;"><thead><tr><th>Car</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9 (EV)</th><th>10 (Petrol)</th></tr></thead><tbody><tr><td>Engine size (cc)</td><td>$998$</td><td>$1199$</td><td>$1242$</td><td>$1388$</td><td>$1498$</td><td>$1596$</td><td>$1798$</td><td>$1999$</td><td>$0$</td><td>$1598$</td></tr><tr><td>$\text{CO}_2$ (g/km)</td><td>$112$</td><td>$118$</td><td>$124$</td><td>$128$</td><td>$134$</td><td>$138$</td><td>$146$</td><td>$160$</td><td>$0$</td><td>$140$</td></tr><tr><td>Mass (kg)</td><td>$1055$</td><td>$1130$</td><td>$1140$</td><td>$1210$</td><td>$1290$</td><td>$1345$</td><td>$1415$</td><td>$1520$</td><td>$1510$</td><td>$0$</td></tr></tbody></table>',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Explain the difference between the zero values recorded for <strong>Car 9 (EV)</strong> and the zero mass recorded for <strong>Car 10 (Petrol)</strong>, and state how each should be handled when analysing mass and $\\text{CO}_2$.',
+        marks: 2,
+        displayAnswer: 'Car 9 zeros are valid (pure electric cars have no engine/tailpipe $\\text{CO}_2$); Car 10 mass $= 0$ is an invalid/missing entry that must be cleaned/excluded from mass calculations.',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'States Car 9 is a genuine/valid zero because a pure electric vehicle has no internal combustion engine and produces zero tailpipe $\\text{CO}_2$ (keep when analysing all cars, or filter out if studying petrol/diesel only; OWTTE).' },
+          { code: 'E1', marks: 1, text: 'States Car 10\'s mass of $0\\text{ kg}$ is physically impossible (missing/corrupt record) and must be excluded / treated as missing data when computing mass statistics (OWTTE).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Calculate the mean and standard deviation of the $\\text{CO}_2$ emissions (in $\\text{g/km}$) for the $8$ petrol/diesel cars <strong>Cars 1–8</strong>.',
+        marks: 2,
+        displayAnswer: 'Mean $= 132.5\\text{ g/km}$; population SD $= 14.6\\text{ g/km}$ (or sample SD $s = 15.6\\text{ g/km}$).',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'Sums Cars 1–8 to $1060$ and computes mean $= \\dfrac{1060}{8} = 132.5\\text{ g/km}$.' },
+          { code: 'A1', marks: 1, text: 'Obtains population SD $\\sigma = 14.6\\text{ g/km}$ ($14.55$) — allow sample SD $s = 15.6\\text{ g/km}$ ($15.56$).' }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'In the AQA LDS, average car mass increased between 2002 and 2016 while average $\\text{CO}_2$ emissions decreased sharply. Suggest <strong>two</strong> real-world reasons for this trend.',
+        marks: 2,
+        displayAnswer: 'More efficient/turbocharged/down-sized engines &amp; hybrids/EVs; stricter EU/UK emissions regulations &amp; stop–start/aerodynamic tech.',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'Any valid technological reason: improved engine efficiency, downsizing/turbocharging, hybrid or electric powertrains, stop–start systems, or improved aerodynamics (OWTTE).' },
+          { code: 'E1', marks: 1, text: 'Second distinct reason: stricter emissions legislation / taxation bands (e.g. VED linked to $\\text{CO}_2$) incentivising lower-emission designs (OWTTE).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> Car 9 is a pure electric vehicle, so having an engine size of $0\\text{ cc}$ and tailpipe $\\text{CO}_2$ of $0\\text{ g/km}$ is physically genuine. By contrast, Car 10 cannot physically have a mass of $0\\text{ kg}$ — this is a missing/corrupt entry that must be removed during data cleaning before calculating mass summaries.',
+      '<strong>(b)</strong> For Cars 1–8: $\\sum x = 112+118+124+128+134+138+146+160 = 1060$, so $\\bar{x} = \\dfrac{1060}{8} = 132.5\\text{ g/km}$.<br>$\\sum (x - \\bar{x})^2 = (-20.5)^2+(-14.5)^2+(-8.5)^2+(-4.5)^2+1.5^2+5.5^2+13.5^2+27.5^2 = 1694$.<br>• Population SD: $\\sigma = \\sqrt{1694/8} = 14.55 \\approx 14.6\\text{ g/km}$.<br>• Sample SD: $s = \\sqrt{1694/7} = 15.56 \\approx 15.6\\text{ g/km}$.',
+      '<strong>(c)</strong> Two key reasons: (1) Major advances in engine efficiency (downsizing, turbocharging, direct injection, stop–start technology) and the introduction of hybrid/electric vehicles cut emissions per km. (2) Stricter EU emissions targets and $\\text{CO}_2$-banded UK Vehicle Excise Duty incentivised manufacturers and buyers to favour lower-emission cars.'
+    ]
+  },
+  {
+    id: 'alm-lds-aq2',
+    subject: 'maths',
+    boards: { aqa: 'O' },
+    difficulty: 3,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'The table below summarises sample counts from the <strong>AQA Large Data Set</strong> (DfT car emissions, 2002 vs 2016) across three English regions:<br><br><table class="option-table" style="max-width:460px;margin:10px 0;"><thead><tr><th>Region</th><th>London</th><th>North West</th><th>South West</th></tr></thead><tbody><tr><td>2002 count (approx.)</td><td>$1180$</td><td>$1040$</td><td>$960$</td></tr><tr><td>2016 count (approx.)</td><td>$1350$</td><td>$1190$</td><td>$1090$</td></tr></tbody></table><br>In 2002, the population mean mass of Ford cars in the South West was $\\mu = 1280\\text{ kg}$ with known standard deviation $\\sigma = 210\\text{ kg}$. A random sample of $40$ Ford cars registered in the South West in 2016 has mean mass $\\bar{x} = 1365\\text{ kg}$. Assume $\\sigma$ is unchanged.',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Carry out a hypothesis test at the $5\\%$ significance level to investigate whether the mean mass of Ford cars registered in the South West <strong>increased</strong> between 2002 and 2016.',
+        marks: 4,
+        displayAnswer: '$H_0: \\mu = 1280, H_1: \\mu > 1280$; $z = 2.56 > 1.6449$ ($p = 0.0052 < 0.05$), reject $H_0$.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'States $H_0: \\mu = 1280$ and $H_1: \\mu > 1280$ (one-tailed), defining $\\mu$ as the population mean mass (kg) of 2016 South West Ford cars.' },
+          { code: 'M1', marks: 1, text: 'States $\\bar{X} \\sim N\\!\\left(1280,\\, \\dfrac{210^2}{40}\\right)$ and calculates $z = \\dfrac{1365 - 1280}{210 / \\sqrt{40}} = 2.560$ (accept $2.56$).' },
+          { code: 'A1', marks: 1, text: 'Compares $z = 2.560 > 1.6449$ (or $p = 0.0052 < 0.05$, or critical value $\\bar{x}_c = 1334.6\\text{ kg}$).' },
+          { code: 'E1', marks: 1, text: 'Rejects $H_0$ and concludes in context: sufficient evidence at the $5\\%$ level that the mean mass of Ford cars in the South West increased from 2002 to 2016 (OWTTE).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Give <strong>two</strong> reasons why caution is needed before generalising this result to <em>all</em> cars registered across the UK in 2016.',
+        marks: 2,
+        displayAnswer: 'Covers only one manufacturer (Ford) in one region (South West); AQA LDS only includes 5 makes &amp; 3 English regions.',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'Only Ford cars were sampled — other manufacturers (and the AQA LDS only holds $5$ makes overall) may show different mass trends (OWTTE).' },
+          { code: 'E1', marks: 1, text: 'Only the South West was sampled (and the LDS only covers $3$ English regions — London, North West, South West — excluding e.g. Scotland, Wales, NI, and London has very different urban car preferences; OWTTE).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> Let $\\mu$ be the population mean mass (kg) of Ford cars registered in the South West in 2016. $$H_0: \\mu = 1280, \\qquad H_1: \\mu > 1280.$$ Under $H_0$, $\\bar{X} \\sim N\\!\\left(1280,\\, \\dfrac{210^2}{40}\\right)$, so $\\text{SE} = \\dfrac{210}{\\sqrt{40}} = 33.204\\text{ kg}$.<br>$$z = \\frac{1365 - 1280}{33.204} = 2.560.$$ Since $2.560 > 1.6449$ (equivalently $p = P(Z > 2.560) = 0.0052 < 0.05$), we <strong>reject $H_0$</strong>. There is sufficient evidence at the $5\\%$ significance level that the mean mass of Ford cars in the South West increased.',
+      '<strong>(b)</strong> (1) The test uses only a single make (Ford), and the AQA LDS itself contains only $5$ makes, so it does not represent all brands sold in the UK. (2) Only the South West is tested (and the LDS only covers $3$ English regions, omitting the rest of the UK and regional differences such as London&rsquo;s urban driving profile).'
+    ]
+  },
+  {
+    id: 'alm-lds-oc1',
+    subject: 'maths',
+    boards: { ocr: '2.02' },
+    difficulty: 2,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'The table below shows a $6$-area excerpt modelled on the <strong>OCR A Large Data Set</strong> (2011 UK Census, method of travel to work by Local Authority).<br><br><table class="option-table" style="max-width:600px;margin:10px 0;"><thead><tr><th>Local Authority</th><th>Total employed</th><th>Car/van driver</th><th>Train/Underground</th><th>Bicycle</th><th>On foot</th></tr></thead><tbody><tr><td>City of London</td><td>$4700$</td><td>$320$</td><td>$1410$</td><td>$480$</td><td>$1650$</td></tr><tr><td>Camden</td><td>$114\\,000$</td><td>$15\\,200$</td><td>$56\\,400$</td><td>$8100$</td><td>$14\\,800$</td></tr><tr><td>Oxford</td><td>$72\\,000$</td><td>$24\\,500$</td><td>$4600$</td><td>$12\\,400$</td><td>$12\\,200$</td></tr><tr><td>Cambridge</td><td>$56\\,000$</td><td>$17\\,900$</td><td>$3900$</td><td>$16\\,500$</td><td>$8900$</td></tr><tr><td>Cornwall</td><td>$240\\,000$</td><td>$156\\,000$</td><td>$3100$</td><td>$3800$</td><td>$28\\,800$</td></tr><tr><td>Powys</td><td>$63\\,000$</td><td>$41\\,600$</td><td>$600$</td><td>$950$</td><td>$7600$</td></tr></tbody></table>',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Calculate the percentage of employed residents travelling to work by <strong>bicycle</strong> in Cambridge and in Cornwall (to $1$ d.p.), and suggest a geographical reason for the difference.',
+        marks: 2,
+        displayAnswer: 'Cambridge: $29.5\\%$; Cornwall: $1.6\\%$ (flat compact university city vs hilly dispersed rural county).',
+        markScheme: [
+          { code: 'A1', marks: 1, text: 'Computes Cambridge $= \\dfrac{16\\,500}{56\\,000} \\times 100\\% = 29.5\\%$ and Cornwall $= \\dfrac{3800}{240\\,000} \\times 100\\% = 1.6\\%$.' },
+          { code: 'E1', marks: 1, text: 'Gives a valid reason: Cambridge is compact, flat, and has extensive cycle infrastructure / student population, whereas Cornwall is rural with longer distances and hillier terrain (OWTTE).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Explain why <strong>proportions/percentages</strong> must be used instead of raw counts when comparing travel modes across Local Authorities such as City of London and Cornwall.',
+        marks: 2,
+        displayAnswer: 'Raw totals differ vastly ($4700$ vs $240\\,000$), so raw counts measure population size rather than travel-mode share.',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'Notes the huge difference in total employed residents (e.g. City of London $4700$ vs Cornwall $240\\,000$, over $50\\times$ larger).' },
+          { code: 'E1', marks: 1, text: 'Explains that raw counts would make Cornwall appear to have more cyclists ($3800 > 480$) or rail commuters ($3100 > 1410$) even though the <em>proportion</em> is far smaller (e.g. $1.3\\%$ vs $30.0\\%$ rail; OWTTE).' }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'On a scatter diagram of <code>% Car driver</code> against <code>% Train/Underground</code> across UK Local Authorities, describe where London boroughs such as Camden sit relative to rural counties such as Cornwall and Powys, and explain why fitting a single linear regression line to all Local Authorities may be misleading.',
+        marks: 2,
+        displayAnswer: 'London boroughs cluster at low car / high rail; rural counties cluster at high car / near-zero rail — two distinct clusters/non-linear pattern.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'Identifies Camden/London as low car ($13.3\\%$) and very high rail ($49.5\\%$), contrasting with Cornwall/Powys at high car ($65\\text{–}66\\%$) and very low rail ($1.0\\text{–}1.3\\%$).' },
+          { code: 'E1', marks: 1, text: 'Explains that distinct urban/London vs rural clusters (or underlying non-linear relationship / confounding infrastructure differences) mean one linear model cannot describe both groups well (OWTTE).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> Cambridge: $\\dfrac{16\\,500}{56\\,000} \\times 100\\% = 29.46\\% \\approx 29.5\\%$.<br>Cornwall: $\\dfrac{3800}{240\\,000} \\times 100\\% = 1.58\\% \\approx 1.6\\%$.<br>Cambridge is a compact, flat city with strong cycling infrastructure and a large university population, making cycling fast and practical; Cornwall is a large, hilly rural county with longer commutes.',
+      '<strong>(b)</strong> Cornwall has over $50$ times more employed residents than the City of London ($240\\,000$ vs $4700$). Using raw counts would misleadingly suggest Cornwall has more train/underground commuters ($3100 > 1410$) and cyclists ($3800 > 480$), even though the actual shares are far lower ($1.3\\%$ vs $30.0\\%$ for rail; $1.6\\%$ vs $10.2\\%$ for cycling).',
+      '<strong>(c)</strong> London boroughs like Camden form a separate cluster with very low car use ($13.3\\%$) and very high rail/underground use ($49.5\\%$), whereas rural authorities like Cornwall and Powys cluster at high car use ($65\\text{–}66\\%$) and negligible rail use ($\\approx 1\\%$). Fitting a single straight line across two distinct clusters (with fundamentally different public-transport infrastructure) produces a misleading model.'
+    ]
+  },
+  {
+    id: 'alm-lds-oc2',
+    subject: 'maths',
+    boards: { ocr: '2.05' },
+    difficulty: 3,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'In the 2001 UK Census data from the <strong>OCR A Large Data Set</strong>, $12\\%$ of employed residents in a commuter district travelled to work by train or underground. Following rail-line upgrades, a local council takes a random sample of $30$ employed residents in 2011 and finds that $8$ commute by train or underground.<br><br>Cumulative probabilities for $X \\sim B(30,\\, 0.12)$ are given below:<br><br><table class="option-table" style="max-width:440px;margin:10px 0;"><thead><tr><th>$x$</th><th>$5$</th><th>$6$</th><th>$7$</th><th>$8$</th></tr></thead><tbody><tr><td>$P(X \\le x)$</td><td>$0.8569$</td><td>$0.9394$</td><td>$0.9779$</td><td>$0.9933$</td></tr></tbody></table>',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Carry out a hypothesis test at the $5\\%$ significance level to test whether the proportion of residents commuting by train or underground <strong>increased</strong> between 2001 and 2011.',
+        marks: 4,
+        displayAnswer: '$H_0: p = 0.12, H_1: p > 0.12$; $P(X \\ge 8) = 0.0221 < 0.05$ (critical region $X \\ge 8$), reject $H_0$.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'States $H_0: p = 0.12$ and $H_1: p > 0.12$ (one-tailed), defining $p$ as the population proportion commuting by train/underground in 2011 and $X \\sim B(30,\\, 0.12)$ under $H_0$.' },
+          { code: 'M1', marks: 1, text: 'Evaluates upper-tail probability $P(X \\ge 8) = 1 - P(X \\le 7) = 1 - 0.9779 = 0.0221$ (and/or notes $P(X \\ge 7) = 1 - 0.9394 = 0.0606 > 0.05$).' },
+          { code: 'A1', marks: 1, text: 'Compares $0.0221 < 0.05$ (or notes $8$ lies in the critical region $X \\ge 8$) and states to reject $H_0$.' },
+          { code: 'E1', marks: 1, text: 'Concludes in context: sufficient evidence at the $5\\%$ significance level that the proportion of residents commuting by train/underground increased from $2001$ to $2011$ (OWTTE).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'State <strong>two</strong> limitations of using the OCR A Census Large Data Set (2001 &amp; 2011) to draw conclusions about modern UK commuting habits.',
+        marks: 2,
+        displayAnswer: 'Dated snapshot (misses post-2020 remote/hybrid working trends); records only the single <em>main</em> mode of travel (misses multi-leg commutes).',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'Data are from $2001$ and $2011$ — outdated snapshot that ignores recent changes such as increased remote/hybrid working, e-bikes, or rail service changes (OWTTE).' },
+          { code: 'E1', marks: 1, text: 'The census records only the single <em>main</em> mode of travel (longest distance leg), omitting secondary legs such as driving or cycling to a train station (OWTTE).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '<strong>(a)</strong> Let $p$ be the proportion of employed residents commuting by train/underground in 2011, and $X \\sim B(30,\\, 0.12)$ under $H_0$. $$H_0: p = 0.12, \\qquad H_1: p > 0.12.$$ From the table, $P(X \\ge 8) = 1 - P(X \\le 7) = 1 - 0.9779 = 0.0221 < 0.05$ (equivalently, since $P(X \\ge 7) = 0.0606 > 0.05$, the critical region is $X \\ge 8$ and $8$ lies inside it). We therefore <strong>reject $H_0$</strong>: there is sufficient evidence at the $5\\%$ significance level that the proportion of rail/underground commuters increased.',
+      '<strong>(b)</strong> (1) The 2001 and 2011 snapshots are outdated and do not capture modern shifts such as hybrid/remote working, changing fuel prices, or newer transport infrastructure. (2) Each respondent reports only their <em>main</em> (longest-distance) commuting mode, so multi-modal journeys (e.g. cycling to a station then taking the train) are under-represented.'
     ]
   }
 ];
@@ -13692,7 +14242,7 @@ const ALEVEL_MATHS_MECH = [
   {
     id: 'alm-m15',
     subject: 'maths',
-    boards: { edexcel: 'm9', aqa: 'S', ocr: '3.04' },
+    boards: { edexcel: 'm9', ocr: '3.04' },
     difficulty: 4,
     totalMarks: 10,
     answerType: 'multipart',
@@ -13727,8 +14277,8 @@ const ALEVEL_MATHS_MECH = [
         marks: 2,
         displayAnswer: '$0.5125$ (exact: $\\frac{41}{80}$, or $0.513$ to 3 s.f.)',
         markScheme: [
-          { code: 'M1', marks: 1, text: 'Resolve horizontally ($F = S$) and use limiting equilibrium ($F = \\mu R_A$) so $\\mu = \\frac{S}{R_A}$.' },
-          { code: 'A1', marks: 1, text: 'Evaluate $\\mu = \\frac{452.025}{882} = \\frac{41}{80} = 0.5125$ (accept $0.513$ to $3$ s.f.).' }
+          { code: 'dM1', marks: 1, text: 'Resolve horizontally ($F = S$) and use limiting equilibrium ($F = \\mu R_A$) so $\\mu = \\frac{S}{R_A}$.' },
+          { code: 'A1ft', marks: 1, text: 'Evaluate $\\mu = \\frac{452.025}{882} = \\frac{41}{80} = 0.5125$ (accept $0.513$ to $3$ s.f.; allow ecf from parts (a) and (b)).' }
         ]
       },
       {
@@ -13737,8 +14287,8 @@ const ALEVEL_MATHS_MECH = [
         marks: 2,
         displayAnswer: 'No vertical friction at $B$; weight acts at midpoint ($3.0\\text{ m}$ from $A$).',
         markScheme: [
-          { code: 'B1', marks: 1, text: 'Smooth wall: there is no frictional force acting vertically at $B$ (only the horizontal normal reaction $S$).' },
-          { code: 'B1', marks: 1, text: 'Uniform ladder: the centre of mass of the ladder is at its midpoint, $3.0\\text{ m}$ from $A$.' }
+          { code: 'E1', marks: 1, text: 'Smooth wall: there is no frictional force acting vertically at $B$ (only the horizontal normal reaction $S$, OWTTE).' },
+          { code: 'E1', marks: 1, text: 'Uniform ladder: the centre of mass / weight of the ladder acts at its midpoint, $3.0\\text{ m}$ from $A$ (OWTTE).' }
         ]
       }
     ],
@@ -13800,14 +14350,14 @@ const ALEVEL_PHYSICS_CORE = [
     difficulty: 2,
     totalMarks: 5,
     answerType: 'written',
-    stem: 'In a required practical to determine the acceleration of free fall $g$ by dropping a steel ball through a measured height $h$, a student predicts the theoretical relationship $h = \\frac{1}{2}gt^2$. She plots a graph of $h$ against $t^2$ with vertical error bars on each point. The line of best fit has a straight positive gradient but does not pass through the origin, intersecting the $h$-axis at $-0.015\\text{ m}$.<br><br>Explain the difference between random and systematic errors, identify which type of error is revealed by the non-zero intercept (giving a plausible experimental cause), and describe how the student should use error bars to determine the uncertainty in her value of $g$.',
+    stem: 'In a {{PRACTICAL_LABEL}} to determine the acceleration of free fall $g$ by dropping a steel ball through a measured height $h$, a student predicts the theoretical relationship $h = \\frac{1}{2}gt^2$. She plots a graph of $h$ against $t^2$ with vertical error bars on each point. The line of best fit has a straight positive gradient but does not pass through the origin, intersecting the $h$-axis at $-0.015\\text{ m}$.<br><br>Explain the difference between random and systematic errors, identify which type of error is revealed by the non-zero intercept (giving a plausible experimental cause), and describe how the student should use error bars to determine the uncertainty in her value of $g$.',
     diagram: null,
     markScheme: [
-      { code: 'B1', marks: 1, text: 'Distinguishes random errors (unpredictable fluctuations/scatter about the mean from reading/reaction variability) from systematic errors (consistent offset/bias in the same direction, e.g. zero error or calibration fault).' },
+      { code: 'B1', marks: 1, text: 'Distinguishes random errors (unpredictable fluctuations/scatter about the mean from reading/reaction variability) from systematic errors (consistent offset/bias in the same direction, e.g. zero error or calibration fault; OWTTE).' },
       { code: 'B1', marks: 1, text: 'Identifies the non-zero $h$-intercept as evidence of a <strong>systematic error</strong> (since theory predicts $h = 0$ when $t^2 = 0$).' },
-      { code: 'B1', marks: 1, text: 'Gives a plausible physical cause for the negative $h$-intercept, e.g. a zero error on the metre rule / height consistently over-measured or underestimated by $1.5\\text{ cm}$, or delayed start/early stop of the timer (so $t$ is consistently too small/large in the corresponding sense).' },
+      { code: 'E1', marks: 1, text: 'Gives a plausible physical cause for the negative $h$-intercept, e.g. a zero error on the metre rule / height consistently over-measured or underestimated by $1.5\\text{ cm}$, or delayed start/early stop of the timer (allow equivalent consistent timing/distance offset; OWTTE).' },
       { code: 'M1', marks: 1, text: 'States to draw the steepest and shallowest (worst-fit) straight lines that pass within all the error bars.' },
-      { code: 'A1', marks: 1, text: 'Explains how to extract the absolute uncertainty in $g$: calculate half the range of gradients $\\Delta m = \\frac{m_{\\max} - m_{\\min}}{2}$ and double it ($\\Delta g = 2\\Delta m$), since $g = 2m$.' }
+      { code: 'A1', marks: 1, text: 'Explains how to extract the absolute uncertainty in $g$: calculate half the range of gradients $\\Delta m = \\frac{m_{\\max} - m_{\\min}}{2}$ and double it ($\\Delta g = 2\\Delta m$), since $g = 2m$ (allow percentage uncertainty equivalence: $\\%\\Delta g = \\%\\Delta m$).' }
     ],
     modelSolution: [
       '<strong>Random vs systematic error:</strong> Random errors cause unpredictable scatter of readings above and below the true value and can be reduced by repeating and averaging. Systematic errors shift every reading consistently in the same direction by the same amount (or proportion) and cannot be reduced by averaging.',
@@ -14166,7 +14716,7 @@ const ALEVEL_PHYSICS_CORE = [
     difficulty: 2,
     totalMarks: 6,
     answerType: 'multipart',
-    stem: 'A stretched string of length $L = 1.20\\text{ m}$ and linear mass density $\\mu = 2.40 \\times 10^{-3}\\text{ kg m}^{-1}$ is fixed at both ends. It is driven into the stationary wave mode shown below at a frequency of $180\\text{ Hz}$. Points $P$ and $Q$ lie at the antinodes of the first and second loops respectively.',
+    stem: 'A stretched string of length $L = 1.20\\text{ m}$ and linear mass density $\\mu = 2.40 \\times 10^{-3}\\text{ kg m}^{-1}$ is fixed at both ends. It is driven into the stationary wave mode shown below at a frequency of $180\\text{ Hz}$. Points $P$ and $Q$ lie at the antinodes of the first and second loops respectively. The speed of transverse waves on a stretched string is given by $v = \\sqrt{\\dfrac{T}{\\mu}}$, where $T$ is the tension in the string.',
     diagram: '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Third harmonic stationary wave on a string of length 1.20 m fixed at both ends"><g fill="none" stroke="currentColor" stroke-width="1.5"><line x1="40" y1="48" x2="40" y2="144"/><line x1="320" y1="48" x2="320" y2="144"/></g><g fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"><line x1="32" y1="54" x2="40" y2="48"/><line x1="32" y1="68" x2="40" y2="62"/><line x1="32" y1="82" x2="40" y2="76"/><line x1="32" y1="96" x2="40" y2="90"/><line x1="32" y1="110" x2="40" y2="104"/><line x1="32" y1="124" x2="40" y2="118"/><line x1="32" y1="138" x2="40" y2="132"/><line x1="320" y1="48" x2="328" y2="54"/><line x1="320" y1="62" x2="328" y2="68"/><line x1="320" y1="76" x2="328" y2="82"/><line x1="320" y1="90" x2="328" y2="96"/><line x1="320" y1="104" x2="328" y2="110"/><line x1="320" y1="118" x2="328" y2="124"/><line x1="320" y1="132" x2="328" y2="138"/></g><line x1="40" y1="96" x2="320" y2="96" stroke="currentColor" stroke-width="1" stroke-dasharray="3,4" stroke-opacity="0.4"/><path d="M 40 96 C 55 56, 71 56, 86.7 56 C 102 56, 118 56, 133.3 96 C 149 136, 165 136, 180 136 C 195 136, 211 136, 226.7 96 C 242 56, 258 56, 273.3 56 C 289 56, 305 56, 320 96" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M 40 96 C 55 136, 71 136, 86.7 136 C 102 136, 118 136, 133.3 96 C 149 56, 165 56, 180 56 C 195 56, 211 56, 226.7 96 C 242 136, 258 136, 273.3 136 C 289 136, 305 136, 320 96" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5,4" stroke-opacity="0.55"/><g fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2,3" stroke-opacity="0.45"><line x1="133.3" y1="96" x2="133.3" y2="146"/><line x1="226.7" y1="96" x2="226.7" y2="146"/></g><g fill="currentColor"><circle cx="40" cy="96" r="3"/><circle cx="133.3" cy="96" r="3"/><circle cx="226.7" cy="96" r="3"/><circle cx="320" cy="96" r="3"/><circle cx="86.7" cy="56" r="3"/><circle cx="180" cy="136" r="3"/><text x="180" y="21" font-size="12" font-family="sans-serif" text-anchor="middle">3rd harmonic stationary wave</text><text x="86.7" y="46" font-size="11.5" font-family="sans-serif" font-weight="bold" text-anchor="middle">P</text><text x="180" y="153" font-size="11.5" font-family="sans-serif" font-weight="bold" text-anchor="middle">Q</text><text x="133.3" y="158" font-size="10.5" font-family="sans-serif" text-anchor="middle">N</text><text x="226.7" y="158" font-size="10.5" font-family="sans-serif" text-anchor="middle">N</text><text x="48" y="158" font-size="10.5" font-family="sans-serif" text-anchor="middle">N</text><text x="312" y="158" font-size="10.5" font-family="sans-serif" text-anchor="middle">N</text></g><g fill="none" stroke="currentColor" stroke-width="1.2"><line x1="40" y1="174" x2="320" y2="174"/><polyline points="47,170 40,174 47,178"/><polyline points="313,170 320,174 313,178"/></g><text x="180" y="191" font-size="11.5" font-family="sans-serif" fill="currentColor" text-anchor="middle">L = 1.20 m</text></svg>',
     parts: [
       {
@@ -14185,8 +14735,8 @@ const ALEVEL_PHYSICS_CORE = [
         marks: 2,
         displayAnswer: '$49.8\\text{ N}$',
         markScheme: [
-          { code: 'M1', marks: 1, text: 'Uses $v = \\sqrt{\\frac{T}{\\mu}}$ rearranged as $T = \\mu v^2 = (2.40 \\times 10^{-3})(144)^2$.' },
-          { code: 'A1', marks: 1, text: 'Obtains $T = 49.77\\text{ N} \\approx 49.8\\text{ N}$.' }
+          { code: 'M1', marks: 1, text: 'Uses $v = \\sqrt{\\frac{T}{\\mu}}$ rearranged as $T = \\mu v^2 = (2.40 \\times 10^{-3})(144)^2$ (ecf from $v$ in part (a)).' },
+          { code: 'A1ft', marks: 1, text: 'Obtains $T = 49.77\\text{ N} \\approx 49.8\\text{ N}$ (allow ecf from part (a)).' }
         ]
       },
       {
@@ -14210,7 +14760,7 @@ const ALEVEL_PHYSICS_CORE = [
   {
     id: 'alp-c14',
     subject: 'physics',
-    boards: { aqa: 'sec3', ocr: 'mod4', edexcel: 't5' },
+    boards: { aqa: 'sec3' },
     difficulty: 4,
     totalMarks: 7,
     answerType: 'multipart',
@@ -14233,9 +14783,9 @@ const ALEVEL_PHYSICS_CORE = [
         marks: 3,
         displayAnswer: '$22.8^\\circ$',
         markScheme: [
-          { code: 'M1', marks: 1, text: 'Finds angle of refraction inside core relative to end-face normal: $\\theta_r = 90^\\circ - 75.26^\\circ = 14.74^\\circ$.' },
+          { code: 'M1', marks: 1, text: 'Finds angle of refraction inside core relative to end-face normal: $\\theta_r = 90^\\circ - 75.26^\\circ = 14.74^\\circ$ (ecf from $\\theta_c$ in part (a)).' },
           { code: 'M1', marks: 1, text: 'Applies Snell\'s law at air–core boundary: $1.00\\sin\\theta_a = 1.52\\sin 14.74^\\circ = 0.3867$ (or directly $\\sin\\theta_a = \\sqrt{n_1^2 - n_2^2}$).' },
-          { code: 'A1', marks: 1, text: 'Obtains $\\theta_a = 22.75^\\circ \\approx 22.8^\\circ$.' }
+          { code: 'A1ft', marks: 1, text: 'Obtains $\\theta_a = 22.75^\\circ \\approx 22.8^\\circ$ (allow ecf from part (a)).' }
         ]
       },
       {
@@ -14487,22 +15037,22 @@ const ALEVEL_PHYSICS_CORE = [
     id: 'alp-c22',
     subject: 'physics',
     boards: { aqa: 'sec5', ocr: 'mod4', edexcel: 't3' },
-    difficulty: 4,
+    difficulty: 3,
     totalMarks: 7,
     answerType: 'multipart',
-    stem: 'A d.c. battery has constant e.m.f. $\\mathcal{E} = 12.0\\text{ V}$ and internal resistance $r = 3.00\\ \\Omega$. It is connected to an external variable load resistor of resistance $R$.',
-    diagram: null,
+    stem: 'A d.c. battery has constant e.m.f. $\\mathcal{E} = 12.0\\text{ V}$ and internal resistance $r = 3.00\\ \\Omega$. It is connected to an external variable load resistor of resistance $R$. The graph below shows how the power $P$ dissipated in the external load varies with $R$.',
+    diagram: '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph of load power P in watts against load resistance R in ohms for E = 12 V, r = 3 ohms, peaking at (3.0, 12.0) and passing through (1.0, 9.0) and (9.0, 9.0)"><rect x="56" y="28" width="280" height="134" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="0.7" stroke-opacity="0.2" stroke-dasharray="3,3"><line x1="126" y1="28" x2="126" y2="162"/><line x1="196" y1="28" x2="196" y2="162"/><line x1="266" y1="28" x2="266" y2="162"/><line x1="56" y1="123.7" x2="336" y2="123.7"/><line x1="56" y1="85.4" x2="336" y2="85.4"/><line x1="56" y1="47.1" x2="336" y2="47.1"/></g><g stroke="currentColor" stroke-width="0.9" stroke-dasharray="4,3" stroke-opacity="0.6"><line x1="79.3" y1="75.9" x2="266.0" y2="75.9"/><line x1="79.3" y1="75.9" x2="79.3" y2="162"/><line x1="266.0" y1="75.9" x2="266.0" y2="162"/><line x1="126.0" y1="47.1" x2="126.0" y2="162"/></g><polyline points="56.0,162.0 67.7,105.7 79.3,75.9 91.0,59.9 102.7,51.7 126.0,47.1 149.3,49.5 172.7,54.3 196.0,59.9 219.3,65.5 242.7,70.9 266.0,75.9 289.3,80.4 312.7,84.6 336.0,88.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="79.3" cy="75.9" r="3.2"/><circle cx="126.0" cy="47.1" r="3.6"/><circle cx="266.0" cy="75.9" r="3.2"/></g><g fill="currentColor" font-family="sans-serif"><text x="16" y="95" font-size="10.5" text-anchor="middle" transform="rotate(-90 16 95)">Load power, P / W</text><text x="196" y="191" font-size="10.5" text-anchor="middle">Load resistance, R / Ω</text><text x="49" y="165" font-size="9" text-anchor="end">0</text><text x="49" y="127" font-size="9" text-anchor="end">4</text><text x="49" y="88" font-size="9" text-anchor="end">8</text><text x="49" y="50" font-size="9" text-anchor="end">12</text><text x="56" y="176" font-size="9" text-anchor="middle">0</text><text x="126" y="176" font-size="9" text-anchor="middle">3</text><text x="196" y="176" font-size="9" text-anchor="middle">6</text><text x="266" y="176" font-size="9" text-anchor="middle">9</text><text x="336" y="176" font-size="9" text-anchor="middle">12</text><text x="126" y="40" font-size="8.5" font-weight="bold" text-anchor="middle">Peak (3.0, 12.0)</text><text x="79" y="69" font-size="8" text-anchor="middle">9.0 W</text><text x="266" y="69" font-size="8" text-anchor="middle">9.0 W</text></g></svg>',
     parts: [
       {
         label: '(a)',
-        prompt: 'Show that the power $P$ dissipated in the external load is $P = \\frac{\\mathcal{E}^2 R}{(R + r)^2}$, and prove mathematically that $P$ reaches its maximum value when $R = r$.',
+        prompt: 'Show that the power $P$ dissipated in the external load is $P = \\dfrac{\\mathcal{E}^2 R}{(R + r)^2}$. Complete calculations of $P$ at $R = 1.00\\ \\Omega$, $3.00\\ \\Omega$, and $9.00\\ \\Omega$, explain physically why $P \\to 0$ both as $R \\to 0$ and as $R \\to \\infty$, and use the graph and values to state the condition for maximum power transfer.',
         marks: 4,
-        displayAnswer: '$P = \\frac{\\mathcal{E}^2 R}{(R + r)^2}$; max when $R = r$',
+        displayAnswer: '$P = \\frac{\\mathcal{E}^2 R}{(R + r)^2}$; $9.00\\text{ W},\\; 12.0\\text{ W},\\; 9.00\\text{ W}$; max power occurs at $R = r = 3.00\\ \\Omega$.',
         markScheme: [
-          { code: 'M1', marks: 1, text: 'States $I = \\frac{\\mathcal{E}}{R + r}$ and substitutes into $P = I^2 R$ to obtain $P = \\frac{\\mathcal{E}^2 R}{(R + r)^2}$.' },
-          { code: 'M1', marks: 1, text: 'Differentiates using quotient rule (or rewrites $(R+r)^2 = (R-r)^2 + 4Rr$): $\\frac{\\mathrm{d}P}{\\mathrm{d}R} = \\mathcal{E}^2 \\frac{(R+r)^2 - 2R(R+r)}{(R+r)^4} = \\mathcal{E}^2 \\frac{r - R}{(R+r)^3}$.' },
-          { code: 'A1', marks: 1, text: 'Sets $\\frac{\\mathrm{d}P}{\\mathrm{d}R} = 0$ to obtain stationary point $R = r$ (or notes $(R - r)^2 \\ge 0$ with minimum denominator at $R = r$).' },
-          { code: 'B1', marks: 1, text: 'Confirms this is a maximum (e.g. sign change of $\\frac{\\mathrm{d}P}{\\mathrm{d}R}$ from $+$ for $R < r$ to $-$ for $R > r$, or $P(0) = 0$ and $P \\to 0$ as $R \\to \\infty$).' }
+          { code: 'M1', marks: 1, text: 'States $I = \\frac{\\mathcal{E}}{R + r}$ and substitutes into $P = I^2 R$ to derive $P = \\frac{\\mathcal{E}^2 R}{(R + r)^2}$ (AG).' },
+          { code: 'A1', marks: 1, text: 'Calculates all three load powers correctly: $P(1.00) = 9.00\\text{ W}$, $P(3.00) = 12.0\\text{ W}$, and $P(9.00) = 9.00\\text{ W}$.' },
+          { code: 'B1', marks: 1, text: 'Explains limiting behaviour: as $R \\to 0$, $P = I^2 R \\to 0$ because almost all potential difference is dropped inside $r$ (short circuit); as $R \\to \\infty$, $I \\to 0$ so $P \\to 0$ (open circuit; OWTTE).' },
+          { code: 'B1', marks: 1, text: 'Identifies from the curve/table that maximum power transfer occurs when $R = r = 3.00\\ \\Omega$.' }
         ]
       },
       {
@@ -14513,14 +15063,166 @@ const ALEVEL_PHYSICS_CORE = [
         markScheme: [
           { code: 'A1', marks: 1, text: 'Calculates $P_{\\max} = \\frac{\\mathcal{E}^2}{4r} = \\frac{12.0^2}{4(3.00)} = 12.0\\text{ W}$.' },
           { code: 'A1', marks: 1, text: 'Calculates efficiency at $R = r$: $\\eta = \\frac{R}{R + r} = \\frac{3.00}{6.00} = 50\\%$ (half the power is dissipated inside the cell).' },
-          { code: 'B1', marks: 1, text: 'Explains symmetry ($R_1 R_2 = r^2 = 9.00\\ \\Omega^2$): at $R = 1.00\\ \\Omega$ current is high ($3.0\\text{ A}$) so most energy heats internal resistance ($\\eta = 25\\%$); at $R = 9.00\\ \\Omega$ current is low ($1.0\\text{ A}$) so internal losses are tiny ($\\eta = 75\\%$).' }
+          { code: 'E1', marks: 1, text: 'Explains symmetry: at $R = 1.00\\ \\Omega$ current is high ($3.0\\text{ A}$) so most power heats internal resistance ($27\\text{ W}$ lost, $\\eta = 25\\%$); at $R = 9.00\\ \\Omega$ current is low ($1.0\\text{ A}$) so internal losses are small ($3\\text{ W}$ lost, $\\eta = 75\\%$; ORA).' }
         ]
       }
     ],
     modelSolution: [
-      '(a) Total resistance is $R + r$, so $I = \\frac{\\mathcal{E}}{R + r}$. Power delivered to $R$: $$P = I^2 R = \\frac{\\mathcal{E}^2 R}{(R + r)^2}$$ Rewriting the denominator using the completing-the-square identity $(R + r)^2 = (R - r)^2 + 4Rr$: $$P = \\frac{\\mathcal{E}^2}{4r + \\frac{(R - r)^2}{R}}$$ Since $R > 0$ and $(R - r)^2 \\ge 0$, the denominator is minimised — and hence $P$ is uniquely maximised — when $R = r$. (Equivalently, $\\frac{\\mathrm{d}P}{\\mathrm{d}R} = \\mathcal{E}^2\\frac{r - R}{(R + r)^3}$, which is positive for $R < r$, zero at $R = r$, and negative for $R > r$.)',
-      '(b) At $R = r = 3.00\\ \\Omega$: $$P_{\\max} = \\frac{\\mathcal{E}^2}{4r} = \\frac{144}{12.0} = 12.0\\text{ W}$$ Efficiency is $\\eta = \\frac{P_{\\text{load}}}{P_{\\text{total}}} = \\frac{I^2 R}{I^2(R+r)} = \\frac{R}{R+r} = \\frac{3.00}{6.00} = 50\\%$.',
-      'Because $\\frac{(R-r)^2}{R}$ takes the same value for any pair satisfying $R_1 R_2 = r^2$, both $R = 1.00\\ \\Omega$ and $R = 9.00\\ \\Omega$ deliver $P = 9.00\\text{ W}$. However, efficiency $\\frac{R}{R+r}$ is $25\\%$ at $1.00\\ \\Omega$ (large current $3.0\\text{ A}$, $27\\text{ W}$ wasted in $r$) compared to $75\\%$ at $9.00\\ \\Omega$ (small current $1.0\\text{ A}$, only $3\\text{ W}$ wasted in $r$).'
+      '(a) Total circuit resistance is $R + r$, so $I = \\frac{\\mathcal{E}}{R + r}$. Power delivered to $R$ is $$P = I^2 R = \\frac{\\mathcal{E}^2 R}{(R + r)^2}.$$ Evaluating at the three load resistances:<br>• $R = 1.00\\ \\Omega$: $P = \\frac{144(1.00)}{(4.00)^2} = 9.00\\text{ W}$.<br>• $R = 3.00\\ \\Omega$: $P = \\frac{144(3.00)}{(6.00)^2} = 12.0\\text{ W}$.<br>• $R = 9.00\\ \\Omega$: $P = \\frac{144(9.00)}{(12.0)^2} = 9.00\\text{ W}$.<br>As $R \\to 0$ (short circuit), the current approaches $\\mathcal{E}/r$ (finite), so $P = I^2 R \\to 0$. As $R \\to \\infty$ (open circuit), the current $I \\to 0$, so $P = \\frac{\\mathcal{E}^2 R}{(R+r)^2} \\approx \\frac{\\mathcal{E}^2}{R} \\to 0$. Both the table and graph peak at $R = r = 3.00\\ \\Omega$, giving the maximum power transfer condition $R = r$.',
+      '(b) At $R = r = 3.00\\ \\Omega$: $$P_{\\max} = \\frac{\\mathcal{E}^2}{4r} = \\frac{144}{12.0} = 12.0\\text{ W}.$$ Efficiency is $\\eta = \\frac{P_{\\text{load}}}{P_{\\text{total}}} = \\frac{I^2 R}{I^2(R+r)} = \\frac{R}{R+r} = \\frac{3.00}{6.00} = 50\\%$.',
+      'At $R = 1.00\\ \\Omega$, the current is large ($I = 3.0\\text{ A}$), dissipating $I^2 r = 27\\text{ W}$ inside the cell and only $9.0\\text{ W}$ in the load ($\\eta = 25\\%$). At $R = 9.00\\ \\Omega$, the current is three times smaller ($I = 1.0\\text{ A}$), dissipating only $3.0\\text{ W}$ internally while still delivering $9.0\\text{ W}$ to the load ($\\eta = 75\\%$).'
+    ]
+  },
+
+  // ── OCR A & Edexcel Refraction / TIR Replacement for alp-c14 ───────────────
+  {
+    id: 'alp-c23',
+    subject: 'physics',
+    boards: { ocr: 'mod4', edexcel: 't5' },
+    difficulty: 3,
+    totalMarks: 7,
+    answerType: 'multipart',
+    stem: 'A ray of monochromatic light in air ($n_{\\text{air}} = 1.00$, $c = 3.00 \\times 10^8\\text{ m s}^{-1}$) is incident on the face $AB$ of an equilateral glass prism of refracting angle $60.0^\\circ$ and refractive index $n = 1.52$, at an angle of incidence $i_1 = 20.0^\\circ$. The ray refracts inside the prism and strikes the second face $AC$ at an internal angle of incidence $i_2$.',
+    diagram: '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equilateral 60 degree glass prism with light ray entering face AB at 20 degrees incidence, refracting at 13 degrees, and striking face AC at 47 degrees exceeding the critical angle"><polygon points="180,26 92,174 268,174" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="94" y1="84" x2="178" y2="132" stroke="currentColor" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.55"/><line x1="184" y1="132" x2="262" y2="86" stroke="currentColor" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.55"/><polyline points="56,120 132,106 218,113 184,174" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="89,110 95,113 90,117"/><polyline points="172,105 178,109 172,113"/><polyline points="199,138 197,145 204,142"/></g><g fill="currentColor" font-family="sans-serif"><text x="180" y="19" font-size="11" font-weight="bold" text-anchor="middle">A</text><text x="82" y="182" font-size="11" font-weight="bold" text-anchor="end">B</text><text x="278" y="182" font-size="11" font-weight="bold" text-anchor="start">C</text><text x="180" y="54" font-size="10" text-anchor="middle">60.0°</text><text x="180" y="164" font-size="10" text-anchor="middle">glass (n = 1.52)</text><text x="104" y="103" font-size="9.5" text-anchor="end">i₁ = 20.0°</text><text x="150" y="124" font-size="9.5" text-anchor="start">r₁</text><text x="206" y="104" font-size="9.5" text-anchor="end">i₂</text><text x="58" y="106" font-size="9" text-anchor="middle">air</text></g></svg>',
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Calculate the speed of light in the glass and the angle of refraction $r_1$ at face $AB$.',
+        marks: 2,
+        displayAnswer: '$v = 1.97 \\times 10^8\\text{ m s}^{-1}$; $r_1 = 13.0^\\circ$',
+        markScheme: [
+          { code: 'A1', marks: 1, text: 'Calculates $v = \\dfrac{c}{n} = \\dfrac{3.00 \\times 10^8}{1.52} = 1.97 \\times 10^8\\text{ m s}^{-1}$.' },
+          { code: 'A1', marks: 1, text: 'Applies Snell\'s law $1.00\\sin 20.0^\\circ = 1.52\\sin r_1 \\implies r_1 = \\sin^{-1}(0.2250) = 13.0^\\circ$.' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Calculate the critical angle $C$ at the glass–air boundary.',
+        marks: 2,
+        displayAnswer: '$C = 41.1^\\circ$',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Applies $\\sin C = \\dfrac{n_{\\text{air}}}{n} = \\dfrac{1.00}{1.52} = 0.6579$.' },
+          { code: 'A1', marks: 1, text: 'Obtains $C = \\sin^{-1}(0.6579) = 41.1^\\circ$.' }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'Show that the angle of incidence at face $AC$ is $i_2 = 47.0^\\circ$. State the <strong>two</strong> conditions required for total internal reflection (TIR) and explain whether TIR occurs at face $AC$.',
+        marks: 3,
+        displayAnswer: '$i_2 = 60.0^\\circ - 13.0^\\circ = 47.0^\\circ$; TIR occurs because light travels from glass (higher $n$) to air (lower $n$) and $i_2 (47.0^\\circ) > C (41.1^\\circ)$.',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Uses prism geometry (interior triangle with apex $60.0^\\circ$ and base angles $90^\\circ - r_1$ and $90^\\circ - i_2$) to show $i_2 = 60.0^\\circ - 13.0^\\circ = 47.0^\\circ$ (AG; allow ecf from $r_1$).' },
+          { code: 'B1', marks: 1, text: 'States both TIR conditions: (1) light travels from an optically denser (higher $n$) to a less dense (lower $n$) medium, AND (2) angle of incidence exceeds the critical angle ($i > C$).' },
+          { code: 'E1', marks: 1, text: 'Concludes correctly that TIR <strong>does</strong> occur at face $AC$ because $47.0^\\circ > 41.1^\\circ$ (ecf from parts (a) and (b)).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '(a) Speed in glass: $v = \\dfrac{c}{n} = \\dfrac{3.00 \\times 10^8}{1.52} = 1.97 \\times 10^8\\text{ m s}^{-1}$.<br>By Snell\'s law at face $AB$: $1.00\\sin 20.0^\\circ = 1.52\\sin r_1 \\implies \\sin r_1 = \\dfrac{0.3420}{1.52} = 0.2250 \\implies r_1 = 13.0^\\circ$.',
+      '(b) At the glass–air boundary: $\\sin C = \\dfrac{1.00}{1.52} = 0.6579 \\implies C = \\sin^{-1}(0.6579) = 41.1^\\circ$.',
+      '(c) In the small triangle formed by apex $A$ and the ray inside the prism, the angles sum to $180^\\circ$: $60.0^\\circ + (90^\\circ - r_1) + (90^\\circ - i_2) = 180^\\circ$, so $i_2 = 60.0^\\circ - r_1 = 60.0^\\circ - 13.0^\\circ = 47.0^\\circ$.<br>The two conditions for TIR are: (1) light passes from a higher refractive index medium to a lower refractive index medium, and (2) the angle of incidence exceeds the critical angle ($i > C$). Since light approaches air from glass ($1.52 > 1.00$) and $i_2 = 47.0^\\circ > 41.1^\\circ$, <strong>total internal reflection occurs</strong> at face $AC$.'
+    ]
+  },
+
+  // ── Multi-Part Practical & Data Analysis Questions (Shared Core) ───────────
+  {
+    id: 'alp-c24',
+    subject: 'physics',
+    boards: { aqa: 'sec1', ocr: 'mod1', edexcel: 't1' },
+    difficulty: 3,
+    totalMarks: 9,
+    answerType: 'multipart',
+    stem: 'In a {{PRACTICAL_LABEL}} to determine the resistivity $\\rho$ of constantan wire, a student measures the diameter $d$ of the wire at five different points along its length using a micrometer screw gauge (zero error checked and corrected), then measures the resistance $R$ of varying lengths $L$ of the wire.<br><br><table class="option-table" style="max-width:440px;margin:8px 0;"><thead><tr><th>Reading</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Diameter, $d$ (mm)</td><td>$0.36$</td><td>$0.38$</td><td>$0.37$</td><td>$0.39$</td><td>$0.35$</td></tr></tbody></table><table class="option-table" style="max-width:460px;margin:8px 0;"><thead><tr><th>Length, $L$ (m)</th><th>$0.200$</th><th>$0.400$</th><th>$0.600$</th><th>$0.800$</th><th>$1.000$</th></tr></thead><tbody><tr><td>Resistance, $R$ ($\\Omega$)</td><td>$0.96 \\pm 0.12$</td><td>$1.87 \\pm 0.12$</td><td>$2.75 \\pm 0.12$</td><td>$3.67 \\pm 0.12$</td><td>$4.55 \\pm 0.12$</td></tr></tbody></table><br>The linearised graph of $R$ against $L$ is shown below, with the solid line of best fit (gradient $m = 4.50\\ \\Omega\\text{ m}^{-1}$, $R$-intercept $+0.06\\ \\Omega$) and dashed worst-fit lines (steepest $m_{\\max} = 4.68\\ \\Omega\\text{ m}^{-1}$, shallowest $m_{\\min} = 4.32\\ \\Omega\\text{ m}^{-1}$).',
+    diagram: '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linearised graph of resistance R against length L with vertical error bars, best-fit line gradient 4.50 ohms per metre, and steepest and shallowest worst-fit dashed lines"><rect x="60" y="25" width="270" height="135" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="0.7" stroke-opacity="0.2" stroke-dasharray="3,3"><line x1="109.1" y1="25" x2="109.1" y2="160"/><line x1="158.2" y1="25" x2="158.2" y2="160"/><line x1="207.3" y1="25" x2="207.3" y2="160"/><line x1="256.4" y1="25" x2="256.4" y2="160"/><line x1="305.5" y1="25" x2="305.5" y2="160"/><line x1="60" y1="134.0" x2="330" y2="134.0"/><line x1="60" y1="108.1" x2="330" y2="108.1"/><line x1="60" y1="82.1" x2="330" y2="82.1"/><line x1="60" y1="56.2" x2="330" y2="56.2"/><line x1="60" y1="30.2" x2="330" y2="30.2"/></g><line x1="60.0" y1="158.4" x2="317.7" y2="35.8" stroke="currentColor" stroke-width="2"/><line x1="72.3" y1="155.0" x2="317.7" y2="33.5" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5,3" stroke-opacity="0.7"/><line x1="60.0" y1="155.8" x2="317.7" y2="38.1" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5,3" stroke-opacity="0.7"/><g stroke="currentColor" stroke-width="1.3"><line x1="109.1" y1="132.0" x2="109.1" y2="138.2"/><line x1="105.6" y1="132.0" x2="112.6" y2="132.0"/><line x1="105.6" y1="138.2" x2="112.6" y2="138.2"/><line x1="158.2" y1="108.3" x2="158.2" y2="114.6"/><line x1="154.7" y1="108.3" x2="161.7" y2="108.3"/><line x1="154.7" y1="114.6" x2="161.7" y2="114.6"/><line x1="207.3" y1="85.5" x2="207.3" y2="91.7"/><line x1="203.8" y1="85.5" x2="210.8" y2="85.5"/><line x1="203.8" y1="91.7" x2="210.8" y2="91.7"/><line x1="256.4" y1="61.6" x2="256.4" y2="67.8"/><line x1="252.9" y1="61.6" x2="259.9" y2="61.6"/><line x1="252.9" y1="67.8" x2="259.9" y2="67.8"/><line x1="305.5" y1="38.8" x2="305.5" y2="45.0"/><line x1="302.0" y1="38.8" x2="309.0" y2="38.8"/><line x1="302.0" y1="45.0" x2="309.0" y2="45.0"/></g><g fill="currentColor"><circle cx="109.1" cy="135.1" r="2.7"/><circle cx="158.2" cy="111.5" r="2.7"/><circle cx="207.3" cy="88.6" r="2.7"/><circle cx="256.4" cy="64.7" r="2.7"/><circle cx="305.5" cy="41.9" r="2.7"/></g><g fill="currentColor" font-family="sans-serif"><text x="16" y="92" font-size="10.5" text-anchor="middle" transform="rotate(-90 16 92)">Resistance, R / Ω</text><text x="195" y="191" font-size="10.5" text-anchor="middle">Length, L / m</text><text x="53" y="163" font-size="8.5" text-anchor="end">0</text><text x="53" y="137" font-size="8.5" text-anchor="end">1</text><text x="53" y="111" font-size="8.5" text-anchor="end">2</text><text x="53" y="85" font-size="8.5" text-anchor="end">3</text><text x="53" y="59" font-size="8.5" text-anchor="end">4</text><text x="53" y="33" font-size="8.5" text-anchor="end">5</text><text x="60" y="174" font-size="8.5" text-anchor="middle">0</text><text x="109.1" y="174" font-size="8.5" text-anchor="middle">0.2</text><text x="158.2" y="174" font-size="8.5" text-anchor="middle">0.4</text><text x="207.3" y="174" font-size="8.5" text-anchor="middle">0.6</text><text x="256.4" y="174" font-size="8.5" text-anchor="middle">0.8</text><text x="305.5" y="174" font-size="8.5" text-anchor="middle">1.0</text><text x="72" y="42" font-size="8.5" text-anchor="start">m = 4.50 Ω m⁻¹ (best fit)</text><text x="72" y="54" font-size="8" text-anchor="start" fill-opacity="0.75">dashed: worst-fit lines</text></g></svg>',
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Calculate the mean diameter $\\bar{d}$, its absolute uncertainty (using half the range), and its percentage uncertainty. State why the student should measure $d$ at several points and in perpendicular directions.',
+        marks: 3,
+        displayAnswer: '$\\bar{d} = 0.370\\text{ mm} \\pm 0.02\\text{ mm}$ ($\\pm 5.4\\%$); checks non-uniformity / oval cross-section.',
+        markScheme: [
+          { code: 'B1', marks: 1, text: 'Calculates mean diameter $\\bar{d} = \\dfrac{0.36 + 0.38 + 0.37 + 0.39 + 0.35}{5} = 0.370\\text{ mm}$ ($3.70 \\times 10^{-4}\\text{ m}$).' },
+          { code: 'A1', marks: 1, text: 'Finds half-range uncertainty $\\Delta d = \\dfrac{0.39 - 0.35}{2} = 0.02\\text{ mm}$ and percentage uncertainty $\\dfrac{0.02}{0.370} \\times 100\\% = 5.41\\%$ (accept $5.4\\%$).' },
+          { code: 'E1', marks: 1, text: 'Explains that repeated measurements along the wire and at perpendicular orientations account for variations in thickness (non-uniformity) or oval cross-section (OWTTE).' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Calculate the cross-sectional area $A$ of the wire and use the gradient of the line of best fit to determine the resistivity $\\rho$ of constantan. Suggest a physical reason for the small positive $R$-intercept ($+0.06\\ \\Omega$).',
+        marks: 3,
+        displayAnswer: '$A = 1.075 \\times 10^{-7}\\text{ m}^2$; $\\rho = 4.84 \\times 10^{-7}\\ \\Omega\\text{ m}$; contact/lead resistance.',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Calculates $A = \\dfrac{\\pi \\bar{d}^2}{4} = \\dfrac{\\pi (3.70 \\times 10^{-4})^2}{4} = 1.075 \\times 10^{-7}\\text{ m}^2$ (allow ecf from part (a)).' },
+          { code: 'A1ft', marks: 1, text: 'Uses $R = \\dfrac{\\rho}{A} L \\implies \\rho = mA = 4.50 \\times 1.075 \\times 10^{-7} = 4.84 \\times 10^{-7}\\ \\Omega\\text{ m}$ (allow ecf from $A$).' },
+          { code: 'E1', marks: 1, text: 'Identifies the positive intercept ($+0.06\\ \\Omega$) as systematic <strong>contact resistance</strong> (at the crocodile clip/jockey) or resistance of the connecting leads (OWTTE).' }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'Determine the percentage uncertainty in the gradient $m$ from the worst-fit lines, propagate uncertainties to find the percentage and absolute uncertainties in $\\rho$, and identify the main source of uncertainty with one practical improvement.',
+        marks: 3,
+        displayAnswer: '$\\%\\Delta m = 4.0\\%$; $\\%\\Delta \\rho = 14.8\\% \\approx 15\\%$, $\\Delta \\rho = 0.7 \\times 10^{-7}\\ \\Omega\\text{ m}$; diameter $d$ dominates.',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Computes $\\Delta m = \\dfrac{4.68 - 4.32}{2} = 0.18\\ \\Omega\\text{ m}^{-1}$, giving $\\%\\Delta m = \\dfrac{0.18}{4.50} \\times 100\\% = 4.0\\%$.' },
+          { code: 'A1ft', marks: 1, text: 'Propagates $\\%\\Delta \\rho = \\%\\Delta m + 2(\\%\\Delta d) = 4.0\\% + 2(5.41\\%) = 14.8\\%$ ($\\approx 15\\%$), giving $\\Delta \\rho = 0.148 \\times 4.84 \\times 10^{-7} = 7.2 \\times 10^{-8}\\ \\Omega\\text{ m}$ (accept $0.7 \\times 10^{-7}\\ \\Omega\\text{ m}$; ecf).' },
+          { code: 'E1', marks: 1, text: 'Identifies <strong>diameter $d$</strong> as the dominant source of uncertainty (because it is squared in $A = \\pi d^2/4$, contributing $10.8\\%$ vs $4.0\\%$) and suggests a valid improvement (e.g. use a higher-resolution digital micrometer, a thicker wire, or check for wire uniformity; OWTTE).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '(a) Mean diameter: $\\bar{d} = \\dfrac{0.36 + 0.38 + 0.37 + 0.39 + 0.35}{5} = 0.370\\text{ mm}$. Half-range uncertainty: $\\Delta d = \\dfrac{0.39 - 0.35}{2} = 0.02\\text{ mm}$, so $\\%\\Delta d = \\dfrac{0.02}{0.370} \\times 100\\% = 5.41\\%$. Measuring at different positions and perpendicular angles detects any tapering/non-uniformity or ovalness in the wire.',
+      '(b) Cross-sectional area: $A = \\dfrac{\\pi (3.70 \\times 10^{-4})^2}{4} = 1.075 \\times 10^{-7}\\text{ m}^2$. Since $R = \\dfrac{\\rho}{A} L$, gradient $m = \\dfrac{\\rho}{A}$, giving $\\rho = mA = 4.50 \\times 1.075 \\times 10^{-7} = 4.84 \\times 10^{-7}\\ \\Omega\\text{ m}$. The positive intercept of $+0.06\\ \\Omega$ indicates a constant systematic resistance from the connecting leads and/or crocodile-clip contact.',
+      '(c) Gradient uncertainty: $\\Delta m = \\dfrac{4.68 - 4.32}{2} = 0.18\\ \\Omega\\text{ m}^{-1}$, so $\\%\\Delta m = \\dfrac{0.18}{4.50} \\times 100\\% = 4.0\\%$.<br>Propagating uncertainties in $\\rho = \\dfrac{\\pi m d^2}{4}$: $\\%\\Delta \\rho = \\%\\Delta m + 2(\\%\\Delta d) = 4.0\\% + 2(5.41\\%) = 14.8\\%$ ($\\approx 15\\%$).<br>Absolute uncertainty: $\\Delta \\rho = 0.148 \\times 4.84 \\times 10^{-7} = 7.2 \\times 10^{-8}\\ \\Omega\\text{ m} \\approx 0.7 \\times 10^{-7}\\ \\Omega\\text{ m}$.<br>Diameter $d$ dominates ($10.8\\%$ contribution because it is squared). Improvement: use a higher-resolution digital micrometer (e.g. $\\pm 0.001\\text{ mm}$) or use a thicker wire to reduce $\\%\\Delta d$.'
+    ]
+  },
+  {
+    id: 'alp-c25',
+    subject: 'physics',
+    boards: { aqa: 'sec1', ocr: 'mod1', edexcel: 't1' },
+    difficulty: 4,
+    totalMarks: 9,
+    answerType: 'multipart',
+    stem: 'A student investigates the period $T$ of vertical oscillations of a uniform steel ruler clamped as a cantilever of free length $L$. She tests the power-law relationship $T = k L^n$, where $k$ and $n$ are constants. For each length, she times $10$ complete oscillations using a stopwatch (estimated timing uncertainty $\\Delta(10T) = \\pm 0.15\\text{ s}$).<br><br><table class="option-table" style="max-width:520px;margin:8px 0;"><thead><tr><th>$L$ / m</th><th>$10T$ / s</th><th>$T$ / s</th><th>$\\ln(L / \\text{m})$</th><th>$\\ln(T / \\text{s})$</th></tr></thead><tbody><tr><td>$0.300$</td><td>$1.56$</td><td>$0.156$</td><td>$-1.204$</td><td>$-1.858$</td></tr><tr><td>$0.400$</td><td>$2.40$</td><td>$0.240$</td><td>$-0.916$</td><td>$-1.427$</td></tr><tr><td>$0.500$</td><td>$3.36$</td><td>$0.336$</td><td><em>[ ? ]</em></td><td><em>[ ? ]</em></td></tr><tr><td>$0.600$</td><td>$4.42$</td><td>$0.442$</td><td>$-0.511$</td><td>$-0.816$</td></tr><tr><td>$0.700$</td><td>$5.56$</td><td>$0.556$</td><td>$-0.357$</td><td>$-0.587$</td></tr></tbody></table>',
+    diagram: '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linearised log-log graph of ln(T/s) against ln(L/m) for an oscillating cantilever showing a straight line of gradient 1.50"><rect x="60" y="25" width="270" height="135" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="0.7" stroke-opacity="0.2" stroke-dasharray="3,3"><line x1="111.4" y1="25" x2="111.4" y2="160"/><line x1="162.9" y1="25" x2="162.9" y2="160"/><line x1="214.3" y1="25" x2="214.3" y2="160"/><line x1="265.7" y1="25" x2="265.7" y2="160"/><line x1="60" y1="131.4" x2="330" y2="131.4"/><line x1="60" y1="98.6" x2="330" y2="98.6"/><line x1="60" y1="65.9" x2="330" y2="65.9"/><line x1="60" y1="33.2" x2="330" y2="33.2"/></g><line x1="72.9" y1="149.9" x2="317.1" y2="33.3" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="84.7" cy="144.3" r="3"/><circle cx="158.7" cy="109.0" r="3"/><circle cx="216.0" cy="81.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="262.9" cy="59.1" r="3"/><circle cx="302.6" cy="40.3" r="3"/></g><g fill="currentColor" font-family="sans-serif"><text x="16" y="92" font-size="10.5" text-anchor="middle" transform="rotate(-90 16 92)">ln(T / s)</text><text x="195" y="191" font-size="10.5" text-anchor="middle">ln(L / m)</text><text x="53" y="135" font-size="8.5" text-anchor="end">-1.7</text><text x="53" y="102" font-size="8.5" text-anchor="end">-1.3</text><text x="53" y="69" font-size="8.5" text-anchor="end">-0.9</text><text x="53" y="36" font-size="8.5" text-anchor="end">-0.5</text><text x="111.4" y="174" font-size="8.5" text-anchor="middle">-1.1</text><text x="162.9" y="174" font-size="8.5" text-anchor="middle">-0.9</text><text x="214.3" y="174" font-size="8.5" text-anchor="middle">-0.7</text><text x="265.7" y="174" font-size="8.5" text-anchor="middle">-0.5</text><text x="317.1" y="174" font-size="8.5" text-anchor="middle">-0.3</text><text x="216" y="73" font-size="8.5" text-anchor="middle">L = 0.500 m</text><text x="72" y="42" font-size="8.5" text-anchor="start">Best-fit line: ln T = n ln L + ln k</text></g></svg>',
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Show how taking natural logarithms linearises $T = k L^n$ into the form $y = mx + c$, clearly identifying the gradient and $y$-intercept, and calculate the two missing entries for $L = 0.500\\text{ m}$ to $3$ decimal places.',
+        marks: 3,
+        displayAnswer: '$\\ln T = n\\ln L + \\ln k$; gradient $= n$, intercept $= \\ln k$; $\\ln(0.500) = -0.693$, $\\ln(0.336) = -1.091$.',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Takes natural logs: $\\ln T = n\\ln L + \\ln k$ (AG).' },
+          { code: 'B1', marks: 1, text: 'Identifies gradient $= n$ and $y$-intercept $= \\ln k$.' },
+          { code: 'A1', marks: 1, text: 'Computes both missing entries accurately: $\\ln(0.500) = -0.693$ and $\\ln(0.336) = -1.091$.' }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Using the linearised data points $(-1.204, -1.858)$ and $(-0.357, -0.587)$, determine the exponent $n$ and the constant $k$ (with unit).',
+        marks: 3,
+        displayAnswer: '$n = 1.50$; $k = 0.95\\text{ s m}^{-3/2}$.',
+        markScheme: [
+          { code: 'M1', marks: 1, text: 'Calculates gradient using wide separation: $n = \\dfrac{-0.587 - (-1.858)}{-0.357 - (-1.204)} = \\dfrac{1.271}{0.847}$.' },
+          { code: 'A1', marks: 1, text: 'Obtains $n = 1.50$ (allow $1.47\\text{–}1.53$).' },
+          { code: 'A1ft', marks: 1, text: 'Substitutes a point on the line to find intercept $\\ln k = -0.587 - 1.50(-0.357) = -0.0515 \\implies k = e^{-0.0515} = 0.95\\text{ s m}^{-3/2}$ (allow ecf on $n$ and $\\text{s m}^{-1.5}$).' }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'Explain why the student timed $10$ oscillations instead of $1$ and where she should place a fiducial marker. Compare the percentage uncertainty in $T$ at $L = 0.300\\text{ m}$ with that at $L = 0.700\\text{ m}$ given $\\Delta(10T) = \\pm 0.15\\text{ s}$.',
+        marks: 3,
+        displayAnswer: 'Reduces percentage timing uncertainty by a factor of $10$; fiducial marker at equilibrium (max speed); $9.6\\%$ vs $2.7\\%$.',
+        markScheme: [
+          { code: 'E1', marks: 1, text: 'Timing $10$ oscillations keeps the absolute human reaction-time uncertainty roughly constant while increasing total measured time $10\\times$, reducing percentage uncertainty in $T$ by a factor of $10$ (OWTTE).' },
+          { code: 'E1', marks: 1, text: 'Place the fiducial marker at the <strong>equilibrium (rest) position</strong> where the ruler tip moves fastest, minimising uncertainty in judging the exact crossing instant (OWTTE).' },
+          { code: 'A1', marks: 1, text: 'Computes $\\%\\Delta T(0.300) = \\dfrac{0.15}{1.56} \\times 100\\% = 9.6\\%$ and $\\%\\Delta T(0.700) = \\dfrac{0.15}{5.56} \\times 100\\% = 2.7\\%$ (notes short lengths have much higher percentage timing error).' }
+        ]
+      }
+    ],
+    modelSolution: [
+      '(a) Taking natural logs of both sides: $\\ln T = \\ln(kL^n) = n\\ln L + \\ln k$. Comparing with $y = mx + c$, plotting $\\ln T$ on the $y$-axis against $\\ln L$ on the $x$-axis gives a straight line of gradient $n$ and $y$-intercept $\\ln k$.<br>For $L = 0.500\\text{ m}$: $\\ln(0.500) = -0.693$, and $\\ln(0.336) = -1.091$.',
+      '(b) Using the two endpoints: $$n = \\frac{-0.587 - (-1.858)}{-0.357 - (-1.204)} = \\frac{1.271}{0.847} = 1.50.$$ (Theoretical cantilever result is $n = 3/2 = 1.5$.)<br>Finding the $y$-intercept (note $x = 0$ is off the plotted range, so substitute directly rather than reading visually): $\\ln k = -0.587 - 1.50(-0.357) = -0.0515$, so $k = e^{-0.0515} = 0.950\\text{ s m}^{-3/2}$.',
+      '(c) Human reaction time adds a roughly fixed absolute uncertainty $\\Delta t$ to start/stop timing; timing $10$ cycles makes the measured interval $10\\times$ larger, cutting $\\%\\Delta T$ by a factor of $10$. A fiducial marker should be placed at the <strong>equilibrium position</strong> where speed is maximum, making crossings sharper and easier to time.<br>• At $L = 0.300\\text{ m}$: $\\%\\Delta T = \\dfrac{0.15}{1.56} \\times 100\\% = 9.6\\%$.<br>• At $L = 0.700\\text{ m}$: $\\%\\Delta T = \\dfrac{0.15}{5.56} \\times 100\\% = 2.7\\%$.'
     ]
   }
 ];
@@ -14741,12 +15443,18 @@ const ALEVEL_PHYSICS_ADVANCED = [
     totalMarks: 6,
     stem: 'A mass–spring system is driven into forced oscillations by a variable-frequency vibration generator. Explain what is meant by <em>resonance</em>, describe how the phase difference between the driver and the oscillating mass changes as the driving frequency increases from well below to well above the natural frequency $f_0$, and explain how increasing the damping affects the resonance curve.',
     diagram: null,
+    lorBands: [
+      { level: 3, marks: '5–6', desc: 'All three aspects (resonance definition &amp; energy transfer, phase shifts well below/at/well above $f_0$, and both damping effects including peak shift) explained clearly, logically, and accurately with correct physics terminology.' },
+      { level: 2, marks: '3–4', desc: 'At least two aspects addressed correctly with mostly sound reasoning; minor omissions (e.g. missing $\\pi/2$ phase at resonance or slight peak frequency shift with damping).' },
+      { level: 1, marks: '1–2', desc: 'Basic isolated statement(s) such as defining resonance or noting damping lowers the peak, with limited structure or missing phase relationships.' },
+      { level: 0, marks: '0', desc: 'No relevant physics or creditworthy statements.' }
+    ],
     markScheme: [
-      { code: 'B1', text: 'Defines resonance as occurring when the driving frequency equals (or matches) the natural frequency of the system, producing maximum amplitude of oscillation.', marks: 1 },
+      { code: 'B1', text: 'Defines resonance as occurring when the driving frequency equals (or matches) the natural frequency of the system, producing maximum amplitude of oscillation (OWTTE).', marks: 1 },
       { code: 'B1', text: 'Explains that at resonance, energy is transferred most efficiently from the driver to the oscillating system.', marks: 1 },
       { code: 'B1', text: 'Well below $f_0$: the mass oscillates nearly in phase ($0$ rad / $0^\\circ$) with the driver.', marks: 1 },
       { code: 'B1', text: 'At resonance ($f = f_0$): the mass lags the driver by $\\frac{\\pi}{2}\\text{ rad}$ ($90^\\circ$). Well above $f_0$: the phase difference approaches $\\pi\\text{ rad}$ ($180^\\circ$, antiphase).', marks: 1 },
-      { code: 'B1', text: 'Increasing damping lowers the peak amplitude and broadens/flattens the resonance curve (reduces sharpness).', marks: 1 },
+      { code: 'B1', text: 'Increasing damping lowers the peak amplitude and broadens/flattens the resonance curve (reduces sharpness; allow "decreases $Q$-factor").', marks: 1 },
       { code: 'B1', text: 'Increasing damping shifts the resonant peak slightly to a lower frequency than the undamped natural frequency $f_0$.', marks: 1 }
     ],
     modelSolution: [
@@ -14827,13 +15535,19 @@ const ALEVEL_PHYSICS_ADVANCED = [
     totalMarks: 6,
     stem: 'In the kinetic theory model of an ideal gas, pressure is derived as $p = \\frac{1}{3}\\rho\\langle c^2\\rangle$. State <strong>three</strong> key assumptions of this model, and explain in terms of molecular motion why the pressure of a fixed mass of ideal gas increases when its absolute temperature is increased at constant volume.',
     diagram: null,
+    lorBands: [
+      { level: 3, marks: '5–6', desc: 'Three accurate kinetic-theory assumptions plus a complete, logically linked molecular explanation connecting temperature $\\to$ mean KE/speed $\\to$ greater $\\Delta p$ per collision AND higher collision frequency $\\to$ larger $F/A$.' },
+      { level: 2, marks: '3–4', desc: 'At least two valid assumptions and a partially complete molecular explanation (e.g. mentions faster molecules / more frequent collisions but omits momentum change per collision, or vice versa).' },
+      { level: 1, marks: '1–2', desc: 'Isolated valid assumption(s) or a brief statement that higher temperature increases molecular speed and pressure.' },
+      { level: 0, marks: '0', desc: 'No relevant physics or creditworthy statements.' }
+    ],
     markScheme: [
-      { code: 'B1', text: 'Assumption 1: Any valid assumption (e.g. a very large number of identical molecules in rapid, random motion).', marks: 1 },
+      { code: 'B1', text: 'Assumption 1: Any valid assumption (e.g. a very large number of identical molecules in rapid, random motion; OWTTE).', marks: 1 },
       { code: 'B1', text: 'Assumption 2: Second distinct assumption (e.g. volume of molecules is negligible compared to volume of container; or collisions with walls/each other are elastic; or duration of collisions is negligible compared to time between collisions).', marks: 1 },
       { code: 'B1', text: 'Assumption 3: Third distinct assumption (e.g. no intermolecular forces except during collisions; Newton\'s laws apply).', marks: 1 },
-      { code: 'B1', text: 'Raising temperature increases the mean kinetic energy (and mean square speed $\\langle c^2\\rangle$ / r.m.s. speed) of the molecules, since $\\frac{1}{2}m\\langle c^2\\rangle = \\frac{3}{2}kT$.', marks: 1 },
+      { code: 'B1', text: 'Raising temperature increases the mean kinetic energy (and mean square speed $\\langle c^2\\rangle$ / r.m.s. speed) of the molecules, since $\\frac{1}{2}m\\langle c^2\\rangle = \\frac{3}{2}kT$ (ORA).', marks: 1 },
       { code: 'B1', text: 'Faster molecules undergo a larger change in momentum ($\\Delta p = 2mv_x$) during each collision with the container walls.', marks: 1 },
-      { code: 'B1', text: 'At constant volume, faster molecules also collide more frequently with the walls; both effects increase the rate of change of momentum (force) per unit area, so pressure increases.', marks: 1 }
+      { code: 'B1', text: 'At constant volume, faster molecules also collide more frequently with the walls; both effects increase the rate of change of momentum (force) per unit area, so pressure increases (OWTTE).', marks: 1 }
     ],
     modelSolution: [
       'Key assumptions of the kinetic theory of an ideal gas (any three): (1) The gas contains a very large number of identical particles moving rapidly and randomly. (2) The total volume occupied by the particles themselves is negligible compared with the volume of the container. (3) Collisions between particles and with the container walls are perfectly elastic, and the time of each collision is negligible compared with the time between collisions. (4) There are no intermolecular forces between particles except during collisions. (5) Particle motion obeys Newton\'s laws.',
@@ -14845,8 +15559,8 @@ const ALEVEL_PHYSICS_ADVANCED = [
   {
     id: 'alp-a10',
     subject: 'physics',
-    topic: 'Thermodynamics & First Law',
-    boards: { aqa: 'sec6', ocr: 'mod5', edexcel: 't9' },
+    topic: 'Thermodynamics & First Law (AQA Option 11)',
+    boards: { aqa: 'sec11' },
     difficulty: 4,
     answerType: 'multipart',
     totalMarks: 8,
@@ -14870,8 +15584,8 @@ const ALEVEL_PHYSICS_ADVANCED = [
         marks: 2,
         displayAnswer: '$2.52 \\times 10^3\\text{ J}$ ($2.52\\text{ kJ}$)',
         markScheme: [
-          { code: 'M1', text: 'Uses $W = p_f\\Delta V$ for isobaric expansion.', marks: 1 },
-          { code: 'A1', text: '$W = 1.68 \\times 10^5 \\times 0.0150 = 2.52 \\times 10^3\\text{ J}$ ($2520\\text{ J}$).', marks: 1 }
+          { code: 'M1', text: 'Uses $W = p_f\\Delta V$ for isobaric expansion (ecf from $p_f$ in part (a)).', marks: 1 },
+          { code: 'A1ft', text: '$W = 1.68 \\times 10^5 \\times 0.0150 = 2.52 \\times 10^3\\text{ J}$ ($2520\\text{ J}$; allow ecf from part (a)).', marks: 1 }
         ]
       },
       {
@@ -14880,9 +15594,9 @@ const ALEVEL_PHYSICS_ADVANCED = [
         marks: 3,
         displayAnswer: '$6.30 \\times 10^3\\text{ J}$ ($6.30\\text{ kJ}$)',
         markScheme: [
-          { code: 'M1', text: 'Calculates change in internal energy: $\\Delta U = \\frac{3}{2}p_f\\Delta V = 1.5 \\times 2520 = 3780\\text{ J}$.', marks: 1 },
+          { code: 'M1', text: 'Calculates change in internal energy: $\\Delta U = \\frac{3}{2}p_f\\Delta V = 1.5 \\times 2520 = 3780\\text{ J}$ (ecf from part (b)).', marks: 1 },
           { code: 'M1', text: 'Applies first law of thermodynamics correctly with signs: $Q = \\Delta U + W$ (where $W$ is work done by the gas).', marks: 1 },
-          { code: 'A1', text: '$Q = 3780 + 2520 = 6.30 \\times 10^3\\text{ J}$ ($6.30\\text{ kJ}$).', marks: 1 }
+          { code: 'A1ft', text: '$Q = 3780 + 2520 = 6.30 \\times 10^3\\text{ J}$ ($6.30\\text{ kJ}$; allow ecf from parts (a)–(b)).', marks: 1 }
         ]
       }
     ],
@@ -15156,10 +15870,10 @@ const ALEVEL_PHYSICS_ADVANCED = [
         label: '(a)',
         prompt: 'Calculate the magnitude of the change in magnetic flux linkage through the coil.',
         marks: 2,
-        displayAnswer: '$3.78\\text{ Wb}$ (or $\\text{Wb-turns}$)',
+        displayAnswer: '$3.78\\text{ Wb turns}$ (accept $3.78\\text{ Wb}$ or $3.78\\text{ V s}$)',
         markScheme: [
           { code: 'M1', text: 'Uses $\\Delta(N\\Phi) = NBA$ (since final flux is zero and initial angle to normal is $0^\\circ$).', marks: 1 },
-          { code: 'A1', text: '$\\Delta(N\\Phi) = 450 \\times 0.350 \\times 0.0240 = 3.78\\text{ Wb}$.', marks: 1 }
+          { code: 'A1', text: '$\\Delta(N\\Phi) = 450 \\times 0.350 \\times 0.0240 = 3.78\\text{ Wb turns}$ (allow $3.78\\text{ Wb}$ or $3.78\\text{ V s}$).', marks: 1 }
         ]
       },
       {
@@ -15168,8 +15882,8 @@ const ALEVEL_PHYSICS_ADVANCED = [
         marks: 2,
         displayAnswer: '$21.0\\text{ V}$',
         markScheme: [
-          { code: 'M1', text: 'Applies Faraday\'s law: $\\mathcal{E} = \\frac{\\Delta(N\\Phi)}{\\Delta t}$.', marks: 1 },
-          { code: 'A1', text: '$\\mathcal{E} = \\frac{3.78}{0.180} = 21.0\\text{ V}$.', marks: 1 }
+          { code: 'M1', text: 'Applies Faraday\'s law: $\\mathcal{E} = \\frac{\\Delta(N\\Phi)}{\\Delta t}$ (ecf from part (a)).', marks: 1 },
+          { code: 'A1ft', text: '$\\mathcal{E} = \\frac{3.78}{0.180} = 21.0\\text{ V}$ (allow ecf from part (a)).', marks: 1 }
         ]
       },
       {
@@ -15185,7 +15899,7 @@ const ALEVEL_PHYSICS_ADVANCED = [
       }
     ],
     modelSolution: [
-      'Part (a): Initially the coil plane is perpendicular to $\\mathbf{B}$, so the normal to the coil is parallel to $\\mathbf{B}$ ($\\cos 0^\\circ = 1$). Initial flux linkage is $N\\Phi = NBA = 450 \\times 0.350 \\times 0.0240 = 3.78\\text{ Wb}$. Final flux linkage is $0$, so $|\\Delta(N\\Phi)| = 3.78\\text{ Wb}$.',
+      'Part (a): Initially the coil plane is perpendicular to $\\mathbf{B}$, so the normal to the coil is parallel to $\\mathbf{B}$ ($\\cos 0^\\circ = 1$). Initial flux linkage is $N\\Phi = NBA = 450 \\times 0.350 \\times 0.0240 = 3.78\\text{ Wb turns}$. Final flux linkage is $0$, so $|\\Delta(N\\Phi)| = 3.78\\text{ Wb turns}$ (equivalently $3.78\\text{ Wb}$ or $3.78\\text{ V s}$).',
       'Part (b): By Faraday\'s law, the magnitude of the average induced e.m.f. is $\\mathcal{E} = \\frac{|\\Delta(N\\Phi)|}{\\Delta t} = \\frac{3.78}{0.180} = 21.0\\text{ V}$.',
       'Part (c): Lenz\'s law states that the direction of an induced e.m.f. (and hence induced current in a closed circuit) is always such that it opposes the change in magnetic flux linkage causing it.',
       'As the coil leaves the field, the induced current creates a magnetic force opposing the outward motion. An external agent must do mechanical work against this resistive magnetic force; by conservation of energy, this mechanical work provides the electrical energy delivered to the circuit and dissipated as heat in the resistor.'
@@ -15199,22 +15913,26 @@ const ALEVEL_PHYSICS_ADVANCED = [
     difficulty: 4,
     answerType: 'written',
     totalMarks: 6,
-    stem: 'Step-up and step-down transformers are used in national electricity grids to minimise power losses during long-distance transmission. Explain <strong>three</strong> distinct causes of energy loss inside a practical AC transformer, state a design feature used to reduce each loss, and explain why stepping up the transmission voltage reduces power loss in the overhead cables.',
+    stem: 'Step-up and step-down transformers are used in national electricity grids to minimise power losses during long-distance transmission. Explain how an alternating current in the primary coil induces an alternating e.m.f. in the secondary coil, explain <strong>two</strong> core causes of energy loss inside a practical transformer (eddy currents in the core and ohmic heating in the windings) together with the design feature used to reduce each, and explain why stepping up the transmission voltage reduces power loss in the overhead cables.',
     diagram: null,
+    lorBands: [
+      { level: 3, marks: '5–6', desc: 'Clear, coherent account covering AC electromagnetic induction (Faraday\'s law), both eddy-current and ohmic-winding losses with matching mitigations, and the quantitative $P = VI \\to P_{\\text{loss}} = I^2R_{\\text{cable}}$ transmission argument.' },
+      { level: 2, marks: '3–4', desc: 'At least two sections clearly explained with accurate physics; minor omission (e.g. missing laminations mechanism, missing $I^2$ dependence, or vague Faraday\'s law link).' },
+      { level: 1, marks: '1–2', desc: 'Isolated accurate points (e.g. names laminations or states higher voltage lowers current) without linked reasoning.' },
+      { level: 0, marks: '0', desc: 'No relevant physics or creditworthy statements.' }
+    ],
     markScheme: [
-      { code: 'B1', text: 'Eddy currents in the iron core (induced by changing magnetic flux) causing heating; reduced by laminating the core (thin insulated sheets).', marks: 1 },
-      { code: 'B1', text: 'Copper / ohmic ($I^2R$) heating in the primary and secondary coils; reduced by using thick, low-resistance copper wire.', marks: 1 },
-      { code: 'B1', text: 'Hysteresis loss (energy needed to repeatedly magnetise and demagnetise the core each AC cycle); reduced by using a magnetically soft iron core (narrow hysteresis loop).', marks: 1 },
-      { code: 'B1', text: '(Accept flux leakage reduced by winding coils tightly around a closed core loop / overlapping primary and secondary coils, as an alternative valid loss.)', marks: 1 },
+      { code: 'B1', text: 'An alternating current in the primary coil sets up a continuously changing magnetic flux in the soft iron core that links the secondary coil, inducing an alternating e.m.f. by Faraday\'s law (OWTTE).', marks: 1 },
+      { code: 'B1', text: '<strong>Eddy currents:</strong> induced circulating currents in the iron core cause resistive heating; reduced by <strong>laminating</strong> the core (thin insulated sheets increase resistance to eddy-current loops).', marks: 1 },
+      { code: 'B1', text: '<strong>Copper / ohmic ($I^2R$) heating:</strong> resistance of the primary and secondary windings dissipates heat; reduced by using <strong>thick, low-resistance copper wire</strong>.', marks: 1 },
+      { code: 'B1', text: '(Additional core-loss context — allow soft-iron core / narrow hysteresis loop OR reducing flux leakage by winding coils closely together on a closed core loop.)', marks: 1 },
       { code: 'B1', text: 'For a fixed power $P = VI$, stepping up voltage $V$ reduces the transmission current $I$ proportionally.', marks: 1 },
-      { code: 'B1', text: 'Cable resistive loss is $P_{\\text{loss}} = I^2R_{\\text{cable}}$; reducing $I$ by a factor $k$ cuts power loss by a factor $k^2$.', marks: 1 }
+      { code: 'B1', text: 'Cable resistive loss is $P_{\\text{loss}} = I^2R_{\\text{cable}}$; reducing $I$ by a factor $k$ cuts power loss by a factor $k^2$ (i.e. $P_{\\text{loss}} \\propto 1/V^2$; OWTTE).', marks: 1 }
     ],
     modelSolution: [
-      'Three causes of energy loss in a practical transformer and how each is reduced:',
-      '1. Eddy currents: the alternating magnetic flux induces circulating currents inside the conducting iron core, producing $I^2R$ heating. This is reduced by constructing the core from thin laminations separated by insulating layers, greatly increasing the resistance to eddy-current loops.',
-      '2. Ohmic (copper) heating: the primary and secondary windings have finite resistance $R$, dissipating energy at rate $I^2R$. This is reduced by using thick, low-resistivity copper wire.',
-      '3. Magnetic hysteresis: energy is lost as heat each cycle in repeatedly reversing the magnetic domains in the core. This is minimised by using a magnetically soft iron core that magnetises and demagnetises easily with a narrow hysteresis loop. (Flux leakage is also reduced by winding coils closely together on a continuous closed core.)',
-      'Why high-voltage transmission reduces cable losses: ignoring small transformer losses, power transmitted is $P = VI$. Stepping up the voltage $V$ lowers the current $I = P/V$ flowing in the long overhead cables. Because power wasted as heat in a cable of resistance $R_{\\text{cable}}$ is $P_{\\text{loss}} = I^2 R_{\\text{cable}} \\propto 1/V^2$, increasing transmission voltage dramatically reduces wasted power.'
+      '<strong>Principle of operation:</strong> An alternating current in the primary coil produces an alternating magnetic field and changing magnetic flux inside the iron core. This changing flux links the secondary coil, inducing an alternating e.m.f. across it according to Faraday\'s law ($\\mathcal{E}_s = -N_s \\frac{\\Delta\\Phi}{\\Delta t}$).',
+      '<strong>Two core causes of energy loss and how each is reduced:</strong><br>1. <em>Eddy currents:</em> The alternating magnetic flux induces circulating currents inside the conducting iron core, producing $I^2R$ heating. Laminating the core into thin sheets separated by insulating layers dramatically increases electrical resistance to these loops.<br>2. <em>Ohmic (copper) heating:</em> The primary and secondary coils have finite resistance $R$, dissipating power $I^2R$ as heat. Using thick, low-resistivity copper wire reduces coil resistance and losses.<br><em>(Note: Winding coils tightly on a closed core reduces flux leakage, and using a magnetically soft iron core allows easy magnetisation/demagnetisation; AQA also explicitly names hysteresis loss.)</em>',
+      '<strong>Why high-voltage transmission reduces cable losses:</strong> Assuming nearly ideal transfer of power $P = VI$, stepping up the voltage $V$ reduces the current $I = P/V$ flowing in the long overhead cables. Because power wasted as heat in cables of resistance $R_{\\text{cable}}$ is $P_{\\text{loss}} = I^2 R_{\\text{cable}} \\propto 1/V^2$, increasing transmission voltage sharply reduces energy wasted in transit.'
     ]
   },
 
@@ -15308,7 +16026,7 @@ const ALEVEL_PHYSICS_ADVANCED = [
     id: 'alp-a21',
     subject: 'physics',
     topic: 'Quarks & Conservation Laws',
-    boards: { aqa: 'sec2', ocr: 'mod6', edexcel: 't8' },
+    boards: { aqa: 'sec2', ocr: 'mod6' },
     difficulty: 3,
     answerType: 'written',
     totalMarks: 6,
@@ -15390,8 +16108,8 @@ const ALEVEL_PHYSICS_ADVANCED = [
         marks: 2,
         displayAnswer: '$4.80 \\times 10^{12}$',
         markScheme: [
-          { code: 'M1', text: 'Uses $A_0 = \\lambda N_0 \\Rightarrow N_0 = \\frac{A_0}{\\lambda}$.', marks: 1 },
-          { code: 'A1', text: '$N_0 = \\frac{4.80 \\times 10^6}{1.000 \\times 10^{-6}} = 4.80 \\times 10^{12}$ nuclei.', marks: 1 }
+          { code: 'M1', text: 'Uses $A_0 = \\lambda N_0 \\Rightarrow N_0 = \\frac{A_0}{\\lambda}$ (ecf from part (a)).', marks: 1 },
+          { code: 'A1ft', text: '$N_0 = \\frac{4.80 \\times 10^6}{1.000 \\times 10^{-6}} = 4.80 \\times 10^{12}$ nuclei (allow ecf from part (a)).', marks: 1 }
         ]
       },
       {
@@ -15400,8 +16118,8 @@ const ALEVEL_PHYSICS_ADVANCED = [
         marks: 2,
         displayAnswer: '$8.52 \\times 10^5\\text{ Bq}$',
         markScheme: [
-          { code: 'M1', text: 'Uses $A = A_0 e^{-\\lambda t}$ with $t = 20.0 \\times 86\\,400 = 1.728 \\times 10^6\\text{ s}$ (or $A = A_0(0.5)^{20.0/8.02}$).', marks: 1 },
-          { code: 'A1', text: '$A = 4.80 \\times 10^6 \\times e^{-1.7285} = 8.52 \\times 10^5\\text{ Bq}$.', marks: 1 }
+          { code: 'M1', text: 'Uses $A = A_0 e^{-\\lambda t}$ with $t = 20.0 \\times 86\\,400 = 1.728 \\times 10^6\\text{ s}$ (or $A = A_0(0.5)^{20.0/8.02}$; allow ecf on $\\lambda$).', marks: 1 },
+          { code: 'A1ft', text: '$A = 4.80 \\times 10^6 \\times e^{-1.7285} = 8.52 \\times 10^5\\text{ Bq}$ (allow ecf from part (a)).', marks: 1 }
         ]
       }
     ],
@@ -15436,11 +16154,11 @@ const ALEVEL_PHYSICS_ADVANCED = [
         label: '(b)',
         prompt: 'Calculate the binding energy per nucleon of $\\,{}^{4}_{2}\\text{He}$ in $\\text{MeV}$.',
         marks: 3,
-        displayAnswer: '$7.10\\text{ MeV}$',
+        displayAnswer: '$7.10\\text{ MeV}$ (accept $7.07\\text{ MeV}$ via $931.5\\text{ MeV u}^{-1}$)',
         markScheme: [
-          { code: 'M1', text: 'Uses $E_B = \\Delta m c^2 = (5.0455 \\times 10^{-29})(3.00 \\times 10^8)^2 = 4.541 \\times 10^{-12}\\text{ J}$.', marks: 1 },
-          { code: 'M1', text: 'Converts to MeV: $E_B = \\frac{4.541 \\times 10^{-12}}{1.60 \\times 10^{-13}} = 28.38\\text{ MeV}$ (or $28.30\\text{ MeV}$ using $931.5\\text{ MeV u}^{-1}$).', marks: 1 },
-          { code: 'A1', text: 'Divides by $4$ nucleons: $\\text{BE/nucleon} = 7.10\\text{ MeV}$ (accept $7.07\\text{ MeV}$ via $931.5\\text{ MeV u}^{-1}$).', marks: 1 }
+          { code: 'M1', text: 'Uses $E_B = \\Delta m c^2 = (5.0455 \\times 10^{-29})(3.00 \\times 10^8)^2 = 4.541 \\times 10^{-12}\\text{ J}$ (ecf from part (a)).', marks: 1 },
+          { code: 'M1', text: 'Converts to MeV: $E_B = \\frac{4.541 \\times 10^{-12}}{1.60 \\times 10^{-13}} = 28.38\\text{ MeV}$ (allow $28.30\\text{ MeV}$ using $931.5\\text{ MeV u}^{-1}$).', marks: 1 },
+          { code: 'A1ft', text: 'Divides by $4$ nucleons: $\\text{BE/nucleon} = 7.10\\text{ MeV}$ (allow $7.07\\text{ MeV}$ via $931.5\\text{ MeV u}^{-1}$; ecf from part (a)).', marks: 1 }
         ]
       },
       {
@@ -15459,10 +16177,102 @@ const ALEVEL_PHYSICS_ADVANCED = [
       'Part (a): A helium-4 nucleus contains $2$ protons and $2$ neutrons. Total constituent mass $= 2(1.007276) + 2(1.008665) = 4.031882\\text{ u}$.',
       'Mass defect: $\\Delta m = 4.031882 - 4.001506 = 0.030376\\text{ u} = 0.030376 \\times 1.661 \\times 10^{-27} = 5.0455 \\times 10^{-29}\\text{ kg} \\approx 5.05 \\times 10^{-29}\\text{ kg}$.',
       'Part (b): Total binding energy $E_B = \\Delta m c^2 = 5.0455 \\times 10^{-29} \\times (3.00 \\times 10^8)^2 = 4.5409 \\times 10^{-12}\\text{ J} = \\frac{4.5409 \\times 10^{-12}}{1.60 \\times 10^{-13}} = 28.38\\text{ MeV}$.',
-      'Dividing by $A = 4$ nucleons gives binding energy per nucleon $= \\frac{28.38}{4} = 7.10\\text{ MeV}$. (Note: using the shortcut $931.5\\text{ MeV u}^{-1}$ gives $7.07\\text{ MeV}$; the small $0.3\\%$ difference comes from the 3 s.f. rounded data-sheet values of $c$ and $e$.)',
+      'Dividing by $A = 4$ nucleons gives binding energy per nucleon $= \\frac{28.38}{4} = 7.10\\text{ MeV}$. (<em>Constants note:</em> Computing $u c^2 / e$ from the 3 s.f. rounded data-sheet constants $u = 1.661 \\times 10^{-27}\\text{ kg}$, $c = 3.00 \\times 10^8\\text{ m s}^{-1}$, and $e = 1.60 \\times 10^{-19}\\text{ C}$ gives $934.3\\text{ MeV u}^{-1}$, whereas unrounded CODATA constants give $931.5\\text{ MeV u}^{-1}$ — a $\\approx 0.3\\%$ rounding difference. Using $931.5\\text{ MeV u}^{-1}$ gives $28.30 / 4 = 7.07\\text{ MeV}$; both methods earn full credit.)',
       'Part (c): Total mass before $= 2.013553 + 3.015500 = 5.029053\\text{ u}$. Total mass after $= 4.001506 + 1.008665 = 5.010171\\text{ u}$.',
       'Mass converted to energy: $\\Delta m = 5.029053 - 5.010171 = 0.018882\\text{ u} = 3.1363 \\times 10^{-29}\\text{ kg}$.',
       'Energy released: $E = \\Delta m c^2 = 3.1363 \\times 10^{-29} \\times 9.00 \\times 10^{16} = 2.8227 \\times 10^{-12}\\text{ J} = \\frac{2.8227 \\times 10^{-12}}{1.60 \\times 10^{-13}} = 17.64\\text{ MeV} \\approx 17.6\\text{ MeV}$.'
+    ]
+  },
+
+  // =========================================================================
+  // BOARD-SPECIFIC REPLACEMENTS (alp-a25 core thermal, alp-a26 Edexcel t8)
+  // =========================================================================
+  {
+    id: 'alp-a25',
+    subject: 'physics',
+    topic: 'Internal Energy & Molecular Speeds',
+    boards: { aqa: 'sec6', ocr: 'mod5', edexcel: 't9' },
+    difficulty: 3,
+    answerType: 'multipart',
+    totalMarks: 7,
+    stem: 'A sealed rigid container of volume $0.0250\\text{ m}^3$ holds $n = 0.800\\text{ mol}$ of helium gas (a monatomic ideal gas, molar mass $M_{\\text{He}} = 4.00 \\times 10^{-3}\\text{ kg mol}^{-1}$) at temperature $T = 320\\text{ K}$. Use $k = 1.38 \\times 10^{-23}\\text{ J K}^{-1}$, $R = 8.31\\text{ J mol}^{-1}\\text{ K}^{-1}$, and $N_A = 6.02 \\times 10^{23}\\text{ mol}^{-1}$.',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Calculate the mean translational kinetic energy of a helium atom and the total internal energy $U$ of the helium gas at $320\\text{ K}$.',
+        marks: 2,
+        displayAnswer: '$E_k = 6.62 \\times 10^{-21}\\text{ J}$; $U = 3.19 \\times 10^3\\text{ J}$ ($3.19\\text{ kJ}$)',
+        markScheme: [
+          { code: 'A1', text: 'Uses $E_k = \\frac{3}{2}kT = 1.5 \\times 1.38 \\times 10^{-23} \\times 320 = 6.62 \\times 10^{-21}\\text{ J}$.', marks: 1 },
+          { code: 'A1', text: 'Uses $U = \\frac{3}{2}nRT = 1.5 \\times 0.800 \\times 8.31 \\times 320 = 3.19 \\times 10^3\\text{ J}$ (allow $N \\times E_k = 3.19\\text{ kJ}$).', marks: 1 }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Calculate the root mean square (r.m.s.) speed $c_{\\text{rms}}$ of the helium atoms at $320\\text{ K}$.',
+        marks: 3,
+        displayAnswer: '$1.41 \\times 10^3\\text{ m s}^{-1}$',
+        markScheme: [
+          { code: 'B1', text: 'Calculates mass of one helium atom: $m = \\dfrac{M_{\\text{He}}}{N_A} = \\dfrac{4.00 \\times 10^{-3}}{6.02 \\times 10^{23}} = 6.64 \\times 10^{-27}\\text{ kg}$ (or uses $c_{\\text{rms}} = \\sqrt{\\dfrac{3RT}{M}}$ directly).', marks: 1 },
+          { code: 'M1', text: 'Rearranges $\\frac{1}{2}mc_{\\text{rms}}^2 = E_k$ to give $c_{\\text{rms}} = \\sqrt{\\dfrac{2E_k}{m}}$ (allow ecf from part (a)).', marks: 1 },
+          { code: 'A1ft', text: 'Obtains $c_{\\text{rms}} = 1.41 \\times 10^3\\text{ m s}^{-1}$ ($1410\\text{ m s}^{-1}$; allow ecf from part (a)).', marks: 1 }
+        ]
+      },
+      {
+        label: '(c)',
+        prompt: 'The helium is replaced with nitrogen gas ($\\text{N}_2$, molar mass $M_{\\text{N}_2} = 28.0 \\times 10^{-3}\\text{ kg mol}^{-1}$) at the same temperature of $320\\text{ K}$. Compare the mean translational kinetic energy and r.m.s. speed of the $\\text{N}_2$ molecules with those of the helium atoms.',
+        marks: 2,
+        displayAnswer: 'Same mean translational KE ($6.62 \\times 10^{-21}\\text{ J}$); $c_{\\text{rms}}$ is $\\sqrt{7} \\approx 2.65\\times$ smaller ($534\\text{ m s}^{-1}$).',
+        markScheme: [
+          { code: 'B1', text: 'States that the mean translational kinetic energy is <strong>identical</strong> ($6.62 \\times 10^{-21}\\text{ J}$) because it depends only on absolute temperature $T$.', marks: 1 },
+          { code: 'A1', text: 'Notes $M_{\\text{N}_2} = 7\\,M_{\\text{He}}$, so $c_{\\text{rms}}$ of $\\text{N}_2$ is $\\sqrt{7} \\approx 2.65$ times <strong>smaller</strong> ($\\approx 534\\text{ m s}^{-1}$; ORA).', marks: 1 }
+        ]
+      }
+    ],
+    modelSolution: [
+      'Part (a): Mean translational kinetic energy: $E_k = \\frac{3}{2}kT = 1.5 \\times 1.38 \\times 10^{-23} \\times 320 = 6.62 \\times 10^{-21}\\text{ J}$. For a monatomic ideal gas, potential energy between atoms is zero, so total internal energy is $U = \\frac{3}{2}nRT = 1.5 \\times 0.800 \\times 8.31 \\times 320 = 3191\\text{ J} \\approx 3.19 \\times 10^3\\text{ J}$.',
+      'Part (b): Mass of one helium atom: $m = \\frac{4.00 \\times 10^{-3}}{6.02 \\times 10^{23}} = 6.645 \\times 10^{-27}\\text{ kg}$. Hence $c_{\\text{rms}} = \\sqrt{\\frac{2E_k}{m}} = \\sqrt{\\frac{2 \\times 6.624 \\times 10^{-21}}{6.645 \\times 10^{-27}}} = 1412\\text{ m s}^{-1} \\approx 1.41 \\times 10^3\\text{ m s}^{-1}$. (Direct check: $\\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3 \\times 8.31 \\times 320}{4.00 \\times 10^{-3}}} = 1412\\text{ m s}^{-1}$.)',
+      'Part (c): Because $\\frac{1}{2}m\\langle c^2\\rangle = \\frac{3}{2}kT$ depends solely on $T$, $\\text{N}_2$ molecules have the <strong>exact same</strong> mean translational KE at $320\\text{ K}$. Since $\\text{N}_2$ is $7$ times more massive than He ($28.0 / 4.00 = 7$), its r.m.s. speed is smaller by a factor of $\\sqrt{7} \\approx 2.65$, giving $c_{\\text{rms}} = \\frac{1412}{\\sqrt{7}} \\approx 534\\text{ m s}^{-1}$.'
+    ]
+  },
+  {
+    id: 'alp-a26',
+    subject: 'physics',
+    topic: 'Particle Decays & Conservation Laws (Edexcel Topic 8)',
+    boards: { edexcel: 't8' },
+    difficulty: 3,
+    answerType: 'multipart',
+    totalMarks: 6,
+    stem: 'In particle physics, all permitted decays must conserve electric charge ($Q$), baryon number ($B$), and lepton number ($L$). Use quark compositions $p = uud$ and $n = udd$, and particle rest energies $m_{\\pi^-} c^2 = 139.6\\text{ MeV}$ and $m_{\\mu^-} c^2 = 105.7\\text{ MeV}$.',
+    diagram: null,
+    parts: [
+      {
+        label: '(a)',
+        prompt: 'Verify the conservation of $Q$, $B$, and $L$ in $\\beta^-$ decay: $n \\to p + e^- + \\bar{\\nu}_e$. State the quark flavour change and the fundamental interaction responsible.',
+        marks: 3,
+        displayAnswer: '$Q: 0 \\to +1 - 1 + 0$; $B: +1 \\to +1 + 0 + 0$; $L: 0 \\to 0 + 1 - 1$; $d \\to u$ via the weak interaction.',
+        markScheme: [
+          { code: 'B1', text: 'Verifies charge $Q$ ($0 \\to +1 + (-1) + 0$) and baryon number $B$ ($+1 \\to +1 + 0 + 0$) are conserved.', marks: 1 },
+          { code: 'B1', text: 'Verifies lepton number $L$ ($0 \\to 0 + (+1) + (-1)$) is conserved (explicitly assigning $L = -1$ to the antineutrino $\\bar{\\nu}_e$).', marks: 1 },
+          { code: 'B1', text: 'States the quark change is $d \\to u$ ($udd \\to uud$) and identifies the <strong>weak interaction</strong>.', marks: 1 }
+        ]
+      },
+      {
+        label: '(b)',
+        prompt: 'Explain why the proposed pion decay $\\pi^- \\to e^- + \\nu_e$ is forbidden. For the permitted decay $\\pi^- \\to \\mu^- + \\bar{\\nu}_\\mu$ (occurring with the $\\pi^-$ at rest and assuming negligible neutrino mass), calculate the total kinetic energy released in $\\text{MeV}$.',
+        marks: 3,
+        displayAnswer: 'Violates lepton number ($0 \\to +2$); total KE released $= 33.9\\text{ MeV}$.',
+        markScheme: [
+          { code: 'E1', text: 'Explains that $\\pi^-$ is a meson ($L = 0$) while both $e^-$ and $\\nu_e$ are leptons ($L = +1$ each), so lepton number changes from $0$ to $+2$ (not conserved; OWTTE).', marks: 1 },
+          { code: 'M1', text: 'Applies mass–energy conservation: $E_k = (m_{\\pi^-} - m_{\\mu^-})c^2 = 139.6 - 105.7$.', marks: 1 },
+          { code: 'A1', text: 'Obtains total kinetic energy released $= 33.9\\text{ MeV}$ (note: shared between $\\mu^-$ and $\\bar{\\nu}_\\mu$ to conserve momentum).', marks: 1 }
+        ]
+      }
+    ],
+    modelSolution: [
+      'Part (a): For $n \\to p + e^- + \\bar{\\nu}_e$:<br>• Charge $Q$: $0 \\to (+1) + (-1) + 0 = 0$ — conserved.<br>• Baryon number $B$: $+1 \\to (+1) + 0 + 0 = +1$ — conserved.<br>• Lepton number $L$: $0 \\to 0 + (+1) + (-1) = 0$ — conserved.<br>Comparing $n = udd$ and $p = uud$, one down quark transforms into an up quark ($d \\to u$), which proceeds via the <strong>weak interaction</strong>.',
+      'Part (b): In $\\pi^- \\to e^- + \\nu_e$, the pion has $L = 0$, whereas $e^-$ and $\\nu_e$ each have $L = +1$, giving $L = 0 \\to +2$ — violating lepton number conservation, so the decay is forbidden.<br>In the allowed decay $\\pi^- \\to \\mu^- + \\bar{\\nu}_\\mu$ from rest, the rest-mass energy lost converts into kinetic energy of the decay products (taking the neutrino rest mass to be negligible): $$E_{k,\\text{total}} = 139.6 - 105.7 = 33.9\\text{ MeV}.$$'
     ]
   }
 ];
@@ -15487,7 +16297,7 @@ const ALEVEL_PHYSICS_BOARDS = [
     difficulty: 2,
     answerType: 'numerical',
     totalMarks: 4,
-    stem: 'The spectrum of a main-sequence star is modelled as that of a black body. Its radiant intensity peaks at a wavelength of $\\lambda_{\\max} = 362.5\\text{ nm}$, and its total luminosity is $L = 1.60 \\times 10^{28}\\text{ W}$.<br><br>Using Wien’s displacement constant $b = 2.90 \\times 10^{-3}\\text{ m K}$ and the Stefan–Boltzmann constant $\\sigma = 5.67 \\times 10^{-8}\\text{ W m}^{-2}\\text{ K}^{-4}$, calculate the radius $r$ of the star in metres.',
+    stem: 'The spectrum of a main-sequence star is modelled as that of a black body. Its radiant intensity peaks at a wavelength of $\\lambda_{\\max} = 362.5\\text{ nm}$, and its total luminosity is $L = 1.60 \\times 10^{28}\\text{ W}$.<br><br>Using Wien’s displacement constant $b = 2.90 \\times 10^{-3}\\text{ m K}$ and the Stefan–Boltzmann constant $\\sigma = 5.67 \\times 10^{-8}\\text{ W m}^{-2}\\text{ K}^{-4}$ (use these given constants), calculate the radius $r$ of the star in metres.',
     diagram: null,
     numerical: {
       value: 2.34e9,
@@ -15517,7 +16327,7 @@ const ALEVEL_PHYSICS_BOARDS = [
     difficulty: 1,
     answerType: 'numerical',
     totalMarks: 3,
-    stem: 'A standard-candle star has a known luminosity of $L = 4.62 \\times 10^{27}\\text{ W}$. The radiant energy flux (intensity) measured at Earth is $F = 2.50 \\times 10^{-9}\\text{ W m}^{-2}$.<br><br>Neglecting interstellar absorption and taking $1\\text{ pc} = 3.09 \\times 10^{16}\\text{ m}$, calculate the distance $d$ to the star in parsecs ($\\text{pc}$).',
+    stem: 'A standard-candle star has a known luminosity of $L = 4.62 \\times 10^{27}\\text{ W}$. The radiant energy flux (intensity) measured at Earth is $F = 2.50 \\times 10^{-9}\\text{ W m}^{-2}$.<br><br>Neglecting interstellar absorption and taking $1\\text{ pc} = 3.09 \\times 10^{16}\\text{ m}$ (use the given constant; some data booklets round $1\\text{ pc}$ to $3.08 \\times 10^{16}\\text{ m}$), calculate the distance $d$ to the star in parsecs ($\\text{pc}$).',
     diagram: null,
     numerical: {
       value: 12.4,
@@ -15545,7 +16355,7 @@ const ALEVEL_PHYSICS_BOARDS = [
     difficulty: 2,
     answerType: 'multipart',
     totalMarks: 5,
-    stem: 'The $\\text{H}\\alpha$ absorption line in the spectrum of a distant galaxy is observed at a wavelength of $\\lambda_{\\text{obs}} = 669.4\\text{ nm}$. In a laboratory on Earth, the same line has a rest wavelength of $\\lambda_0 = 656.3\\text{ nm}$.<br><br>Take the Hubble constant to be $H_0 = 70.0\\text{ km s}^{-1}\\text{ Mpc}^{-1}$, the speed of light $c = 3.00 \\times 10^8\\text{ m s}^{-1}$, and $1\\text{ pc} = 3.09 \\times 10^{16}\\text{ m}$.',
+    stem: 'The $\\text{H}\\alpha$ absorption line in the spectrum of a distant galaxy is observed at a wavelength of $\\lambda_{\\text{obs}} = 669.4\\text{ nm}$. In a laboratory on Earth, the same line has a rest wavelength of $\\lambda_0 = 656.3\\text{ nm}$.<br><br>Take the Hubble constant to be $H_0 = 70.0\\text{ km s}^{-1}\\text{ Mpc}^{-1}$, the speed of light $c = 3.00 \\times 10^8\\text{ m s}^{-1}$, and $1\\text{ pc} = 3.09 \\times 10^{16}\\text{ m}$. Use these given values throughout (individual exam-board data booklets list slightly different values, e.g. AQA lists $H_0 = 65\\text{ km s}^{-1}\\text{ Mpc}^{-1}$ and $1\\text{ pc} = 3.08 \\times 10^{16}\\text{ m}$).',
     diagram: null,
     parts: [
       {
@@ -15556,7 +16366,7 @@ const ALEVEL_PHYSICS_BOARDS = [
         markScheme: [
           { code: 'M1', marks: 1, text: 'Calculates redshift $z = \\dfrac{\\Delta\\lambda}{\\lambda_0} = \\dfrac{669.4 - 656.3}{656.3} = 0.01996$ (approx. $0.020$).' },
           { code: 'A1', marks: 1, text: 'Determines recession velocity $v = zc = 5.99 \\times 10^6\\text{ m s}^{-1}$ ($5990\\text{ km s}^{-1}$).' },
-          { code: 'A1', marks: 1, text: 'Applies $v = H_0 d$ to obtain $d = 85.5\\text{ Mpc} = 8.55 \\times 10^7\\text{ pc}$.' }
+          { code: 'A1', marks: 1, text: 'Applies $v = H_0 d$ to obtain $d = 85.5\\text{ Mpc} = 8.55 \\times 10^7\\text{ pc}$ (ecf from $v$; allow answers consistent with stated board booklet constants if explicitly substituted).' }
         ]
       },
       {
@@ -15566,7 +16376,7 @@ const ALEVEL_PHYSICS_BOARDS = [
         displayAnswer: '$4.41 \\times 10^{17}\\text{ s}$ ($\\approx 14.0\\text{ Gyr}$)',
         markScheme: [
           { code: 'M1', marks: 1, text: 'Converts $H_0$ to SI units: $H_0 = \\dfrac{70.0 \\times 10^3}{3.09 \\times 10^{22}} = 2.27 \\times 10^{-18}\\text{ s}^{-1}$.' },
-          { code: 'A1', marks: 1, text: 'Computes $t_0 \\approx \\dfrac{1}{H_0} = 4.41 \\times 10^{17}\\text{ s}$ (accept $4.4 \\times 10^{17}\\text{ s}$).' }
+          { code: 'A1ft', marks: 1, text: 'Computes $t_0 \\approx \\dfrac{1}{H_0} = 4.41 \\times 10^{17}\\text{ s}$ (accept $4.4 \\times 10^{17}\\text{ s}$; allow ecf on $H_0$ conversion).' }
         ]
       }
     ],
@@ -15582,7 +16392,7 @@ const ALEVEL_PHYSICS_BOARDS = [
     difficulty: 3,
     answerType: 'multipart',
     totalMarks: 6,
-    stem: 'The Hertzsprung–Russell (H–R) diagram shows the main sequence, supergiants, red giants, white dwarfs, the Sun, and a star labelled <strong>X</strong>. Take $L_\\odot = 3.85 \\times 10^{26}\\text{ W}$ and $\\sigma = 5.67 \\times 10^{-8}\\text{ W m}^{-2}\\text{ K}^{-4}$.',
+    stem: 'The Hertzsprung–Russell (H–R) diagram shows the main sequence, supergiants, red giants, white dwarfs, the Sun, and a star labelled <strong>X</strong>. Use the given constants $L_\\odot = 3.85 \\times 10^{26}\\text{ W}$ and $\\sigma = 5.67 \\times 10^{-8}\\text{ W m}^{-2}\\text{ K}^{-4}$ (some data booklets list $L_\\odot = 3.83\\text{–}3.86 \\times 10^{26}\\text{ W}$).',
     diagram: '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hertzsprung-Russell diagram showing Main Sequence, Supergiants, Red Giants, White Dwarfs, Sun, and Star X at 4000 K and 10^3 solar luminosities"><rect x="62" y="24" width="276" height="138" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="0.8" stroke-opacity="0.22" stroke-dasharray="3,3"><line x1="131" y1="24" x2="131" y2="162"/><line x1="200" y1="24" x2="200" y2="162"/><line x1="269" y1="24" x2="269" y2="162"/><line x1="62" y1="51.6" x2="338" y2="51.6"/><line x1="62" y1="79.2" x2="338" y2="79.2"/><line x1="62" y1="106.8" x2="338" y2="106.8"/><line x1="62" y1="134.4" x2="338" y2="134.4"/></g><ellipse cx="178" cy="36" rx="68" ry="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1" stroke-dasharray="4,2"/><ellipse cx="292" cy="67" rx="30" ry="15" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1" stroke-dasharray="4,2"/><ellipse cx="132" cy="141" rx="36" ry="9" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1" stroke-dasharray="4,2"/><path d="M 75,35 C 125,52 195,80 254,107 C 282,120 305,131 320,142" fill="none" stroke="currentColor" stroke-width="7" stroke-opacity="0.14" stroke-linecap="round"/><path d="M 75,35 C 125,52 195,80 254,107 C 282,120 305,131 320,142" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><g stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"><line x1="62" y1="65.4" x2="291.2" y2="65.4"/><line x1="291.2" y1="65.4" x2="291.2" y2="162"/></g><circle cx="254.2" cy="106.8" r="3.5" fill="currentColor"/><circle cx="291.2" cy="65.4" r="4" fill="currentColor"/><g fill="currentColor" font-family="sans-serif"><text x="16" y="93" font-size="10.5" text-anchor="middle" transform="rotate(-90 16 93)">Luminosity (L / L☉)</text><text x="200" y="193" font-size="10.5" text-anchor="middle">Surface temperature, T / K</text><text x="56" y="28" font-size="9" text-anchor="end">10⁶</text><text x="56" y="55" font-size="9" text-anchor="end">10⁴</text><text x="56" y="68" font-size="9" text-anchor="end">10³</text><text x="56" y="83" font-size="9" text-anchor="end">10²</text><text x="56" y="110" font-size="9" text-anchor="end">1</text><text x="56" y="138" font-size="9" text-anchor="end">10⁻²</text><text x="56" y="165" font-size="9" text-anchor="end">10⁻⁴</text><text x="62" y="175" font-size="9" text-anchor="middle">40 000</text><text x="131" y="175" font-size="9" text-anchor="middle">20 000</text><text x="200" y="175" font-size="9" text-anchor="middle">10 000</text><text x="269" y="175" font-size="9" text-anchor="middle">5 000</text><text x="338" y="175" font-size="9" text-anchor="middle">2 500</text><text x="291.2" y="156" font-size="8.5" text-anchor="middle">4 000</text><text x="178" y="39" font-size="9" text-anchor="middle">Supergiants</text><text x="292" y="48" font-size="9" text-anchor="middle">Red Giants</text><text x="132" y="127" font-size="9" text-anchor="middle">White Dwarfs</text><text x="180" y="91" font-size="9" text-anchor="middle" transform="rotate(22 180 91)">Main Sequence</text><text x="247" y="121" font-size="9" text-anchor="end">Sun</text><text x="299" y="69" font-size="9.5" font-weight="bold" text-anchor="start">X</text></g></svg>',
     parts: [
       {
@@ -15592,7 +16402,7 @@ const ALEVEL_PHYSICS_BOARDS = [
         displayAnswer: 'Red giant; vastly larger surface area / radius outweighs its lower $T^4$ in $L = 4\\pi r^2 \\sigma T^4$.',
         markScheme: [
           { code: 'B1', marks: 1, text: 'Identifies star X as a red giant.' },
-          { code: 'B1', marks: 1, text: 'States that by $L = 4\\pi r^2 \\sigma T^4$, star X must have a vastly larger surface area / radius than the Sun to compensate for its lower surface temperature.' }
+          { code: 'E1', marks: 1, text: 'States that by $L = 4\\pi r^2 \\sigma T^4$, star X must have a vastly larger surface area / radius than the Sun to compensate for its lower surface temperature (OWTTE, ORA).' }
         ]
       },
       {
@@ -15680,12 +16490,18 @@ const ALEVEL_PHYSICS_BOARDS = [
     totalMarks: 6,
     stem: 'Large modern research telescopes use reflecting optics (such as the Cassegrain design) paired with charge-coupled devices (CCDs) rather than refracting lenses and visual observation.<br><br>Describe the optical arrangement of a <strong>Cassegrain reflecting telescope</strong>, explain <strong>two</strong> advantages of a reflector over a refractor, and explain <strong>two</strong> reasons why a CCD outperforms the human eye in astronomy.',
     diagram: null,
+    lorBands: [
+      { level: 3, marks: '5–6', desc: 'Accurate description of the Cassegrain optical path (concave parabolic primary + convex secondary + central hole) plus two distinct reflector advantages and two distinct CCD advantages with clear physical justification.' },
+      { level: 2, marks: '3–4', desc: 'Mostly sound description covering at least two of the three parts (Cassegrain layout, reflector advantages, CCD advantages), with minor omissions or brief justifications.' },
+      { level: 1, marks: '1–2', desc: 'Isolated accurate points (e.g. mentions parabolic mirror, no chromatic aberration, or higher quantum efficiency) with limited explanation.' },
+      { level: 0, marks: '0', desc: 'No relevant physics or creditworthy statements.' }
+    ],
     markScheme: [
       { code: 'B1', marks: 1, text: 'Describes the <strong>concave parabolic primary mirror</strong> with a central hole, collecting parallel incident light and reflecting it towards a focus.' },
       { code: 'B1', marks: 1, text: 'Describes the <strong>convex (hyperbolic) secondary mirror</strong> placed before the primary focus, reflecting light back through the central hole to the eyepiece or detector.' },
-      { code: 'B1', marks: 1, text: 'Reflector advantage 1: no <strong>chromatic aberration</strong> (all wavelengths reflect at the same angle, unlike dispersion in glass lenses).' },
-      { code: 'B1', marks: 1, text: 'Reflector advantage 2 (any one): no spherical aberration using a parabolic primary; large mirrors can be supported across their back to prevent sagging; no absorption/defects inside glass; shorter, more compact tube.' },
-      { code: 'B1', marks: 1, text: 'CCD advantage 1: much higher <strong>quantum efficiency</strong> (typically $70\\text{–}85\\%$ vs $\\approx 1\\text{–}2\\%$ for the eye), detecting fainter objects in shorter exposure times.' },
+      { code: 'B1', marks: 1, text: 'Reflector advantage 1: no <strong>chromatic aberration</strong> (all wavelengths reflect at the same angle, unlike dispersion in glass lenses; ORA).' },
+      { code: 'B1', marks: 1, text: 'Reflector advantage 2 (any one): no spherical aberration using a parabolic primary; large mirrors can be supported across their back to prevent sagging; no absorption/defects inside glass; shorter, more compact tube (OWTTE).' },
+      { code: 'B1', marks: 1, text: 'CCD advantage 1: much higher <strong>quantum efficiency</strong> (typically $70\\text{–}85\\%$ vs $\\approx 1\\text{–}2\\%$ for the eye), detecting fainter objects in shorter exposure times (ORA).' },
       { code: 'B1', marks: 1, text: 'CCD advantage 2 (any one): wider spectral response (detects IR and UV as well as visible); finer spatial resolution (small pixel size); direct digital output for storage, stacking, and linear quantitative analysis.' }
     ],
     modelSolution: [
@@ -15771,13 +16587,19 @@ const ALEVEL_PHYSICS_BOARDS = [
     totalMarks: 6,
     stem: 'A patient undergoes a <strong>positron emission tomography (PET)</strong> scan using the radiopharmaceutical fluorodeoxyglucose ($^{18}\\text{F}$-FDG).<br><br>Explain the physics behind how gamma photons are produced in the patient’s body and how the detector ring uses coincidence timing to reconstruct a three-dimensional image.',
     diagram: null,
+    lorBands: [
+      { level: 3, marks: '5–6', desc: 'Complete, logically ordered sequence from $\\beta^+$ emission and positron–electron annihilation ($2 \\times 511\\text{ keV}$, $180^\\circ$ apart from momentum conservation) through coincidence timing to lines of response and 3D reconstruction.' },
+      { level: 2, marks: '3–4', desc: 'Clear understanding of annihilation producing two gamma photons and ring detection, with minor omissions (e.g. missing $511\\text{ keV}$ energy, momentum conservation link, or coincidence time window).' },
+      { level: 1, marks: '1–2', desc: 'Basic isolated point(s) such as mentioning positrons annihilate with electrons or that gamma rays are detected by a ring of detectors.' },
+      { level: 0, marks: '0', desc: 'No relevant physics or creditworthy statements.' }
+    ],
     markScheme: [
-      { code: 'B1', marks: 1, text: 'States that $^{18}\\text{F}$-FDG emits <strong>positrons</strong> ($\\beta^+$) as it decays and accumulates in metabolically active tissue (e.g. tumours, active brain regions).' },
+      { code: 'B1', marks: 1, text: 'States that $^{18}\\text{F}$-FDG emits <strong>positrons</strong> ($\\beta^+$) as it decays and accumulates in metabolically active tissue (e.g. tumours, active brain regions; OWTTE).' },
       { code: 'B1', marks: 1, text: 'States that each positron travels a very short distance before <strong>annihilating</strong> with an atomic electron in the tissue.' },
-      { code: 'B1', marks: 1, text: 'States that mass–energy conservation produces <strong>two gamma photons</strong>, each of energy <strong>$511\\text{ keV}$</strong> (equal to $m_e c^2$, the rest-mass energy of one electron).' },
+      { code: 'B1', marks: 1, text: 'States that mass–energy conservation produces <strong>two gamma photons</strong>, each of energy <strong>$511\\text{ keV}$</strong> (equal to $m_e c^2$, the rest-mass energy of one electron; allow $0.511\\text{ MeV}$).' },
       { code: 'B1', marks: 1, text: 'States that the two gamma photons travel in <strong>opposite directions ($180^\\circ$ apart)</strong> to conserve linear momentum.' },
       { code: 'B1', marks: 1, text: 'Explains <strong>coincidence detection</strong>: a circular ring of scintillators and photomultiplier tubes (PMTs) registers pairs of photons arriving within a very short time window (a few nanoseconds), defining a <strong>line of response</strong> joining the two hit detectors.' },
-      { code: 'B1', marks: 1, text: 'Explains <strong>image reconstruction</strong>: intersecting lines of response from millions of events (and/or tiny arrival-time differences) allow a computer to pinpoint annihilation origins and produce a 3D map of tracer concentration.' }
+      { code: 'B1', marks: 1, text: 'Explains <strong>image reconstruction</strong>: intersecting lines of response from millions of events (and/or tiny arrival-time differences) allow a computer to pinpoint annihilation origins and produce a 3D map of tracer concentration (OWTTE).' }
     ],
     modelSolution: [
       '<strong>Tracer decay:</strong> $^{18}\\text{F}$ undergoes $\\beta^+$ decay, emitting positrons inside regions with high glucose metabolism.',
@@ -15922,12 +16744,18 @@ const ALEVEL_PHYSICS_BOARDS = [
     totalMarks: 6,
     stem: 'In 1887, Michelson and Morley attempted to detect Earth’s motion through the hypothetical <strong>luminiferous aether</strong> using an optical interferometer.<br><br>Describe the experimental procedure, explain why a fringe shift was <strong>expected</strong> when the apparatus was rotated through $90^\\circ$, state the observed result, and explain <strong>two</strong> conclusions drawn from it.',
     diagram: null,
+    lorBands: [
+      { level: 3, marks: '5–6', desc: 'Accurate description of interferometer setup and $90^\\circ$ rotation, clear explanation of expected fringe shift from unequal round-trip times, null result, and both conclusions (no aether; invariant $c$).' },
+      { level: 2, marks: '3–4', desc: 'Covers the main experimental design, expected shift, and null result, with minor omissions (e.g. missing one conclusion or vague travel-time reasoning).' },
+      { level: 1, marks: '1–2', desc: 'Isolated accurate points (e.g. names null result, mentions no aether, or mentions splitting light into two beams).' },
+      { level: 0, marks: '0', desc: 'No relevant physics or creditworthy statements.' }
+    ],
     markScheme: [
       { code: 'B1', marks: 1, text: 'Describes splitting monochromatic light at a semi-silvered mirror into <strong>two perpendicular arms</strong> of equal length, reflecting both beams back to recombine and form an <strong>interference fringe pattern</strong>.' },
       { code: 'B1', marks: 1, text: 'States that the entire apparatus (mounted on a stone block floating in mercury to reduce vibration) was slowly <strong>rotated through $90^\\circ$</strong>, and observations were repeated at different times of day and year.' },
-      { code: 'B1', marks: 1, text: 'Explains the <strong>expected shift</strong>: if an aether wind existed, the round-trip travel time parallel to Earth’s motion would differ from the perpendicular arm, swapping roles upon $90^\\circ$ rotation to shift the fringes (by $\\approx 0.4$ fringes).' },
+      { code: 'B1', marks: 1, text: 'Explains the <strong>expected shift</strong>: if an aether wind existed, the round-trip travel time parallel to Earth’s motion would differ from the perpendicular arm, swapping roles upon $90^\\circ$ rotation to shift the fringes (by $\\approx 0.4$ fringes; OWTTE).' },
       { code: 'B1', marks: 1, text: 'States the <strong>null result</strong>: no significant fringe shift was observed at any orientation or season.' },
-      { code: 'B1', marks: 1, text: 'Conclusion 1: there is <strong>no luminiferous aether</strong> / no absolute frame of rest (Earth’s absolute velocity cannot be detected optically).' },
+      { code: 'B1', marks: 1, text: 'Conclusion 1: there is <strong>no luminiferous aether</strong> / no absolute frame of rest (Earth’s absolute velocity cannot be detected optically; OWTTE).' },
       { code: 'B1', marks: 1, text: 'Conclusion 2: the <strong>speed of light in free space $c$ is invariant</strong> for all inertial observers, forming a core postulate of Einstein’s special relativity.' }
     ],
     modelSolution: [
@@ -15969,24 +16797,335 @@ const ALEVEL_PHYSICS_BOARDS = [
   }
 ];
 
+// ===== js/data/alevel-physics-mcq.js =====
+/**
+ * A-Level Physics — Multiple-Choice Starter Bank (12 Core Questions)
+ * Mapped across AQA (7408), OCR A (H556), and Edexcel (9PH0).
+ * Every MCQ carries exactly 4 options (A–D) and 1 mark.
+ */
+
+const ALEVEL_PHYSICS_MCQ = [
+  {
+    id: 'alp-mcq01',
+    subject: 'physics',
+    boards: { aqa: 'sec1', ocr: 'mod2', edexcel: 't1' },
+    difficulty: 1,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'Which of the following is the correct expression for the SI base units of electrical resistance (the ohm, $\\Omega$)?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$\\text{kg m}^2\\text{ s}^{-2}\\text{ A}^{-2}$' },
+      { letter: 'B', text: '$\\text{kg m}^2\\text{ s}^{-3}\\text{ A}^{-2}$' },
+      { letter: 'C', text: '$\\text{kg m}^2\\text{ s}^{-3}\\text{ A}^{-1}$' },
+      { letter: 'D', text: '$\\text{kg m s}^{-3}\\text{ A}^{-2}$' }
+    ],
+    answer: 'B',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>B</strong>: $\\text{kg m}^2\\text{ s}^{-3}\\text{ A}^{-2}$.' }
+    ],
+    modelSolution: [
+      'Use $P = I^2 R \\implies R = \\dfrac{P}{I^2} = \\dfrac{W}{I^2 t} = \\dfrac{F s}{I^2 t}$.',
+      'In SI base units: $[F] = \\text{kg m s}^{-2}$, $[s] = \\text{m}$, $[t] = \\text{s}$, $[I] = \\text{A}$.',
+      'Therefore $[R] = \\dfrac{\\text{kg m}^2\\text{ s}^{-2}}{\\text{A}^2\\text{ s}} = \\text{kg m}^2\\text{ s}^{-3}\\text{ A}^{-2}$, which is <strong>B</strong>.'
+    ]
+  },
+  {
+    id: 'alp-mcq02',
+    subject: 'physics',
+    boards: { aqa: 'sec1', ocr: 'mod2', edexcel: 't1' },
+    difficulty: 2,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'A physical quantity $y$ is calculated from measured quantities $a$, $b$, and $c$ using $y = \\dfrac{ab^2}{\\sqrt{c}}$. The percentage uncertainties in $a$, $b$, and $c$ are $2\\%$, $3\\%$, and $4\\%$ respectively. What is the percentage uncertainty in $y$?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$6\\%$' },
+      { letter: 'B', text: '$9\\%$' },
+      { letter: 'C', text: '$10\\%$' },
+      { letter: 'D', text: '$16\\%$' }
+    ],
+    answer: 'C',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>C</strong>: $10\\%$.' }
+    ],
+    modelSolution: [
+      'When combining products, quotients, and powers, percentage uncertainties add weighted by the magnitude of each exponent: $$\\%\\Delta y = \\%\\Delta a + 2(\\%\\Delta b) + \\tfrac{1}{2}(\\%\\Delta c).$$',
+      'Substituting: $\\%\\Delta y = 2\\% + 2(3\\%) + 0.5(4\\%) = 2\\% + 6\\% + 2\\% = 10\\%$ (option <strong>C</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq03',
+    subject: 'physics',
+    boards: { aqa: 'sec4', ocr: 'mod3', edexcel: 't2' },
+    difficulty: 2,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'Two blocks of mass $2.0\\text{ kg}$ and $3.0\\text{ kg}$ sit in contact on a smooth (frictionless) horizontal surface. A horizontal force of $15\\text{ N}$ is applied directly to the $2.0\\text{ kg}$ block, pushing both blocks forwards. What is the magnitude of the contact force exerted by the $2.0\\text{ kg}$ block on the $3.0\\text{ kg}$ block?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$3.0\\text{ N}$' },
+      { letter: 'B', text: '$6.0\\text{ N}$' },
+      { letter: 'C', text: '$9.0\\text{ N}$' },
+      { letter: 'D', text: '$15\\text{ N}$' }
+    ],
+    answer: 'C',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>C</strong>: $9.0\\text{ N}$.' }
+    ],
+    modelSolution: [
+      'Treat both blocks as a single system of total mass $5.0\\text{ kg}$: $a = \\dfrac{15}{2.0 + 3.0} = 3.0\\text{ m s}^{-2}$.',
+      'Consider the $3.0\\text{ kg}$ block alone: the only horizontal force acting on it is the contact force $R$, so $R = ma = 3.0 \\times 3.0 = 9.0\\text{ N}$ (option <strong>C</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq04',
+    subject: 'physics',
+    boards: { aqa: 'sec4', ocr: 'mod3', edexcel: 't4' },
+    difficulty: 2,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'A uniform metal wire of length $L$ and diameter $d$ extends by $e$ when subjected to a tensile force $F$ (within the limit of proportionality). A second wire of the <strong>same material</strong> has length $2L$ and diameter $2d$. What is the extension of the second wire when subjected to a tensile force of $2F$?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$0.5e$' },
+      { letter: 'B', text: '$e$' },
+      { letter: 'C', text: '$2e$' },
+      { letter: 'D', text: '$4e$' }
+    ],
+    answer: 'B',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>B</strong>: $e$.' }
+    ],
+    modelSolution: [
+      'From Young modulus $E = \\dfrac{FL}{Ae} = \\dfrac{4FL}{\\pi d^2 e}$, we have $e \\propto \\dfrac{FL}{d^2}$ for a given material.',
+      'For the second wire: $\\dfrac{e\'}{e} = \\dfrac{(2)(2)}{2^2} = \\dfrac{4}{4} = 1$, so $e\' = e$ (option <strong>B</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq05',
+    subject: 'physics',
+    boards: { aqa: 'sec3', ocr: 'mod4', edexcel: 't5' },
+    difficulty: 1,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'In a Young&rsquo;s double-slit experiment, monochromatic light of wavelength $\\lambda$ illuminates two slits of separation $s$, producing fringes of spacing $w$ on a screen at distance $D$. The slit separation is halved to $s/2$ and the wavelength is doubled to $2\\lambda$, while $D$ stays constant. What is the new fringe spacing?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$w$' },
+      { letter: 'B', text: '$2w$' },
+      { letter: 'C', text: '$3w$' },
+      { letter: 'D', text: '$4w$' }
+    ],
+    answer: 'D',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>D</strong>: $4w$.' }
+    ],
+    modelSolution: [
+      'Fringe spacing is given by $w = \\dfrac{\\lambda D}{s}$.',
+      'With $\\lambda\' = 2\\lambda$ and $s\' = s/2$: $w\' = \\dfrac{(2\\lambda)D}{s/2} = 4\\dfrac{\\lambda D}{s} = 4w$ (option <strong>D</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq06',
+    subject: 'physics',
+    boards: { aqa: 'sec5', ocr: 'mod4', edexcel: 't3' },
+    difficulty: 1,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'An NTC (negative temperature coefficient) thermistor and a fixed resistor $R$ are connected in series across a battery of constant e.m.f. and negligible internal resistance. A voltmeter measures the potential difference $V_{\\text{out}}$ across the fixed resistor $R$. As the temperature of the thermistor <strong>increases</strong>, what happens to the current $I$ and $V_{\\text{out}}$?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$I$ increases and $V_{\\text{out}}$ increases' },
+      { letter: 'B', text: '$I$ increases and $V_{\\text{out}}$ decreases' },
+      { letter: 'C', text: '$I$ decreases and $V_{\\text{out}}$ increases' },
+      { letter: 'D', text: '$I$ decreases and $V_{\\text{out}}$ decreases' }
+    ],
+    answer: 'A',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>A</strong>: $I$ increases and $V_{\\text{out}}$ increases.' }
+    ],
+    modelSolution: [
+      'As temperature rises, the resistance of an NTC thermistor <strong>decreases</strong>.',
+      'Total circuit resistance decreases, so the circuit current $I = \\mathcal{E}/(R + R_{\\text{NTC}})$ <strong>increases</strong>.',
+      'Since $V_{\\text{out}} = IR$ across the fixed resistor $R$, $V_{\\text{out}}$ also <strong>increases</strong> (option <strong>A</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq07',
+    subject: 'physics',
+    boards: { aqa: 'sec6', ocr: 'mod5', edexcel: 't13' },
+    difficulty: 3,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'A particle undergoes simple harmonic motion with amplitude $A$. At what magnitude of displacement $x$ from equilibrium is its kinetic energy equal to <strong>three times</strong> its elastic potential energy ($E_k = 3E_p$)?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$\\dfrac{A}{4}$' },
+      { letter: 'B', text: '$\\dfrac{A}{2}$' },
+      { letter: 'C', text: '$\\dfrac{A}{\\sqrt{2}}$' },
+      { letter: 'D', text: '$\\dfrac{\\sqrt{3}}{2}A$' }
+    ],
+    answer: 'B',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>B</strong>: $A/2$.' }
+    ],
+    modelSolution: [
+      'Total energy is $E_T = E_k + E_p = 4E_p$, so $E_p = \\dfrac{1}{4}E_T$.',
+      'Since $E_p = \\dfrac{1}{2}m\\omega^2 x^2$ and $E_T = \\dfrac{1}{2}m\\omega^2 A^2$, we obtain $\\dfrac{x^2}{A^2} = \\dfrac{1}{4} \\implies x = \\dfrac{A}{2}$ (option <strong>B</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq08',
+    subject: 'physics',
+    boards: { aqa: 'sec6', ocr: 'mod5', edexcel: 't9' },
+    difficulty: 1,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'A fixed mass of ideal gas is heated so that its absolute temperature increases from $300\\text{ K}$ to $600\\text{ K}$. By what factor does the root mean square (r.m.s.) speed $c_{\\text{rms}}$ of the gas molecules change?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$\\dfrac{1}{2}$' },
+      { letter: 'B', text: '$\\dfrac{1}{\\sqrt{2}}$' },
+      { letter: 'C', text: '$\\sqrt{2}$' },
+      { letter: 'D', text: '$2$' }
+    ],
+    answer: 'C',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>C</strong>: $\\sqrt{2}$.' }
+    ],
+    modelSolution: [
+      'From kinetic theory, $\\dfrac{1}{2}m\\langle c^2\\rangle = \\dfrac{3}{2}kT$, so $c_{\\text{rms}} = \\sqrt{\\dfrac{3kT}{m}} \\propto \\sqrt{T}$.',
+      'Doubling the thermodynamic temperature $T$ ($300\\text{ K} \\to 600\\text{ K}$) multiplies $c_{\\text{rms}}$ by $\\sqrt{2}$ (option <strong>C</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq09',
+    subject: 'physics',
+    boards: { aqa: 'sec7', ocr: 'mod5', edexcel: 't12' },
+    difficulty: 1,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'The gravitational field strength at the surface of Earth (mass $M$, radius $R$) is $g$. A spherical planet has mass $2M$ and radius $2R$. What is the gravitational field strength at the surface of this planet?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$\\dfrac{g}{2}$' },
+      { letter: 'B', text: '$g$' },
+      { letter: 'C', text: '$2g$' },
+      { letter: 'D', text: '$4g$' }
+    ],
+    answer: 'A',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>A</strong>: $g/2$.' }
+    ],
+    modelSolution: [
+      'Surface gravitational field strength is $g = \\dfrac{GM}{R^2}$.',
+      'For the planet: $g\' = \\dfrac{G(2M)}{(2R)^2} = \\dfrac{2}{4}\\dfrac{GM}{R^2} = \\dfrac{g}{2}$ (option <strong>A</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq10',
+    subject: 'physics',
+    boards: { aqa: 'sec7', ocr: 'mod6', edexcel: 't7' },
+    difficulty: 3,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'A charged capacitor of capacitance $C$ discharges through a resistor of resistance $R$. What fraction of the <strong>initial stored energy</strong> remains on the capacitor after a time $t = 2RC$?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$e^{-4}$ ($\\approx 1.8\\%$)' },
+      { letter: 'B', text: '$e^{-2}$ ($\\approx 13.5\\%$)' },
+      { letter: 'C', text: '$e^{-1}$ ($\\approx 36.8\\%$)' },
+      { letter: 'D', text: '$1 - e^{-2}$ ($\\approx 86.5\\%$)' }
+    ],
+    answer: 'A',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>A</strong>: $e^{-4}$.' }
+    ],
+    modelSolution: [
+      'Voltage decays as $V = V_0 e^{-t/(RC)}$, and stored energy is $E = \\dfrac{1}{2}CV^2 \\propto V^2$.',
+      'Therefore $E = E_0 e^{-2t/(RC)}$. At $t = 2RC$: $\\dfrac{E}{E_0} = e^{-4} \\approx 0.0183$ ($1.8\\%$, option <strong>A</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq11',
+    subject: 'physics',
+    boards: { aqa: 'sec2', ocr: 'mod4', edexcel: 't5' },
+    difficulty: 2,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'Monochromatic light of frequency above the threshold frequency is incident on a clean metal surface, causing photoelectrons to be emitted. The <strong>intensity</strong> of the incident light is doubled while its frequency remains unchanged. Which row describes the effect on the maximum kinetic energy $E_{k,\\max}$ of emitted photoelectrons and the rate of emission of photoelectrons?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$E_{k,\\max}$ doubles; rate of emission stays the same' },
+      { letter: 'B', text: '$E_{k,\\max}$ doubles; rate of emission doubles' },
+      { letter: 'C', text: '$E_{k,\\max}$ stays the same; rate of emission stays the same' },
+      { letter: 'D', text: '$E_{k,\\max}$ stays the same; rate of emission doubles' }
+    ],
+    answer: 'D',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>D</strong>: $E_{k,\\max}$ stays the same; rate of emission doubles.' }
+    ],
+    modelSolution: [
+      'Each photon carries energy $hf$, which is unchanged when frequency is constant, so $E_{k,\\max} = hf - \\phi$ <strong>stays the same</strong>.',
+      'Doubling the intensity at constant frequency doubles the number of photons arriving per second, so the rate of photoelectron emission <strong>doubles</strong> (option <strong>D</strong>).'
+    ]
+  },
+  {
+    id: 'alp-mcq12',
+    subject: 'physics',
+    boards: { aqa: 'sec8', ocr: 'mod6', edexcel: 't11' },
+    difficulty: 1,
+    totalMarks: 1,
+    answerType: 'mcq',
+    stem: 'Using the empirical nuclear radius relation $R = r_0 A^{1/3}$, what is the ratio of the nuclear radius of ${}^{216}_{84}\\text{Po}$ to that of ${}^{27}_{13}\\text{Al}$?',
+    diagram: null,
+    options: [
+      { letter: 'A', text: '$1.5$' },
+      { letter: 'B', text: '$2.0$' },
+      { letter: 'C', text: '$4.0$' },
+      { letter: 'D', text: '$8.0$' }
+    ],
+    answer: 'B',
+    markScheme: [
+      { code: 'B1', marks: 1, text: 'Correct option <strong>B</strong>: $2.0$.' }
+    ],
+    modelSolution: [
+      'Since $R = r_0 A^{1/3}$, the ratio of radii is $\\dfrac{R_{\\text{Po}}}{R_{\\text{Al}}} = \\left(\\dfrac{216}{27}\\right)^{1/3} = 8^{1/3} = 2.0$ (option <strong>B</strong>).'
+    ]
+  }
+];
+
 // ===== js/data/alevel-index.js =====
+const PRACTICAL_LABELS = {
+  aqa: 'Required Practical',
+  ocr: 'PAG practical investigation',
+  edexcel: 'Core Practical'
+};
+
 const ALEVEL_QUESTIONS = [
   ...ALEVEL_MATHS_PURE,
   ...ALEVEL_MATHS_STATS,
   ...ALEVEL_MATHS_MECH,
   ...ALEVEL_PHYSICS_CORE,
   ...ALEVEL_PHYSICS_ADVANCED,
-  ...ALEVEL_PHYSICS_BOARDS
+  ...ALEVEL_PHYSICS_BOARDS,
+  ...ALEVEL_PHYSICS_MCQ
 ];
 
 function getALevelQuestions(subject, board) {
   const topicMap = getSpecTopicMap(subject, board);
+  const pracLabel = PRACTICAL_LABELS[board] || 'practical investigation';
   return ALEVEL_QUESTIONS.filter(q => q.subject === subject && q.boards && q.boards[board])
     .map(q => {
       const topicId = q.boards[board];
       const meta = topicMap[topicId] || { id: topicId, code: topicId, name: topicId, strand: '' };
+      const stem = q.stem && q.stem.includes('{{PRACTICAL_LABEL}}')
+        ? q.stem.replaceAll('{{PRACTICAL_LABEL}}', pracLabel)
+        : q.stem;
       return {
         ...q,
+        stem,
         boardTopicId: topicId,
         boardTopic: meta
       };
@@ -16350,6 +17489,8 @@ const BASE_UNITS = {
   L:   { mult: 1e-3, dim: [0, 3, 0, 0, 0, 0, 0] },
   l:   { mult: 1e-3, dim: [0, 3, 0, 0, 0, 0, 0] },
   dB:  { mult: 1, dim: [0, 0, 0, 0, 0, 0, 0], tag: 'dB' },
+  turn: { mult: 1, dim: [0, 0, 0, 0, 0, 0, 0] },
+  turns: { mult: 1, dim: [0, 0, 0, 0, 0, 0, 0] },
   units: { mult: 1, dim: [0, 0, 0, 0, 0, 0, 0] }
 };
 
@@ -16665,12 +17806,13 @@ function countSigFigsAndDecPlaces(numExpr) {
   return { sf: sf >= 1 ? sf : null, dp };
 }
 
-function numericMatches(actual, expected, numExpr, relTol = 0.015, absTol = 1e-6) {
+function numericMatches(actual, expected, numExpr, relTol = 0.015, absTol = 1e-6, strictTol = false) {
   if (!Number.isFinite(actual) || !Number.isFinite(expected)) return false;
   if (expected === 0) return Math.abs(actual) <= Math.max(absTol, 1e-9);
   const diff = Math.abs(actual - expected);
   const relErr = diff / Math.abs(expected);
   if (relErr <= relTol || diff <= absTol) return true;
+  if (strictTol) return false;
 
   // Rounding-insensitive check: accept if student rounded expected to their supplied sig figs (>=2)
   const { sf, dp } = countSigFigsAndDecPlaces(numExpr);
@@ -16710,6 +17852,7 @@ function checkNumericalAnswer(rawInput, spec) {
   const expectedVal = spec.value;
   const relTol = spec.relTol ?? 0.015;
   const absTol = spec.absTol ?? 1e-6;
+  const strictTol = Boolean(spec.strictTol);
   const expectedUnitStr = spec.unit || '';
   const unitRequired = Boolean(expectedUnitStr && spec.unitRequired !== false);
 
@@ -16717,14 +17860,14 @@ function checkNumericalAnswer(rawInput, spec) {
   if (parsed.hasPercent && !spec.allowPercent) {
     // Allow e.g. "12.5%" if expected is 0.125
     const pctAsDec = parsed.value / 100;
-    if (numericMatches(pctAsDec, expectedVal, parsed.numExpr, relTol, absTol)) {
+    if (numericMatches(pctAsDec, expectedVal, parsed.numExpr, relTol, absTol, strictTol)) {
       return { status: 'correct', message: 'Correct (equivalent percentage form).' };
     }
   }
 
   // No unit expected
   if (!expectedUnitStr) {
-    const ok = numericMatches(valToCompare, expectedVal, parsed.numExpr, relTol, absTol);
+    const ok = numericMatches(valToCompare, expectedVal, parsed.numExpr, relTol, absTol, strictTol);
     return ok
       ? { status: 'correct', message: 'Correct — matches within rounding/exact-form tolerance.' }
       : { status: 'incorrect', message: 'Value does not match the expected answer. Check signs, rounding, and algebra.' };
@@ -16733,7 +17876,7 @@ function checkNumericalAnswer(rawInput, spec) {
   // Unit expected
   const expUnit = parseUnitString(expectedUnitStr);
   if (!parsed.unitStr) {
-    const valOk = numericMatches(valToCompare, expectedVal, parsed.numExpr, relTol, absTol);
+    const valOk = numericMatches(valToCompare, expectedVal, parsed.numExpr, relTol, absTol, strictTol);
     if (valOk && !unitRequired) {
       return { status: 'correct', message: 'Correct value.' };
     }
@@ -16751,7 +17894,7 @@ function checkNumericalAnswer(rawInput, spec) {
 
   const gotUnit = parseUnitString(parsed.unitStr);
   if (!gotUnit || gotUnit.isEmpty) {
-    const valOk = numericMatches(valToCompare, expectedVal, parsed.numExpr, relTol, absTol);
+    const valOk = numericMatches(valToCompare, expectedVal, parsed.numExpr, relTol, absTol, strictTol);
     return valOk
       ? { status: 'correct', message: `Correct value (could not verify unit "${parsed.unitStr}").` }
       : { status: 'incorrect', message: `Value does not match (and unit "${parsed.unitStr}" was unrecognised).` };
@@ -16760,7 +17903,7 @@ function checkNumericalAnswer(rawInput, spec) {
   if (expUnit && dimsEqual(gotUnit.dim, expUnit.dim)) {
     // Convert student's value into expected unit
     const convertedVal = parsed.value * (gotUnit.mult / expUnit.mult);
-    const ok = numericMatches(convertedVal, expectedVal, parsed.numExpr, relTol, absTol);
+    const ok = numericMatches(convertedVal, expectedVal, parsed.numExpr, relTol, absTol, strictTol);
     if (ok) {
       const ratio = gotUnit.mult / expUnit.mult;
       const equivNote = Math.abs(ratio - 1) > 1e-6 ? ` (equivalent unit converted to ${expectedUnitStr})` : '';
@@ -16773,7 +17916,7 @@ function checkNumericalAnswer(rawInput, spec) {
   }
 
   // Check if numerical value matches even with incompatible/unrecognised unit
-  const rawOk = numericMatches(parsed.value, expectedVal, parsed.numExpr, relTol, absTol);
+  const rawOk = numericMatches(parsed.value, expectedVal, parsed.numExpr, relTol, absTol, strictTol);
   if (rawOk) {
     return {
       status: 'incorrect',
@@ -18849,10 +19992,22 @@ class QuestionBankView {
 
 // ===== js/alevel.js =====
 const TYPE_LABELS = {
+  mcq: 'Multiple Choice',
   numerical: 'Numerical',
   written: 'Written',
   multipart: 'Multi-Part'
 };
+
+const MS_LEGEND_ENTRIES = [
+  ['dM1', 'dependent method mark'],
+  ['A1ft', 'accuracy mark (follow-through)'],
+  ['E1', 'explanation / reasoning mark'],
+  ['AG', 'answer given'],
+  ['ecf', 'error carried forward'],
+  ['allow', 'acceptable alternative'],
+  ['OWTTE', 'or words to that effect'],
+  ['ORA', 'or reverse argument']
+];
 
 class ALevelView {
   constructor({ mountEl, subject, board, subview = 'practice', onChangeSubview }) {
@@ -18884,6 +20039,8 @@ class ALevelView {
     this.bankSearch = '';
 
     // Per-question interactive state (shared across session & bank for crisp UX)
+    this.mcqSelections = {};   // qId -> 'A'|'B'|'C'|'D'
+    this.mcqChecked = {};      // qId -> boolean
     this.numInputs = {};       // qId -> string
     this.numResults = {};      // qId -> { status, message, manualOverride: null|'correct'|'incorrect' }
     this.writtenInputs = {};   // qId -> string  (or `${qId}:${partIdx}`)
@@ -18913,6 +20070,10 @@ class ALevelView {
   }
 
   _getQuestionEarnedMarks(q) {
+    if (q.answerType === 'mcq') {
+      if (!this.mcqChecked[q.id]) return null;
+      return this.mcqSelections[q.id] === q.answer ? q.totalMarks : 0;
+    }
     if (q.answerType === 'numerical') {
       const res = this.numResults[q.id];
       if (!res) return null;
@@ -19060,7 +20221,8 @@ class ALevelView {
 
           <div class="section-label">Question Format</div>
           <select class="select-input" id="al-type-select">
-            <option value="all" ${this.typeFilter === 'all' ? 'selected' : ''}>All Formats (Numerical, Multi-Part &amp; Written)</option>
+            <option value="all" ${this.typeFilter === 'all' ? 'selected' : ''}>All Formats (MCQ, Numerical, Multi-Part &amp; Written)</option>
+            <option value="mcq" ${this.typeFilter === 'mcq' ? 'selected' : ''}>Multiple Choice Only (Auto-graded A–D)</option>
             <option value="numerical" ${this.typeFilter === 'numerical' ? 'selected' : ''}>Numerical Only (Auto-checked with units)</option>
             <option value="multipart" ${this.typeFilter === 'multipart' ? 'selected' : ''}>Multi-Part Exam Questions (Tickable mark scheme)</option>
             <option value="written" ${this.typeFilter === 'written' ? 'selected' : ''}>Written / Proofs (Manual mark scheme)</option>
@@ -19180,7 +20342,57 @@ class ALevelView {
     const diffLabel = getDifficultyLabel(q.difficulty);
 
     let bodyHtml = '';
-    if (q.answerType === 'numerical') {
+    if (q.answerType === 'mcq') {
+      const picked = this.mcqSelections[q.id] || null;
+      const checked = Boolean(this.mcqChecked[q.id]);
+      const isCorrect = checked && picked === q.answer;
+      const isSolOpen = Boolean(this.solOpen[q.id] || checked);
+
+      const optsHtml = (q.options || [])
+        .map(opt => {
+          let cls = 'al-mcq-option';
+          if (checked) {
+            if (opt.letter === q.answer) cls += ' correct';
+            else if (opt.letter === picked) cls += ' wrong';
+          } else if (opt.letter === picked) {
+            cls += ' selected';
+          }
+          return `
+            <button type="button" class="${cls}" data-al-mcq-pick="${q.id}:${opt.letter}" ${checked ? 'disabled' : ''}>
+              <span class="al-mcq-letter">${opt.letter}</span>
+              <span class="al-mcq-text">${opt.text}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      bodyHtml = `
+        <div class="al-answer-box">
+          <div class="al-mcq-list">${optsHtml}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            ${
+              checked
+                ? `<button class="btn btn-secondary" type="button" data-al-mcq-reset="${q.id}">Try Again</button>`
+                : `<button class="btn btn-primary" type="button" data-al-mcq-check="${q.id}" ${!picked ? 'disabled' : ''}>Check Answer</button>`
+            }
+            <button class="btn btn-secondary" type="button" data-al-toggle-sol="${q.id}">${isSolOpen ? 'Hide Solution' : 'Show Solution'}</button>
+          </div>
+          ${
+            checked
+              ? `
+                <div class="al-feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                  <div class="al-feedback-top">
+                    <span class="al-feedback-status">${isCorrect ? '✓ Correct (+1 mark)' : `✕ Incorrect — Correct Answer: ${q.answer}`}</span>
+                  </div>
+                  <div style="font-size:13px;color:var(--ink-secondary);">${isCorrect ? `Option <strong>${q.answer}</strong> is correct.` : `You selected <strong>${picked}</strong>. Option <strong>${q.answer}</strong> is correct.`}</div>
+                </div>
+              `
+              : ''
+          }
+        </div>
+        ${isSolOpen && q.modelSolution?.length ? this._renderModelSolution(q.modelSolution) : ''}
+      `;
+    } else if (q.answerType === 'numerical') {
       const val = this.numInputs[q.id] || '';
       const res = this.numResults[q.id];
       const effStatus = res ? (res.manualOverride || res.status) : null;
@@ -19311,6 +20523,44 @@ class ALevelView {
       })
       .join('');
 
+    let lorHtml = '';
+    if (partKey === 'main' && q.lorBands?.length) {
+      const bandMatch = band => {
+        if (band.level === 3) return earned >= 5;
+        if (band.level === 2) return earned >= 3 && earned <= 4;
+        if (band.level === 1) return earned >= 1 && earned <= 2;
+        return earned === 0;
+      };
+      const cards = q.lorBands
+        .map(b => {
+          const active = bandMatch(b);
+          const lbl = b.level === 0 ? '0 marks' : `Level ${b.level} (${b.marks} marks)`;
+          return `
+            <div class="al-lor-band ${active ? 'active' : ''}">
+              <div class="al-lor-head"><span>${lbl}</span>${active ? '<span>● Current</span>' : ''}</div>
+              <div>${b.desc}</div>
+            </div>
+          `;
+        })
+        .join('');
+      lorHtml = `
+        <div class="al-lor-panel">
+          <div class="al-lor-title">Level of Response (LoR) Band Descriptors</div>
+          <div class="al-lor-grid">${cards}</div>
+        </div>
+      `;
+    }
+
+    const msBlob = items.map(m => `${m.code} ${m.text}`).join(' ');
+    const activeLegend = MS_LEGEND_ENTRIES.filter(([tok]) => {
+      if (tok === 'allow') return /\ballow\b/i.test(msBlob);
+      if (tok === 'ecf') return /\becf\b/i.test(msBlob);
+      return new RegExp(`\\b${tok}\\b`).test(msBlob);
+    });
+    const legendHtml = activeLegend.length
+      ? `<div class="al-ms-legend"><strong>Key:</strong> ${activeLegend.map(([k, v]) => `<code>${k}</code> ${v}`).join(' · ')}</div>`
+      : '';
+
     return `
       <div class="al-ms-panel">
         <div class="al-ms-head">
@@ -19321,7 +20571,9 @@ class ALevelView {
             <span class="al-ms-tally">${earned} / ${maxMarks}</span>
           </div>
         </div>
+        ${lorHtml}
         <div class="al-ms-list">${rows}</div>
+        ${legendHtml}
       </div>
       ${includeModelSol && q.modelSolution?.length ? this._renderModelSolution(q.modelSolution) : ''}
     `;
@@ -19522,6 +20774,7 @@ class ALevelView {
           </select>
           <select class="select-input" style="width:auto;" id="al-bank-type">
             <option value="all" ${this.bankType === 'all' ? 'selected' : ''}>All Formats</option>
+            <option value="mcq" ${this.bankType === 'mcq' ? 'selected' : ''}>Multiple Choice</option>
             <option value="numerical" ${this.bankType === 'numerical' ? 'selected' : ''}>Numerical</option>
             <option value="multipart" ${this.bankType === 'multipart' ? 'selected' : ''}>Multi-Part</option>
             <option value="written" ${this.bankType === 'written' ? 'selected' : ''}>Written</option>
@@ -19688,6 +20941,34 @@ class ALevelView {
         this.subview = 'session';
         this.render();
         window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    // MCQ selection & checking
+    root.querySelectorAll('[data-al-mcq-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [qId, letter] = btn.dataset.alMcqPick.split(':');
+        if (this.mcqChecked[qId]) return;
+        this.mcqSelections[qId] = letter;
+        this.render();
+      });
+    });
+    root.querySelectorAll('[data-al-mcq-check]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qId = btn.dataset.alMcqCheck;
+        if (!this.mcqSelections[qId]) return;
+        this.mcqChecked[qId] = true;
+        this.solOpen[qId] = true;
+        this.render();
+      });
+    });
+    root.querySelectorAll('[data-al-mcq-reset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qId = btn.dataset.alMcqReset;
+        delete this.mcqSelections[qId];
+        delete this.mcqChecked[qId];
+        delete this.solOpen[qId];
+        this.render();
       });
     });
 
