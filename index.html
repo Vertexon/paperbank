@@ -2421,9 +2421,6 @@ h1, h2, h3 {
   .brand-lockup {
     order: 1;
   }
-  .brand-title {
-    font-size: 22px;
-  }
   .portal-header-right {
     display: none;
   }
@@ -16426,7 +16423,6 @@ class EsatApp {
         </div>
       `;
     } else {
-      const hidePreview = this.openMenu === 'mode' && dir === 'right';
       const hideSubject = this.openMenu === 'mode' && dir === 'right';
       const hideBoard = (this.openMenu === 'mode' || this.openMenu === 'subject') && dir === 'right';
       this.switcherEl.innerHTML = `
@@ -16436,7 +16432,6 @@ class EsatApp {
           </button>
           ${modeMenuHtml}
         </div>
-        <span class="pb-preview-tag ${hidePreview ? 'pb-sibling-hidden' : ''}">Preview</span>
         <div class="pb-dd-anchor ${hideSubject ? 'pb-sibling-hidden' : ''}">
           <button type="button" class="pb-trigger pb-trigger-sub" data-pb-toggle="subject" aria-expanded="${this.openMenu === 'subject'}" data-pb-dir="${this.openMenu === 'subject' ? dir : ''}">
             <span>${subjObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
