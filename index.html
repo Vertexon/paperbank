@@ -1897,6 +1897,11 @@ h1, h2, h3 {
   min-width: 340px;
 }
 
+.pb-dropdown-panel.pb-panel-subboard {
+  min-width: 280px;
+  max-width: calc(100vw - 32px);
+}
+
 .pb-dd-item {
   width: 100%;
   display: flex;
@@ -11406,7 +11411,7 @@ const ALEVEL_SPECS = {
           ]
         },
         {
-          name: 'Options (Preview)',
+          name: 'Options (Beta)',
           chooseOne: true,
           topics: [
             { id: 'sec9', code: 'Section 9', name: 'Astrophysics' },
@@ -20192,7 +20197,7 @@ class ALevelView {
         <div>
           <h1>
             ${this.spec.title}
-            <span class="pb-preview-tag">Preview</span>
+            <span class="pb-preview-tag">Beta</span>
           </h1>
           <p class="al-hero-sub">Custom topic practice mapped directly to the official ${this.spec.boardName} (${this.spec.code}) specification.</p>
         </div>
@@ -20273,7 +20278,7 @@ class ALevelView {
 
       <footer class="portal-footer">
         <span class="portal-footer-brand">PaperBank</span>
-        <span>A Level Preview · ${this.spec.title} · All ${this.allQuestions.length} questions available offline.</span>
+        <span>A Level Beta · ${this.spec.title} · All ${this.allQuestions.length} questions available offline.</span>
       </footer>
       ${this._renderOptionConflictModal()}
     `;
@@ -20616,7 +20621,7 @@ class ALevelView {
     this.mountEl.innerHTML = `
       <div class="al-hero-bar" style="padding:26px 0 18px;margin-bottom:18px;">
         <div>
-          <h1 style="font-size:26px;">Custom Practice Session <span class="pb-preview-tag">Preview</span></h1>
+          <h1 style="font-size:26px;">Custom Practice Session <span class="pb-preview-tag">Beta</span></h1>
           <p class="al-hero-sub">${this.spec.title} · Question ${this.sessionIdx + 1} of ${qs.length}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -20693,7 +20698,7 @@ class ALevelView {
     this.mountEl.innerHTML = `
       <div class="al-hero-bar">
         <div>
-          <h1>Session Summary <span class="pb-preview-tag">Preview</span></h1>
+          <h1>Session Summary <span class="pb-preview-tag">Beta</span></h1>
           <p class="al-hero-sub">${this.spec.title}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -20756,7 +20761,7 @@ class ALevelView {
     this.mountEl.innerHTML = `
       <div class="al-hero-bar">
         <div>
-          <h1>${this.spec.title} — Question Bank <span class="pb-preview-tag">Preview</span></h1>
+          <h1>${this.spec.title} — Question Bank <span class="pb-preview-tag">Beta</span></h1>
           <p class="al-hero-sub">Browse all ${this.allQuestions.length} verified questions mapped exactly to ${this.spec.boardName} (${this.spec.code}).</p>
         </div>
         <button class="btn btn-primary" type="button" data-al-goto="practice">Custom Practice Builder →</button>
@@ -21117,8 +21122,9 @@ class EsatApp {
     this.alevelSubject = savedMode.subject; // 'maths' | 'physics'
     this.alevelBoard = savedMode.board; // 'aqa' | 'ocr' | 'edexcel'
     this.alevelSubview = 'practice'; // 'practice' | 'bank'
-    this.openMenu = null; // null | 'mode' | 'subject' | 'board'
+    this.openMenu = null; // null | 'mode' | 'subject' | 'board' | 'subboard'
     this.openMenuDirection = 'down'; // 'right' | 'down'
+    this.compactSwitcher = false;
     this.mobileMenuOpen = false;
     this.activeALevelView = null;
 
@@ -21334,7 +21340,7 @@ class EsatApp {
         ? headerRight.getBoundingClientRect().left
         : window.innerWidth;
     const availRight = rightBound - anchorRect.right - 20;
-    const minWidths = { mode: 590, subject: 170, board: 230 };
+    const minWidths = { mode: 590, subject: 170, board: 230, subboard: 380 };
     const required = minWidths[which] || 220;
     return availRight >= required ? 'right' : 'down';
   }
@@ -21460,27 +21466,75 @@ class EsatApp {
     });
   }
 
+  _measureSwitcherWidth(compact) {
+    const inner = document.querySelector('.portal-header-inner');
+    if (!inner || this.mode !== 'alevel') return 0;
+    const subjObj = ALEVEL_SUBJECTS.find(s => s.id === this.alevelSubject) || ALEVEL_SUBJECTS[0];
+    const boardObj = ALEVEL_BOARDS.find(b => b.id === this.alevelBoard) || ALEVEL_BOARDS[2];
+    const probe = document.createElement('div');
+    probe.className = 'pb-switcher';
+    probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;flex-wrap:nowrap;';
+    probe.innerHTML = compact
+      ? `
+        <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-mode"><span>A Level</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
+        <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-sub"><span>${subjObj.label} · ${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
+      `
+      : `
+        <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-mode"><span>A Level</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
+        <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-sub"><span>${subjObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
+        <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-sub"><span>${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
+      `;
+    inner.appendChild(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    return width;
+  }
+
   _syncHeaderLayout() {
     const inner = document.querySelector('.portal-header-inner');
     const brand = document.getElementById('brand-home-btn');
     if (!inner || !brand || !this.switcherEl || !this.mobileMenuBtn) return;
-    if (window.innerWidth > 780) {
-      inner.classList.remove('is-wrapped');
-      return;
-    }
-    const items = Array.from(this.switcherEl.children);
-    const switcherWidth =
-      items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) +
-      Math.max(0, items.length - 1) * 8;
+
     const style = window.getComputedStyle(inner);
     const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-    const available = inner.clientWidth - padX;
-    const needed =
-      brand.getBoundingClientRect().width +
-      switcherWidth +
-      this.mobileMenuBtn.getBoundingClientRect().width +
-      24;
-    inner.classList.toggle('is-wrapped', needed > available);
+    const headerRight = document.querySelector('.portal-header-right');
+    const isMobile = window.innerWidth <= 780;
+    const rightWidth = isMobile
+      ? this.mobileMenuBtn.getBoundingClientRect().width
+      : (headerRight ? headerRight.getBoundingClientRect().width : 0);
+    const available = inner.clientWidth - padX - brand.getBoundingClientRect().width - rightWidth - 24;
+
+    if (this.mode !== 'alevel') {
+      this.compactSwitcher = false;
+      if (!isMobile) {
+        inner.classList.remove('is-wrapped');
+        return;
+      }
+      const items = Array.from(this.switcherEl.children);
+      const switcherWidth =
+        items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) +
+        Math.max(0, items.length - 1) * 8;
+      inner.classList.toggle('is-wrapped', switcherWidth > available);
+      return;
+    }
+
+    const expandedWidth = this._measureSwitcherWidth(false);
+    const compactWidth = this._measureSwitcherWidth(true);
+    const nextCompact = expandedWidth > available;
+    const shouldWrap = isMobile && (nextCompact ? compactWidth > available : false);
+
+    inner.classList.toggle('is-wrapped', shouldWrap);
+
+    if (nextCompact !== this.compactSwitcher) {
+      this.compactSwitcher = nextCompact;
+      if (nextCompact && (this.openMenu === 'subject' || this.openMenu === 'board')) {
+        this.openMenu = 'subboard';
+        this.openMenuDirection = this._computeMenuDirection('subboard');
+      } else if (!nextCompact && this.openMenu === 'subboard') {
+        this.openMenu = null;
+      }
+      this._renderSwitcher();
+    }
   }
 
   _renderChrome() {
@@ -21491,7 +21545,7 @@ class EsatApp {
     const boardLabel = ALEVEL_BOARDS.find(b => b.id === this.alevelBoard)?.label || 'Edexcel';
     document.title =
       this.mode === 'alevel'
-        ? `PaperBank — A Level ${subjLabel} (${boardLabel}) Preview`
+        ? `PaperBank — A Level ${subjLabel} (${boardLabel}) Beta`
         : 'PaperBank — ESAT Practice';
   }
 
@@ -21512,7 +21566,7 @@ class EsatApp {
               <div class="pb-dd-vdivider"></div>
               <div class="pb-inline-group">
                 <span class="pb-inline-head">A Level</span>
-                <span class="pb-preview-tag">Preview</span>
+                <span class="pb-preview-tag">Beta</span>
               </div>
               ${ALEVEL_SUBJECTS.map(
                 (s, idx) => `
@@ -21543,7 +21597,7 @@ class EsatApp {
               <div class="pb-dd-divider"></div>
               <div class="pb-dd-group-head">
                 <span>A Level</span>
-                <span class="pb-preview-tag">Preview</span>
+                <span class="pb-preview-tag">Beta</span>
               </div>
               ${ALEVEL_SUBJECTS.map(
                 s => `
@@ -21621,6 +21675,56 @@ class EsatApp {
           `
         : '';
 
+    const subBoardMenuHtml =
+      this.openMenu === 'subboard'
+        ? dir === 'right'
+          ? `
+            <div class="pb-dropdown-panel pb-panel-right" role="menu">
+              ${ALEVEL_SUBJECTS.map(
+                (s, idx) => `
+                  ${idx > 0 ? '<div class="pb-dd-vdivider"></div>' : ''}
+                  <div class="pb-inline-group">
+                    <span class="pb-dd-sublabel">${s.label}</span>
+                    <div class="pb-dd-board-btns">
+                      ${ALEVEL_BOARDS.map(
+                        b => `
+                          <button type="button"
+                                  class="pb-dd-board-btn ${this.alevelSubject === s.id && this.alevelBoard === b.id ? 'active' : ''}"
+                                  data-pb-pick-al="${s.id}:${b.id}">
+                            ${b.label}
+                          </button>
+                        `
+                      ).join('')}
+                    </div>
+                  </div>
+                `
+              ).join('')}
+            </div>
+          `
+          : `
+            <div class="pb-dropdown-panel pb-panel-down pb-panel-subboard" role="menu">
+              ${ALEVEL_SUBJECTS.map(
+                s => `
+                  <div class="pb-dd-subrow">
+                    <span class="pb-dd-sublabel">${s.label}</span>
+                    <div class="pb-dd-board-btns">
+                      ${ALEVEL_BOARDS.map(
+                        b => `
+                          <button type="button"
+                                  class="pb-dd-board-btn ${this.alevelSubject === s.id && this.alevelBoard === b.id ? 'active' : ''}"
+                                  data-pb-pick-al="${s.id}:${b.id}">
+                            ${b.label}
+                          </button>
+                        `
+                      ).join('')}
+                    </div>
+                  </div>
+                `
+              ).join('')}
+            </div>
+          `
+        : '';
+
     if (this.mode === 'esat') {
       this.switcherEl.innerHTML = `
         <div class="pb-dd-anchor">
@@ -21628,6 +21732,22 @@ class EsatApp {
             <span>ESAT</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
           </button>
           ${modeMenuHtml}
+        </div>
+      `;
+    } else if (this.compactSwitcher) {
+      const hideSubBoard = this.openMenu === 'mode' && dir === 'right';
+      this.switcherEl.innerHTML = `
+        <div class="pb-dd-anchor">
+          <button type="button" class="pb-trigger pb-trigger-mode" data-pb-toggle="mode" aria-expanded="${this.openMenu === 'mode'}" data-pb-dir="${this.openMenu === 'mode' ? dir : ''}">
+            <span>A Level</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
+          </button>
+          ${modeMenuHtml}
+        </div>
+        <div class="pb-dd-anchor ${hideSubBoard ? 'pb-sibling-hidden' : ''}">
+          <button type="button" class="pb-trigger pb-trigger-sub pb-trigger-subboard" data-pb-toggle="subboard" aria-expanded="${this.openMenu === 'subboard'}" data-pb-dir="${this.openMenu === 'subboard' ? dir : ''}">
+            <span>${subjObj.label} · ${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
+          </button>
+          ${subBoardMenuHtml}
         </div>
       `;
     } else {
