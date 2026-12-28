@@ -2908,12 +2908,24 @@ h1, h2, h3 {
 }
 
 @media (max-width: 480px) {
+  .portal-header-inner {
+    padding: 10px 12px;
+    gap: 6px 8px;
+  }
   .pb-trigger {
-    font-size: 16px;
-    gap: 3px;
+    font-size: 14.5px;
+    gap: 2px;
+  }
+  .pb-caret {
+    width: 13px;
+    height: 13px;
+  }
+  .pb-caret svg {
+    width: 13px;
+    height: 13px;
   }
   .pb-switcher {
-    gap: 6px;
+    gap: 5px;
   }
 }
 
@@ -12516,7 +12528,7 @@ const ALEVEL_BOARDS = [
 
 const ALEVEL_SUBJECTS = [
   { id: 'maths', label: 'Maths', fullName: 'Mathematics' },
-  { id: 'further-maths', label: 'Further Maths', fullName: 'Further Mathematics' },
+  { id: 'further-maths', label: 'Further Maths', shortLabel: 'F. Maths', fullName: 'Further Mathematics' },
   { id: 'physics', label: 'Physics', fullName: 'Physics' },
   { id: 'chemistry', label: 'Chemistry', fullName: 'Chemistry' },
   { id: 'biology', label: 'Biology', fullName: 'Biology' }
@@ -30572,6 +30584,7 @@ class EsatApp {
     this.openMenu = null; // null | 'mode' | 'subject' | 'board' | 'subboard'
     this.openMenuDirection = 'down'; // 'right' | 'down'
     this.compactSwitcher = false;
+    this.shortSwitcherLabel = false;
     this.mobileMenuOpen = false;
     this.activeALevelView = null;
 
@@ -31446,20 +31459,21 @@ class EsatApp {
     }
   }
 
-  _measureSwitcherWidth(compact) {
+  _measureSwitcherWidth(compact, useShort = false) {
     const inner = document.querySelector('.portal-header-inner');
     if (!inner || this.mode !== 'alevel') return 0;
     const ALEVEL_SUBJECTS = getALevelSubjects();
     const ALEVEL_BOARDS = getALevelBoards();
     const subjObj = ALEVEL_SUBJECTS.find(s => s.id === this.alevelSubject) || ALEVEL_SUBJECTS[0];
     const boardObj = ALEVEL_BOARDS.find(b => b.id === this.alevelBoard) || ALEVEL_BOARDS[2];
+    const subjText = useShort && subjObj.shortLabel ? subjObj.shortLabel : subjObj.label;
     const probe = document.createElement('div');
     probe.className = 'pb-switcher';
-    probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;flex-wrap:nowrap;';
+    probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;width:max-content;max-width:none;flex:none;flex-wrap:nowrap;';
     probe.innerHTML = compact
       ? `
         <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-mode"><span>A Level</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
-        <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-sub"><span>${subjObj.label} · ${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
+        <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-sub"><span>${subjText} · ${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
       `
       : `
         <div class="pb-dd-anchor"><button type="button" class="pb-trigger pb-trigger-mode"><span>A Level</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span></button></div>
@@ -31479,15 +31493,19 @@ class EsatApp {
 
     const style = window.getComputedStyle(inner);
     const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const gapX = parseFloat(style.columnGap || style.gap) || 12;
     const headerRight = document.querySelector('.portal-header-right');
     const isMobile = window.innerWidth <= 780;
     const rightWidth = isMobile
       ? this.mobileMenuBtn.getBoundingClientRect().width
       : (headerRight ? headerRight.getBoundingClientRect().width : 0);
-    const available = inner.clientWidth - padX - brand.getBoundingClientRect().width - rightWidth - 36;
+    const available = isMobile
+      ? inner.clientWidth - padX - brand.getBoundingClientRect().width - rightWidth - gapX * 2 - 2
+      : inner.clientWidth - padX - brand.getBoundingClientRect().width - rightWidth - 36;
 
     if (this.mode !== 'alevel') {
       this.compactSwitcher = false;
+      this.shortSwitcherLabel = false;
       if (!isMobile) {
         inner.classList.remove('is-wrapped');
         return;
@@ -31501,14 +31519,31 @@ class EsatApp {
     }
 
     const expandedWidth = this._measureSwitcherWidth(false);
-    const compactWidth = this._measureSwitcherWidth(true);
+    const compactWidth = this._measureSwitcherWidth(true, false);
     const nextCompact = expandedWidth > available;
-    const shouldWrap = isMobile && (nextCompact ? compactWidth > available : false);
+    let nextShort = false;
+    let shouldWrap = false;
+
+    if (isMobile && nextCompact && compactWidth > available) {
+      const ALEVEL_SUBJECTS = getALevelSubjects();
+      const subjObj = ALEVEL_SUBJECTS.find(s => s.id === this.alevelSubject) || ALEVEL_SUBJECTS[0];
+      if (subjObj.shortLabel) {
+        const shortCompactWidth = this._measureSwitcherWidth(true, true);
+        if (shortCompactWidth <= available) {
+          nextShort = true;
+        } else {
+          shouldWrap = true;
+        }
+      } else {
+        shouldWrap = true;
+      }
+    }
 
     inner.classList.toggle('is-wrapped', shouldWrap);
 
-    if (nextCompact !== this.compactSwitcher) {
+    if (nextCompact !== this.compactSwitcher || nextShort !== this.shortSwitcherLabel) {
       this.compactSwitcher = nextCompact;
+      this.shortSwitcherLabel = nextShort;
       if (nextCompact && (this.openMenu === 'subject' || this.openMenu === 'board')) {
         this.openMenu = 'subboard';
         this.openMenuDirection = this._computeMenuDirection('subboard');
@@ -31808,6 +31843,7 @@ class EsatApp {
       `;
     } else if (this.compactSwitcher) {
       const hideSubBoard = this.openMenu === 'mode' && dir === 'right';
+      const compactSubjLabel = this.shortSwitcherLabel && subjObj.shortLabel ? subjObj.shortLabel : subjObj.label;
       this.switcherEl.innerHTML = `
         <div class="pb-dd-anchor">
           <button type="button" class="pb-trigger pb-trigger-mode" data-pb-toggle="mode" aria-expanded="${this.openMenu === 'mode'}" data-pb-dir="${this.openMenu === 'mode' ? dir : ''}">
@@ -31817,7 +31853,7 @@ class EsatApp {
         </div>
         <div class="pb-dd-anchor ${hideSubBoard ? 'pb-sibling-hidden' : ''}">
           <button type="button" class="pb-trigger pb-trigger-sub pb-trigger-subboard" data-pb-toggle="subboard" aria-expanded="${this.openMenu === 'subboard'}" data-pb-dir="${this.openMenu === 'subboard' ? dir : ''}">
-            <span>${subjObj.label} · ${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
+            <span>${compactSubjLabel} · ${boardObj.label}</span><span class="pb-caret">${ICON_CHEVRON_DOWN}</span>
           </button>
           ${subBoardMenuHtml}
         </div>
