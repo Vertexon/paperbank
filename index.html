@@ -1898,7 +1898,7 @@ h1, h2, h3 {
 }
 
 .pb-dropdown-panel.pb-panel-subboard {
-  min-width: 280px;
+  min-width: min(280px, calc(100vw - 32px));
   max-width: calc(100vw - 32px);
 }
 
@@ -2694,8 +2694,28 @@ h1, h2, h3 {
     flex-wrap: wrap;
   }
   .pb-dropdown-panel.wide {
-    min-width: 280px;
+    min-width: min(280px, calc(100vw - 32px));
     max-width: calc(100vw - 32px);
+  }
+  .pb-dd-subrow {
+    flex-wrap: wrap;
+  }
+  .pb-dd-board-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .pb-panel-subboard .pb-dd-board-btns {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .pb-trigger {
+    font-size: 16px;
+    gap: 3px;
+  }
+  .pb-switcher {
+    gap: 6px;
   }
 }
 
@@ -21347,13 +21367,22 @@ class EsatApp {
 
   _clampDropdownPosition(panel) {
     if (!panel || !panel.classList.contains('pb-panel-down')) return;
+    const anchor = panel.closest('.pb-dd-anchor');
+    if (!anchor) return;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
     panel.style.left = '0px';
-    const rect = panel.getBoundingClientRect();
-    const maxRight = window.innerWidth - 16;
-    if (rect.right > maxRight) {
-      const shift = Math.max(-(rect.left - 16), maxRight - rect.right);
-      panel.style.left = `${Math.round(shift)}px`;
+    panel.style.right = 'auto';
+    panel.style.maxWidth = `${Math.max(200, vw - 32)}px`;
+    const anchorRect = anchor.getBoundingClientRect();
+    const panelWidth = panel.getBoundingClientRect().width;
+    let desiredLeft = anchorRect.left;
+    if (desiredLeft + panelWidth > vw - 16) {
+      desiredLeft = vw - 16 - panelWidth;
     }
+    if (desiredLeft < 16) {
+      desiredLeft = 16;
+    }
+    panel.style.left = `${Math.round(desiredLeft - anchorRect.left)}px`;
   }
 
   _loadAttempts() {
@@ -21464,6 +21493,14 @@ class EsatApp {
       }
       this._syncHeaderLayout();
     });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        this._syncHeaderLayout();
+        const panel = this.switcherEl?.querySelector('.pb-dropdown-panel');
+        if (panel) this._clampDropdownPosition(panel);
+      });
+    }
   }
 
   _measureSwitcherWidth(compact) {
@@ -21502,7 +21539,7 @@ class EsatApp {
     const rightWidth = isMobile
       ? this.mobileMenuBtn.getBoundingClientRect().width
       : (headerRight ? headerRight.getBoundingClientRect().width : 0);
-    const available = inner.clientWidth - padX - brand.getBoundingClientRect().width - rightWidth - 24;
+    const available = inner.clientWidth - padX - brand.getBoundingClientRect().width - rightWidth - 36;
 
     if (this.mode !== 'alevel') {
       this.compactSwitcher = false;
@@ -21777,6 +21814,7 @@ class EsatApp {
 
     const panel = this.switcherEl.querySelector('.pb-dropdown-panel');
     if (panel) {
+      this._clampDropdownPosition(panel);
       requestAnimationFrame(() => {
         if (!panel.isConnected) return;
         this._clampDropdownPosition(panel);
