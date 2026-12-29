@@ -3419,20 +3419,32 @@ h1, h2, h3 {
   .pb-brand-bar {
     display: flex;
     flex: 0 0 100%;
-    align-items: center;
+    align-items: baseline;
     justify-content: flex-start;
-    gap: 10px;
+    gap: clamp(6px, 2.2vw, 12px);
     min-width: 0;
   }
   .brand-lockup {
     flex-shrink: 0;
   }
+  .brand-title {
+    font-size: clamp(16px, 5.2vw, 24px);
+  }
   .pb-switcher {
     flex: 0 1 auto;
     min-width: 0;
+    align-items: baseline;
     justify-content: flex-start;
     flex-wrap: nowrap;
     white-space: nowrap;
+    gap: clamp(5px, 1.8vw, 8px);
+  }
+  .pb-trigger {
+    font-size: clamp(12.5px, 4vw, 18.5px);
+    gap: 0;
+  }
+  .pb-caret {
+    display: none;
   }
   .portal-header-right {
     display: flex;
@@ -3541,27 +3553,15 @@ h1, h2, h3 {
 
 @media (max-width: 480px) {
   .portal-header-inner {
-    padding: 10px 12px;
+    padding: 10px 12px 8px;
     gap: 6px 6px;
   }
   .mobile-menu-btn {
     width: 32px;
     height: 32px;
   }
-  .pb-trigger {
-    font-size: 13.5px;
-    gap: 2px;
-  }
   .pb-caret {
-    width: 12px;
-    height: 12px;
-  }
-  .pb-caret svg {
-    width: 12px;
-    height: 12px;
-  }
-  .pb-switcher {
-    gap: 4px;
+    display: none;
   }
 }
 
