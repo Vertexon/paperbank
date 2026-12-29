@@ -31268,10 +31268,9 @@ class PearsonVueDriver {
 
     this.mountEl.innerHTML = `
       <div class="pv-shell" data-scheme="${this.colourScheme}" style="--pv-font-scale:${this.fontScale}">
-        <!-- TOP PEARSON VUE BAR -->
+        <!-- TOP EXAM BAR -->
         <header class="pv-topbar">
           <div class="pv-exam-title">
-            <span class="pv-vue-pill">Pearson VUE</span>
             <span>ESAT — ${sess.moduleName} (${this.currentModIdx + 1}/${this.sessions.length})</span>
             ${extraLabel ? `<span class="pv-extra-badge">${extraLabel}</span>` : ''}
           </div>
@@ -31288,7 +31287,7 @@ class PearsonVueDriver {
           </div>
         </header>
 
-        <!-- SECONDARY PEARSON VUE TOOLBAR -->
+        <!-- SECONDARY EXAM TOOLBAR -->
         <div class="pv-subbar">
           <div class="pv-tools-left">
             <select class="pv-tool-select" data-action="scheme" aria-label="Colour Scheme">
@@ -31349,7 +31348,7 @@ class PearsonVueDriver {
           ${this._renderMainContent()}
         </main>
 
-        <!-- BOTTOM PEARSON VUE FOOTER -->
+        <!-- BOTTOM EXAM FOOTER -->
         <footer class="pv-footer">
           <div class="pv-footer-group">
             ${this._renderFooterLeft()}
@@ -31390,7 +31389,7 @@ class PearsonVueDriver {
       return `
         <div class="pv-instructions-card">
           <h2>UAT-UK ESAT — Candidate Examination Driver</h2>
-          <p>Welcome to your simulated <strong>Engineering and Science Admissions Test (ESAT)</strong> (${this.setMeta.name}) delivered in the Pearson VUE interface.</p>
+          <p>Welcome to your simulated <strong>Engineering and Science Admissions Test (ESAT)</strong> (${this.setMeta.name}) delivered in the simulated exam interface.</p>
           <ul class="pv-rules-list">
             <li><strong>Independent Module Timing:</strong> Each module is timed separately. Unused time does <em>not</em> carry over to the next module.</li>
             <li><strong>No Return Policy:</strong> Once you end and confirm a module, you cannot return to view or change your answers.</li>
@@ -31458,7 +31457,7 @@ class PearsonVueDriver {
           ${
             this.config.restBreaks
               ? `<p style="color:var(--pv-accent);font-weight:700;">Rest Break accommodation active: The clock is stopped until you start the next module.</p>`
-              : `<p style="font-size:13px;color:var(--pv-muted);">Note: In a standard Pearson VUE sitting there are no scheduled breaks between modules, though you may pause briefly here before starting the next timer.</p>`
+              : `<p style="font-size:13px;color:var(--pv-muted);">Note: In a standard sitting there are no scheduled breaks between modules, though you may pause briefly here before starting the next timer.</p>`
           }
         </div>
       `;
@@ -31803,7 +31802,7 @@ class PearsonVueDriver {
         <div class="pv-modal-backdrop" data-close-backdrop>
           <div class="pv-modal" style="max-width:460px;">
             <div class="pv-modal-header">
-              <span>Pearson VUE Keyboard Shortcuts</span>
+              <span>Keyboard Shortcuts</span>
               <button class="pv-modal-close" data-action="close-modal">×</button>
             </div>
             <div class="pv-modal-body">
@@ -38445,7 +38444,7 @@ class EsatApp {
       <section class="editorial-hero">
         <h1>Get ahead for the <em>ESAT.</em></h1>
         <p class="hero-lead">
-          Sit a full mock with the Pearson VUE exam driver, or target individual topics in the question bank. Good luck!
+          Sit a full mock with the exam driver, or target individual topics in the question bank. Good luck!
         </p>
         <div class="hero-actions">
           <button class="btn btn-primary" id="hero-start-btn">Try a mock ↓</button>
@@ -38523,7 +38522,7 @@ class EsatApp {
               <option value="9" ${qPerMod === 9 ? 'selected' : ''}>Quick Timed Drill (9 questions / 13 min base)</option>
             </select>
 
-            <div class="section-label">Pearson VUE Display Scheme</div>
+            <div class="section-label">Display Scheme</div>
             <select class="select-input" id="scheme-select">
               <option value="default" ${this.config.colourScheme === 'default' ? 'selected' : ''}>Black on White (Standard)</option>
               <option value="cream" ${this.config.colourScheme === 'cream' ? 'selected' : ''}>Black on Cream / Light Yellow</option>
@@ -38566,7 +38565,7 @@ class EsatApp {
             </div>
 
             <button class="btn btn-primary btn-launch" id="launch-exam-btn" ${this.config.moduleIds.length === 0 ? 'disabled' : ''}>
-              Launch Pearson VUE Exam Driver →
+              Start Exam Driver →
             </button>
             <button class="btn btn-secondary btn-quiet-link" data-goto="bank">
               Browse Question Bank &amp; Worked Solutions
