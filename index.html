@@ -3399,55 +3399,96 @@ h1, h2, h3 {
   }
 }
 
+.account-btn-icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (max-width: 780px) {
   .portal-header-inner {
     position: relative;
-    padding: 12px 16px 10px;
+    padding: 10px 16px 8px;
     height: auto;
     min-height: 58px;
     gap: 8px 12px;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
   }
   .pb-brand-bar {
-    display: contents;
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-width: 0;
   }
   .brand-lockup {
-    order: 1;
-    flex: 0 0 100%;
-    justify-content: center;
+    flex-shrink: 0;
   }
   .pb-switcher {
-    order: 2;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
   .portal-header-right {
     display: flex;
-    order: 3;
+    position: relative;
     flex: 0 0 100%;
     width: 100%;
+    min-height: 38px;
+    align-items: center;
     justify-content: center;
-    padding-top: 2px;
+    gap: 8px;
+    padding-top: 6px;
     border-top: 1px solid var(--border);
   }
   .portal-header-right .header-account-slot,
   .portal-header-right .theme-toggle-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-top: 3px;
+  }
+  .portal-header-right .header-account-slot {
+    right: 38px;
+  }
+  .portal-header-right .theme-toggle-btn {
+    right: 0;
+    width: 32px;
+    height: 32px;
+  }
+  .portal-header-right .account-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .portal-header-right .account-btn-icon {
+    display: inline-flex;
+  }
+  .portal-header-right .account-btn-label,
+  .portal-header-right .account-btn-name {
     display: none;
   }
   .portal-nav {
-    width: 100%;
+    width: auto;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
+    margin-right: 0;
   }
   .portal-nav .nav-tab-indicator {
     display: none !important;
   }
   .portal-nav .nav-tab {
-    padding: 6px 12px;
+    padding: 6px 8px;
     font-size: 14px;
     font-weight: 400;
     color: var(--ink-muted);
@@ -3466,28 +3507,17 @@ h1, h2, h3 {
     background: transparent !important;
     border-color: transparent !important;
   }
-  .mobile-menu-btn {
-    display: inline-flex;
-    position: absolute;
-    top: 10px;
-    right: 16px;
-    margin-left: 0;
-    flex-shrink: 0;
+  .mobile-menu-btn,
+  .mobile-nav-drawer {
+    display: none !important;
   }
   .portal-header-inner.is-wrapped {
     flex-wrap: wrap;
   }
-  .portal-header-inner.is-wrapped .mobile-menu-btn {
-    position: absolute;
-    top: 10px;
-    right: 16px;
-  }
   .portal-header-inner.is-wrapped .pb-switcher {
-    order: 2;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
   }
   .pb-dropdown-panel.wide {
     min-width: min(328px, calc(100vw - 32px));
@@ -41768,7 +41798,10 @@ class EsatApp {
     }
     if (!this.user) {
       this.headerAccountSlot.innerHTML = `
-        <button type="button" class="account-btn" id="header-signin-btn">Sign in</button>
+        <button type="button" class="account-btn" id="header-signin-btn" aria-label="Sign in" title="Sign in">
+          <span class="account-btn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <span class="account-btn-label">Sign in</span>
+        </button>
       `;
       this.headerAccountSlot.querySelector('#header-signin-btn')?.addEventListener('click', () => {
         this._openAuthModal('login');
